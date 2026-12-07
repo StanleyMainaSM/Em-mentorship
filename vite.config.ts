@@ -5,7 +5,7 @@ import path from 'path';
 import sharp from 'sharp';
 import {defineConfig} from 'vite';
 
-const imageExtensions = /\\.(avif|gif|jpe?g|png|tiff?)$/i;
+const imageExtensions = /\.(avif|gif|jpe?g|png|tiff?)$/i;
 
 export default defineConfig(() => ({
   plugins: [
