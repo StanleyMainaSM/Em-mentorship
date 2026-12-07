@@ -240,18 +240,17 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
 
                 <div className="border border-[#E1E5EC] rounded-md p-6 bg-white">
                   <p className="font-serif text-xl font-semibold text-[#0B192C]">
-                    Looking to register interest?
+                    Want to connect or ask a question?
                   </p>
                   <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                    Use the Join EM Mentorship page to prepare a structured mentee,
-                    mentor, or family inquiry.
+                    Use the Join EM Mentorship page to ask about the WhatsApp group or make an exploratory enquiry. There is no formal membership application.
                   </p>
                   <button
                     type="button"
                     onClick={() => onNavigate('join')}
                     className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#9A7412] hover:text-[#0B192C] transition-colors"
                   >
-                    <span>Go to Join EM Mentorship</span>
+                    <span>Find out how to connect</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>
