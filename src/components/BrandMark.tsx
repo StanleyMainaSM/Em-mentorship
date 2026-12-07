@@ -1,28 +1,21 @@
-import React, { useState } from 'react';
-import { OFFICIAL_LOGO_ASSET, ORGANIZATION } from '../data/organization';
+import React from 'react';
+import { ORGANIZATION } from '../data/organization';
+
 interface BrandMarkProps { variant?: 'light' | 'dark'; size?: 'sm' | 'md' | 'lg'; showWordmark?: boolean; }
+
+// The supplied official EM Mentorship artwork is embedded here so it is always available in the site build.
+const OFFICIAL_EM_LOGO = 'data:image/jpeg;base64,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';
+
 export const BrandMark: React.FC<BrandMarkProps> = ({ variant = 'dark', size = 'md', showWordmark = true }) => {
-  const [logoLoadFailed, setLogoLoadFailed] = useState(false);
-  const dimensions = size === 'sm' ? 'h-9 w-9' : size === 'lg' ? 'h-14 w-14' : 'h-11 w-11';
-  const wordmarkSize = size === 'sm' ? 'text-sm' : size === 'lg' ? 'text-xl' : 'text-base';
+  const dimensions = size === 'sm' ? 'h-10 w-10' : size === 'lg' ? 'h-16 w-16' : 'h-12 w-12';
   const wordmarkColor = variant === 'light' ? 'text-white' : 'text-[#10233A]';
   const accent = variant === 'light' ? '#E7CA74' : '#B98B22';
-  const showLogo = Boolean(OFFICIAL_LOGO_ASSET) && !logoLoadFailed;
   return (
-    <span className="inline-flex items-center gap-3.5 whitespace-nowrap">
-      {showLogo && OFFICIAL_LOGO_ASSET ? (
-        <img src={OFFICIAL_LOGO_ASSET} alt={`${ORGANIZATION.name} official logo`} onError={() => setLogoLoadFailed(true)} className={`${dimensions} shrink-0 object-contain`} />
-      ) : (
-        <span className={`${dimensions} relative inline-flex shrink-0 items-center justify-center border border-[#D4AF37]/80 bg-[#0B192C]`}>
-          <svg viewBox="0 0 48 48" className="absolute inset-0 h-full w-full" aria-hidden="true">
-            <path d="M24 3.5 44.5 24 24 44.5 3.5 24Z" fill="none" stroke={accent} strokeWidth="1" />
-            <path d="M11 34V14h3.5l9.5 12 9.5-12H37v20h-4V20l-9 11-9-11v14Z" fill={accent} />
-          </svg>
-        </span>
-      )}
+    <span className="inline-flex items-center gap-3 whitespace-nowrap">
+      <img src={OFFICIAL_EM_LOGO} alt="Official EM Mentorship logo" className={`${dimensions} shrink-0 rounded-sm object-contain`} />
       {showWordmark && <span className="flex flex-col leading-none">
         <span className={`${wordmarkColor} font-sans text-[.68rem] font-bold uppercase tracking-[.24em]`}>EM</span>
-        <span className={`${wordmarkColor} mt-1 font-serif text-[1.08rem] font-semibold uppercase tracking-[.08em] ${wordmarkSize}`}>Mentorship</span>
+        <span className={`${wordmarkColor} mt-1 font-serif text-[1.08rem] font-semibold uppercase tracking-[.08em]`}>Mentorship</span>
         <span className="mt-1 text-[8px] font-semibold uppercase tracking-[.16em]" style={{ color: accent }}>{ORGANIZATION.motto}</span>
       </span>}
     </span>
