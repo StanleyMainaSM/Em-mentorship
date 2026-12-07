@@ -17,7 +17,7 @@ export const ApproachPage: React.FC<ApproachPageProps> = ({ onNavigate }) => {
         currentPage="approach"
         kicker="Official Mentorship Approach"
         title="Our Approach"
-        subtitle="Seven relational and practical principles guiding how EM Mentorship walks alongside young people aged 13–23 in Nairobi, Kenya."
+        subtitle="Seven relational and practical principles that express the kind of mentorship EM Mentorship seeks to offer young people aged 13–23."
         onNavigate={onNavigate}
         siblingLinks={[
           { id: 'about', label: 'About Us' },
@@ -36,12 +36,12 @@ export const ApproachPage: React.FC<ApproachPageProps> = ({ onNavigate }) => {
                   How We Mentor
                 </p>
                 <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0B192C] leading-[1.15]">
-                  Seven Commitments in Every Mentorship Relationship.
+                  Principles that guide the journey.
                 </h2>
                 <p className="mt-4 text-base text-slate-600 leading-relaxed">
                   Led by {ORGANIZATION.founderName} ({ORGANIZATION.founderAlias}), EM
-                  Mentorship combines biblical teaching, genuine care, unhurried
-                  listening, and safeguarding so young people can grow without fear.
+                  Mentorship is guided by biblical principles, genuine care, listening,
+                  encouragement and a commitment to responsible growth.
                 </p>
                 <div className="mt-6 aspect-[4/3] rounded-md overflow-hidden border border-[#E1E5EC] bg-[#F5F6F8]">
                   <ResilientImage
@@ -95,12 +95,10 @@ export const ApproachPage: React.FC<ApproachPageProps> = ({ onNavigate }) => {
                     Safeguarding &amp; Trust
                   </p>
                   <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-[#0B192C]">
-                    Safe, Respectful, and Supportive Spaces
+                    Respect, Care and Responsibility
                   </h2>
                   <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-                    Every young person aged 13–23 deserves an environment where they can
-                    ask questions, seek guidance, and receive encouragement without
-                    judgment—supported in partnership with parents and families.
+                    Respectful treatment and the wellbeing of young people matter. EM Mentorship is a developing initiative and does not yet have an approved written safeguarding policy, a designated safeguarding officer or an established formal safeguarding structure. These arrangements need to be developed before making stronger safeguarding assurances.
                   </p>
                   <div className="mt-6 flex flex-wrap items-center gap-4">
                     <button
