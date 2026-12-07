@@ -9,7 +9,7 @@ interface HeaderProps {
   onNavigate: (page: PageId) => void;
 }
 
-const PRIMARY_NAV_IDS: PageId[] = ['about', 'pillars', 'programmes', 'events', 'contact'];
+const PRIMARY_NAV_IDS: PageId[] = ['about', 'pillars', 'programmes', 'impact', 'events', 'gallery', 'contact'];
 const ALL_MOBILE_NAV_IDS: PageId[] = ['home', 'about', 'pillars', 'programmes', 'approach', 'impact', 'events', 'gallery', 'contact', 'join'];
 
 export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
