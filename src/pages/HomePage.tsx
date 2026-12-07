@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   ArrowRight, BookOpen, Compass, GraduationCap, HeartHandshake,
-  MapPin, ShieldCheck, Sparkles, Users
+  ShieldCheck, Sparkles, Users
 } from 'lucide-react';
 import { IMAGES, OFFICIAL_PROGRAMMES, ORGANIZATION, SEVEN_PILLARS } from '../data/organization';
 import { PageId } from '../types/navigation';
