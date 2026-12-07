@@ -28,6 +28,12 @@ If uncertain, treat the matter cautiously and seek appropriate professional advi
 
 ## 4. How a person may raise a concern
 
+### WhatsApp is not a reporting channel for confidential concerns
+
+The WhatsApp group must not be presented as a confidential safeguarding, counselling or complaints channel. Group membership may expose phone numbers and profile information; screenshots, forwarding and private messaging create risks outside the initiative's full control. Parent/guardian involvement does not eliminate those risks.
+
+EM Mentorship should not actively invite or add under-18s to the group until the founder has reviewed these risks, agreed on workable moderation and adult-to-child communication boundaries, established a safe and accessible reporting route with an independent alternative, and decided how parent/guardian involvement will work. No existing safeguarding contact or moderation team is assumed. Until the route is established and communicated, do not imply that children can safely report concerns through the group.
+
 Once approved, the organisation should provide:
 - A named person and verified contact method.
 - An alternative route if the named person is unavailable or is the subject of the complaint.
