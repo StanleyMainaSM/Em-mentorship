@@ -63,7 +63,7 @@ export const ROUTES: Record<PageId, RouteMeta> = {
     shortLabel: 'Approach',
     title: 'Our Approach | EM Mentorship',
     description:
-      'Seven core elements of EM Mentorship’s approach: Relationship, Teaching, Listening, Guidance, Encouragement, Empowerment, and Safeguarding.',
+      'The relational principles and developing safeguarding responsibilities that inform EM Mentorship’s approach to young people.',
   },
   impact: {
     id: 'impact',
@@ -81,7 +81,7 @@ export const ROUTES: Record<PageId, RouteMeta> = {
     shortLabel: 'Events',
     title: 'Events and Announcements | EM Mentorship',
     description:
-      'Schedule notices and inquiries for EM Mentorship meetings, workshops, conferences, and outreach in Nairobi, Kenya.',
+      'How periodic EM Mentorship meeting dates are announced through the WhatsApp group, with contact details for enquiries.',
   },
   gallery: {
     id: 'gallery',
