@@ -44,6 +44,12 @@ Do not create records that are unnecessary or collect sensitive information with
 
 ## 5. Roles and authority
 
+### Safeguarding and digital participation decisions
+
+Before any under-18 participants are actively invited or added to the WhatsApp group, the founder must review the risks, agree on workable moderation and adult-to-child communication boundaries, establish a safeguarding reporting route and independent alternative, and decide how parent/guardian involvement will work. Parent/guardian involvement alone does not eliminate the risks. WhatsApp group participation may expose phone numbers and profile information; screenshots, forwarding and private messaging cannot be fully controlled. The group must not be described as a confidential safeguarding or counselling channel.
+
+This requirement does not appoint a moderator, safeguarding officer or committee. The people responsible for these tasks must be confirmed and must agree to the responsibilities before the initiative relies on them.
+
 This draft does not appoint a director, board, secretary, treasurer, safeguarding officer, data protection officer or volunteer coordinator. The founder must confirm:
 - Who currently makes decisions.
 - Which decisions require consultation or another person's approval.
