@@ -1,8 +1,3 @@
-import aboutImage from '../assets/images/about_nairobi_leadership_1796635200030.jpg';
-import approachImage from '../assets/images/approach_workshop_dialogue_1796635200476.jpg';
-import forumImage from '../assets/images/gallery_youth_forum_1796635200374.jpg';
-import communityImage from '../assets/images/gallery_community_service_1796635201831.jpg';
-
 export const ORGANIZATION = {
   name: 'EM Mentorship',
   shortName: 'EM MENTORSHIP',
@@ -32,10 +27,10 @@ export const OFFICIAL_LOGO_ASSET = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAA
 
 export const IMAGES = {
   hero: '/images/hero-nairobi-mentorship.webp',
-  about: aboutImage,
-  approach: approachImage,
-  forum: forumImage,
-  community: communityImage,
+  about: '/images/about_nairobi_leadership_1796635200030.webp',
+  approach: '/images/approach_workshop_dialogue_1796635200476.webp',
+  forum: '/images/gallery_youth_forum_1796635200374.webp',
+  community: '/images/gallery_community_service_1796635201831.webp',
 } as const;
 
 export interface PillarItem {
