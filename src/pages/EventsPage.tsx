@@ -45,7 +45,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({ onNavigate }) => {
   const mailtoInquiry = `${ORGANIZATION.emailHref}?subject=${encodeURIComponent(
     `Schedule Updates Request (${notifyRole})`
   )}&body=${encodeURIComponent(
-    `Hello ${ORGANIZATION.founderName},\n\nI would like to receive updates on upcoming EM Mentorship meetings and events in Nairobi.\nRole: ${notifyRole}\nEmail: ${notifyEmail}`
+    `Hello ${ORGANIZATION.founderName},\n\nI would like to ask how meeting updates are shared and how I can join the EM Mentorship WhatsApp group.\nRole: ${notifyRole}\nEmail: ${notifyEmail}`
   )}`;
 
   const whatsappInquiry = `${ORGANIZATION.whatsappUrl}?text=${encodeURIComponent(
@@ -58,7 +58,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({ onNavigate }) => {
         currentPage="events"
         kicker="Nairobi Schedule & Notices"
         title="Events and Announcements"
-        subtitle="Official dates for mentorship meetings, workshops, conferences, and community outreach in Nairobi, Kenya."
+        subtitle="Mentorship meetings are arranged periodically. When a meeting is planned, the mentor announces the date through the WhatsApp group."
         onNavigate={onNavigate}
         siblingLinks={[
           { id: 'events', label: 'Events & Announcements' },
@@ -116,11 +116,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({ onNavigate }) => {
                   No Public {selectedCategory === 'All' ? 'Events or Announcements' : selectedCategory} Listed Yet
                 </h2>
                 <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-                  Upcoming mentorship meetings, workshops, and outreach dates are
-                  published here once confirmed by {ORGANIZATION.founderName} (
-                  {ORGANIZATION.founderAlias}). To inquire about current or upcoming
-                  sessions in Nairobi, contact us directly via phone, WhatsApp, or
-                  email.
+                  EM Mentorship does not currently operate a fixed weekly meeting schedule. Meetings are arranged from time to time, and the mentor shares the details in the WhatsApp group when a date is confirmed. For information about joining the group, contact EM Mentorship directly.
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
@@ -157,7 +153,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({ onNavigate }) => {
                 Schedule Inquiries
               </p>
               <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-white">
-                Request Upcoming Session Details
+                Request Ask about meeting updates
               </h2>
               <p className="mt-3 text-sm text-slate-300 leading-relaxed">
                 This preview prepares a message you can send directly to{' '}

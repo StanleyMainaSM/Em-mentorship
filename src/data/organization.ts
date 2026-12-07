@@ -330,7 +330,7 @@ export const APPROACH_ELEMENTS: ApproachElement[] = [
     index: '07',
     title: 'Safeguarding',
     detail:
-      'Promoting a safe, respectful, and supportive mentoring environment.',
+      'Recognising the responsibility to protect young people and the need to develop clear, practical arrangements before expanding activities involving minors.',
   },
 ];
 
@@ -341,21 +341,9 @@ export interface ImpactFact {
 }
 
 export const ESTABLISHED_IMPACT_FACTS: ImpactFact[] = [
-  {
-    label: 'Current Reach',
-    value: 'More than 50 young people',
-    context: 'Youth currently reached through EM Mentorship activities.',
-  },
-  {
-    label: 'Target Group',
-    value: 'Ages 13–23',
-    context: 'Teenagers and young adults guided in faith, character, and life skills.',
-  },
-  {
-    label: 'Primary Location',
-    value: 'Nairobi, Kenya',
-    context: 'Active mentorship engagements rooted in Nairobi communities.',
-  },
+  { label: 'Development stage', value: 'A growing initiative', context: 'EM Mentorship is a small, developing youth mentorship initiative.' },
+  { label: 'Intended audience', value: 'Ages 13–23', context: 'The initiative is intended to encourage and guide young people.' },
+  { label: 'Location', value: 'Nairobi, Kenya', context: 'Based in Nairobi, Kenya.' },
 ];
 
 export const LONG_TERM_COMMITMENTS: { index: string; title: string; detail: string }[] = [
@@ -447,3 +435,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     alt: 'Illustrative scene of Kenyan youth working together outdoors in a community outreach activity',
   },
 ];
+
+
+/** Confirmed activities currently taking place; not a list of future programme areas. */
+export const CURRENT_ACTIVITIES = [
+  { title: 'Periodic in-person mentorship meetings', detail: 'Meetings are arranged from time to time. The mentor announces dates in the WhatsApp group when a meeting is planned.' },
+  { title: 'WhatsApp group encouragement', detail: 'Mentorship advice videos and inspirational quotes are shared in the group.' },
+  { title: 'Mentorship videos on TikTok', detail: 'The founder/mentor shares mentorship and advice videos on TikTok.' },
+] as const;

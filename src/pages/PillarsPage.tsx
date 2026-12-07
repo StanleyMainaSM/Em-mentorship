@@ -40,7 +40,7 @@ export const PillarsPage: React.FC<PillarsPageProps> = ({ onNavigate }) => {
         currentPage="pillars"
         kicker="Official Mentorship Framework"
         title="Our Seven Pillars"
-        subtitle="The seven official pillars guiding EM Mentorship’s work with young people aged 13–23 across spiritual, academic, moral, emotional, social, career, and counselling needs."
+        subtitle="The seven pillars are EM Mentorship’s guiding framework across spiritual, academic, moral, emotional, social, career and guidance needs. They describe areas of purpose, not seven separately operating services."
         onNavigate={onNavigate}
       />
 

@@ -55,6 +55,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                   </p>
                 </div>
 
+                <div className="border-l-2 border-[#D4AF37] bg-[#F7F4ED] px-5 py-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9A7412]">A developing initiative</p>
+                  <p className="mt-2 text-sm leading-7 text-slate-700">EM Mentorship is a young initiative whose activities and organisational arrangements are still taking shape. Its vision, mission, objectives, values and Seven Pillars provide the framework for its direction.</p>
+                </div>
+
                 <div className="pt-6 border-t border-[#E1E5EC]">
                   <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#9A7412] mb-4">
                     Core Objectives
@@ -142,7 +147,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 <h2 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight">{ORGANIZATION.founderName}</h2>
                 <p className="mt-2 text-sm font-semibold uppercase tracking-[0.14em] text-[#E7CA74]">{ORGANIZATION.founderAlias}</p>
                 <p className="mt-6 max-w-3xl text-base sm:text-lg leading-relaxed text-white/75">
-                  As the founder of EM Mentorship, {ORGANIZATION.founderName} leads an initiative committed to nurturing purpose, building character, and helping young people prepare for meaningful and responsible lives. The work brings together biblical teaching, practical life skills, personal guidance, and leadership development for young people aged 13–23.
+                  As the founder of EM Mentorship, {ORGANIZATION.founderName} leads an initiative committed to nurturing purpose, building character, and helping young people prepare for meaningful and responsible lives. The organisation’s wider framework brings together spiritual formation, practical life skills, character, personal development and leadership for young people aged 13–23.
                 </p>
                 <p className="mt-4 max-w-3xl text-sm leading-relaxed text-white/60">
                   The founder’s work is reflected in the organisation’s vision and its Seven Pillars: a framework for supporting the spiritual, academic, moral, emotional, social, career, and guidance needs of young people.

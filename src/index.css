@@ -15,9 +15,9 @@
 }
 
 @layer base {
-  html { font-family: var(--font-sans); scroll-behavior: smooth; color: #10233A; background: #F7F4ED; }
-  body { margin: 0; min-width: 320px; background: #F7F4ED; }
-  h1, h2, h3, .font-display { font-family: var(--font-serif); text-wrap: balance; }
+  html { font-family: var(--font-sans); scroll-behavior: smooth; scroll-padding-top: 5.5rem; color: #10233A; background: #F7F4ED; }
+  body { margin: 0; min-width: 320px; background: #F7F4ED; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  h1, h2, h3, .font-display { font-family: var(--font-serif); text-wrap: balance; }\n  img { display: block; max-width: 100%; }
   ::selection { background: #D4AF37; color: #07111F; }
   a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #D4AF37; outline-offset: 3px; }
 }
