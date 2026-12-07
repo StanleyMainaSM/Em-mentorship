@@ -55,6 +55,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                   </p>
                 </div>
 
+                <div className="border-l-2 border-[#D4AF37] bg-[#F7F4ED] px-5 py-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9A7412]">A developing initiative</p>
+                  <p className="mt-2 text-sm leading-7 text-slate-700">EM Mentorship is a young initiative whose activities and organisational arrangements are still taking shape. Its vision, mission, objectives, values and Seven Pillars provide the framework for its direction.</p>
+                </div>
+
                 <div className="pt-6 border-t border-[#E1E5EC]">
                   <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#9A7412] mb-4">
                     Core Objectives
