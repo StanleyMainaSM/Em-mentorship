@@ -221,6 +221,23 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       </section>
 
 
+      <section className="bg-[#F7F4ED] py-16 sm:py-20">
+        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-16">
+          <Reveal>
+            <p className="eyebrow text-[#9A7412]">A young initiative, growing with purpose</p>
+            <div className="gold-rule mt-4" />
+            <div className="mt-5 grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
+              <div><h2 className="font-serif text-4xl font-semibold leading-tight text-[#10233A] sm:text-5xl">What EM Mentorship is doing today.</h2><p className="mt-4 max-w-md text-sm leading-7 text-slate-600">EM Mentorship is a developing youth mentorship initiative in Nairobi. Its current activities are simple, relationship-centred and growing over time.</p></div>
+              <div className="grid gap-3 sm:grid-cols-3">
+                <article className="border border-[#E5DDCE] bg-white p-5"><p className="font-mono text-xs text-[#9A7412]">01</p><h3 className="mt-2 font-serif text-lg font-semibold text-[#10233A]">In-person meetings</h3><p className="mt-2 text-xs leading-6 text-slate-600">Periodic gatherings, announced through the WhatsApp group when arranged.</p></article>
+                <article className="border border-[#E5DDCE] bg-white p-5"><p className="font-mono text-xs text-[#9A7412]">02</p><h3 className="mt-2 font-serif text-lg font-semibold text-[#10233A]">WhatsApp group</h3><p className="mt-2 text-xs leading-6 text-slate-600">Mentorship advice videos and inspirational quotes shared with members.</p></article>
+                <article className="border border-[#E5DDCE] bg-white p-5"><p className="font-mono text-xs text-[#9A7412]">03</p><h3 className="mt-2 font-serif text-lg font-semibold text-[#10233A]">TikTok videos</h3><p className="mt-2 text-xs leading-6 text-slate-600">The founder/mentor shares advice and mentorship videos.</p></article>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* QUICK ANSWERS */}
       <section className="bg-[#F7F4ED] py-20 sm:py-24">
         <div className="mx-auto grid max-w-[1200px] gap-12 px-5 sm:px-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-20 lg:px-16">
@@ -272,7 +289,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <div className="max-w-3xl">
             <p className="eyebrow text-[#10233A]/70">Your journey can begin here</p>
             <h2 className="mt-5 font-serif text-5xl font-semibold leading-[.98] text-[#10233A] sm:text-6xl lg:text-7xl">The future is shaped<br /><i>one life at a time.</i></h2>
-            <p className="mt-6 max-w-xl text-base leading-7 text-[#10233A]/75">Take the first step. Connect with EM Mentorship and discover a community committed to growth, purpose, and becoming.</p>
+            <p className="mt-6 max-w-xl text-base leading-7 text-[#10233A]/75">Take the first step. Contact EM Mentorship to learn about the WhatsApp group and the initiative’s current activities.</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
             <button onClick={() => onNavigate('join')} className="inline-flex min-h-14 items-center justify-center gap-3 bg-[#0B192C] px-7 text-xs font-bold uppercase tracking-[.13em] text-white transition hover:bg-[#173454]">Join EM Mentorship <ArrowRight className="h-4 w-4" /></button>
