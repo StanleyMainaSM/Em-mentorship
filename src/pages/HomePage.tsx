@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   ArrowRight, BookOpen, Compass, GraduationCap, HeartHandshake,
-  MapPin, ShieldCheck, Sparkles, Users, UserRound
+  MapPin, ShieldCheck, Sparkles, Users
 } from 'lucide-react';
 import { IMAGES, OFFICIAL_PROGRAMMES, ORGANIZATION, SEVEN_PILLARS } from '../data/organization';
 import { PageId } from '../types/navigation';
@@ -179,7 +179,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </div>
           </Reveal>
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {OFFICIAL_PROGRAMMES.slice(0, 6).map((programme, index) => (
+            {OFFICIAL_PROGRAMMES.slice(0, 6).map((programme) => (
               <Reveal key={programme.id}>
                 <article className="lift-card flex h-full flex-col border border-[#E7E0D3] bg-[#FBFAF7] p-7">
                   <p className="font-mono text-xs text-[#A77C16]">{programme.index}</p>
