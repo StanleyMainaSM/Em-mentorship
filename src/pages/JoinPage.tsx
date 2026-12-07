@@ -133,6 +133,10 @@ export const JoinPage: React.FC<JoinPageProps> = ({ onNavigate }) => {
 
       <section className="bg-white py-14 lg:py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 flex items-start gap-3 border border-[#D8C99F] bg-[#FBF8EF] px-5 py-4 text-sm leading-6 text-[#394454]">
+            <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#9A7412]" aria-hidden="true" />
+            <p><strong className="text-[#10233A]">Privacy and safeguarding:</strong> Your answers stay in this page until you choose to prepare and send an inquiry through your own email or WhatsApp account. This form does not submit or store applications on a server. Applicants under 18 should complete this with a parent or guardian and involve them before sending.</p>
+          </div>
           <Reveal>
             {/* Track Selector */}
             <div className="mb-8">
