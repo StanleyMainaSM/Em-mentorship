@@ -83,8 +83,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <Reveal>
             <div className="relative">
               <div className="absolute -left-5 -top-5 h-28 w-28 border-l-2 border-t-2 border-[#D4AF37]" />
-              <div className="relative aspect-[5/4] overflow-hidden bg-[#E8E1D3]">
-                <ResilientImage src={IMAGES.about} alt="Illustrative scene representing mentorship and leadership development" fallbackTitle="Growing together" className="h-full w-full object-cover" />
+              <div className="relative flex aspect-[5/4] items-end overflow-hidden bg-[#0B192C] p-8 text-white sm:p-10">
+                <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_78%_22%,rgba(212,175,55,.26),transparent_38%),linear-gradient(135deg,#0B192C_0%,#132844_100%)]" />
+                <div aria-hidden="true" className="absolute right-8 top-8 h-40 w-40 rounded-full border border-[#E7CA74]/25 sm:right-12 sm:top-12 sm:h-56 sm:w-56" />
+                <div aria-hidden="true" className="absolute right-16 top-16 h-24 w-24 rounded-full border border-[#E7CA74]/30 sm:right-20 sm:top-20 sm:h-40 sm:w-40" />
+                <div className="relative z-10 max-w-md">
+                  <p className="eyebrow text-[#E7CA74]">The heart of our work</p>
+                  <p className="mt-5 font-serif text-5xl font-semibold leading-[.95] sm:text-6xl">Purpose is<br /><i className="text-[#E7CA74]">nurtured.</i></p>
+                  <p className="mt-5 max-w-xs text-sm leading-7 text-white/70">Learn today. Lead tomorrow.</p>
+                </div>
               </div>
               <div className="absolute -bottom-7 -right-4 max-w-[230px] bg-[#0B192C] p-5 text-white shadow-xl sm:-right-7 sm:p-7">
                 <p className="font-serif text-3xl italic text-[#E7CA74]">Learn today.</p>
@@ -200,10 +207,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       </section>
 
       {/* APPROACH PHOTO BAND */}
-      <section className="grid min-h-[520px] bg-[#0B192C] lg:grid-cols-2">
-        <div className="relative min-h-[360px] overflow-hidden">
-          <ResilientImage src={IMAGES.approach} alt="Illustrative image of young people in a mentorship discussion" fallbackTitle="A place to grow" className="absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-[#07111F]/25" />
+      <section className="relative isolate grid min-h-[440px] overflow-hidden bg-[#0B192C] lg:grid-cols-[.72fr_1.28fr]">
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_18%_55%,rgba(212,175,55,.16),transparent_42%),linear-gradient(115deg,#07111F,#132844)]" />
+        <div className="relative flex min-h-[260px] items-center justify-center overflow-hidden px-8 py-12 lg:min-h-full">
+          <div aria-hidden="true" className="absolute h-64 w-64 rounded-full border border-[#E7CA74]/25 sm:h-80 sm:w-80" />
+          <div aria-hidden="true" className="absolute h-44 w-44 rounded-full border border-[#E7CA74]/30 sm:h-60 sm:w-60" />
+          <div className="relative text-center">
+            <p className="font-serif text-7xl font-semibold tracking-tight text-[#E7CA74] sm:text-8xl">EM</p>
+            <p className="mt-2 text-[10px] font-bold uppercase tracking-[.32em] text-white/65">Mentorship</p>
+          </div>
         </div>
         <div className="flex items-center px-7 py-16 text-white sm:px-12 lg:px-16 xl:px-24">
           <Reveal>
