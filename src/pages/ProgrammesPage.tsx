@@ -77,7 +77,7 @@ export const ProgrammesPage: React.FC<ProgrammesPageProps> = ({ onNavigate }) =>
               <div className="lg:col-span-6 border border-[#E1E5EC] rounded-md p-6 sm:p-8 lg:p-10 bg-white lg:sticky lg:top-24">
                 <div className="text-xs text-slate-500 flex items-center gap-2">
                   <span className="font-mono font-semibold text-[#9A7412] tabular-nums">
-                    Programme {selectedProgramme.index}
+                    Framework area {selectedProgramme.index}
                   </span>
                   <span aria-hidden="true">&middot;</span>
                   <span>{selectedProgramme.pillarConnection}</span>
@@ -97,7 +97,7 @@ export const ProgrammesPage: React.FC<ProgrammesPageProps> = ({ onNavigate }) =>
                     onClick={() => onNavigate('join')}
                     className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0B192C] hover:bg-[#132844] rounded-md transition-colors min-h-[44px]"
                   >
-                    <span>Inquire or Join</span>
+                    <span>Explore ways to connect</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                   <button
