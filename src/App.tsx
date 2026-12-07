@@ -16,10 +16,11 @@ import { EventsPage } from './pages/EventsPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { ContactPage } from './pages/ContactPage';
 import { JoinPage } from './pages/JoinPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { PageId, ROUTES, resolvePageFromPath } from './types/navigation';
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageId>(() =>
+  const [currentPage, setCurrentPage] = useState<PageId | null>(() =>
     resolvePageFromPath(window.location.pathname)
   );
 
@@ -42,12 +43,23 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (!currentPage) {
+      document.title = 'Page Not Found | EM Mentorship';
+      const descTag = document.querySelector('meta[name="description"]');
+      if (descTag) descTag.setAttribute('content', 'The requested page could not be found. Return to the EM Mentorship homepage or contact our team.');
+      const robotsTag = document.querySelector('meta[name="robots"]');
+      if (robotsTag) robotsTag.setAttribute('content', 'noindex, follow');
+      return;
+    }
+
     const meta = ROUTES[currentPage];
     document.title = meta.title;
     const descTag = document.querySelector('meta[name="description"]');
     if (descTag) {
       descTag.setAttribute('content', meta.description);
     }
+    const robotsTag = document.querySelector('meta[name="robots"]');
+    if (robotsTag) robotsTag.setAttribute('content', 'index, follow, max-image-preview:large');
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) {
       ogTitle.setAttribute('content', meta.title);
@@ -104,7 +116,7 @@ export default function App() {
       case 'join':
         return <JoinPage onNavigate={navigate} />;
       default:
-        return <HomePage onNavigate={navigate} />;
+        return <NotFoundPage onNavigate={navigate} />;
     }
   };
 

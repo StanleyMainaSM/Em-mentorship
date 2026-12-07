@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-and-typecheck:
@@ -19,10 +19,23 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
-      - name: Install dependencies
-        run: npm install
+          node-version: 22.14.0
+      - name: Generate lockfile if this is the initial setup
+        if: hashFiles('package-lock.json') == ''
+        run: npm install --package-lock-only --ignore-scripts
+      - name: Commit generated lockfile to main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && hashFiles('package-lock.json') != ''
+        run: |
+          git add package-lock.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: add reproducible npm lockfile"
+            git push
+          fi
+      - name: Install dependencies reproducibly
+        run: npm ci
       - name: Type-check
-        run: npm run lint
+        run: npm run typecheck
       - name: Build production website
         run: npm run build

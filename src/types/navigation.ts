@@ -112,8 +112,8 @@ export const ROUTES: Record<PageId, RouteMeta> = {
   },
 };
 
-export function resolvePageFromPath(pathname: string): PageId {
+export function resolvePageFromPath(pathname: string): PageId | null {
   const normalized = pathname.replace(/\/+$/, '') || '/';
-  const match = Object.values(ROUTES).find((r) => r.path === normalized);
-  return match ? match.id : 'home';
+  const match = Object.values(ROUTES).find((route) => route.path === normalized);
+  return match?.id ?? null;
 }

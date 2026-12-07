@@ -5,7 +5,7 @@ import { PageId, ROUTES } from '../types/navigation';
 import { ORGANIZATION } from '../data/organization';
 
 interface HeaderProps {
-  currentPage: PageId;
+  currentPage: PageId | null;
   onNavigate: (page: PageId) => void;
 }
 
@@ -44,7 +44,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
         <nav aria-label="Main navigation" className="hidden items-center gap-7 xl:flex">
           {PRIMARY_NAV_IDS.map((id) => {
             const route = ROUTES[id];
-            const active = currentPage === id || (id === 'about' && ['approach', 'impact'].includes(currentPage));
+            const active = currentPage === id || (id === 'about' && currentPage !== null && ['approach', 'impact'].includes(currentPage));
             return (
               <a
                 key={id}
