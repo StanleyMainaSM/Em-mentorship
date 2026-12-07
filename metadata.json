@@ -1,0 +1,8 @@
+{
+  "name": "EM Mentorship",
+  "description": "Official organizational website of EM Mentorship in Nairobi, Kenya — Nurturing Purpose, Building Character, and Shaping the Future for youth aged 13 to 23.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

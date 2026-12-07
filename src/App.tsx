@@ -1,0 +1,106 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { useCallback, useEffect, useState } from 'react';
+import { Header } from './components/Header';
+import { Footer } from './components/Footer';
+import { HomePage } from './pages/HomePage';
+import { AboutPage } from './pages/AboutPage';
+import { PillarsPage } from './pages/PillarsPage';
+import { ProgrammesPage } from './pages/ProgrammesPage';
+import { ApproachPage } from './pages/ApproachPage';
+import { ImpactPage } from './pages/ImpactPage';
+import { EventsPage } from './pages/EventsPage';
+import { GalleryPage } from './pages/GalleryPage';
+import { ContactPage } from './pages/ContactPage';
+import { JoinPage } from './pages/JoinPage';
+import { PageId, ROUTES, resolvePageFromPath } from './types/navigation';
+
+export default function App() {
+  const [currentPage, setCurrentPage] = useState<PageId>(() =>
+    resolvePageFromPath(window.location.pathname)
+  );
+
+  const navigate = useCallback((page: PageId) => {
+    const target = ROUTES[page];
+    if (!target) return;
+    if (window.location.pathname !== target.path) {
+      window.history.pushState({ page }, '', target.path);
+    }
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPage(resolvePageFromPath(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    const meta = ROUTES[currentPage];
+    document.title = meta.title;
+    const descTag = document.querySelector('meta[name="description"]');
+    if (descTag) {
+      descTag.setAttribute('content', meta.description);
+    }
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) {
+      ogTitle.setAttribute('content', meta.title);
+    }
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) {
+      ogDesc.setAttribute('content', meta.description);
+    }
+  }, [currentPage]);
+
+  const renderPage = () => {
+    switch (currentPage) {
+      case 'home':
+        return <HomePage onNavigate={navigate} />;
+      case 'about':
+        return <AboutPage onNavigate={navigate} />;
+      case 'pillars':
+        return <PillarsPage onNavigate={navigate} />;
+      case 'programmes':
+        return <ProgrammesPage onNavigate={navigate} />;
+      case 'approach':
+        return <ApproachPage onNavigate={navigate} />;
+      case 'impact':
+        return <ImpactPage onNavigate={navigate} />;
+      case 'events':
+        return <EventsPage onNavigate={navigate} />;
+      case 'gallery':
+        return <GalleryPage onNavigate={navigate} />;
+      case 'contact':
+        return <ContactPage onNavigate={navigate} />;
+      case 'join':
+        return <JoinPage onNavigate={navigate} />;
+      default:
+        return <HomePage onNavigate={navigate} />;
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-white text-[#0B192C]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0B192C] focus:text-white focus:rounded-md focus:text-sm focus:font-semibold"
+      >
+        Skip to main content
+      </a>
+
+      <Header currentPage={currentPage} onNavigate={navigate} />
+
+      <main id="main-content" className="flex-1">
+        {renderPage()}
+      </main>
+
+      <Footer onNavigate={navigate} />
+    </div>
+  );
+}
