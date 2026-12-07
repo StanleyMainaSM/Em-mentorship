@@ -124,7 +124,7 @@ export const ImpactPage: React.FC<ImpactPageProps> = ({ onNavigate }) => {
           </Reveal>
         </div>
       </section>
-    </div>
+
       {/* Participant Stories and Consent */}
       <section className="bg-white py-16 lg:py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -146,6 +146,7 @@ export const ImpactPage: React.FC<ImpactPageProps> = ({ onNavigate }) => {
           </Reveal>
         </div>
       </section>
+    </div>
 
   );
 };
