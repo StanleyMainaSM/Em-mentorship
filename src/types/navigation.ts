@@ -54,7 +54,7 @@ export const ROUTES: Record<PageId, RouteMeta> = {
     shortLabel: 'Programmes',
     title: 'Programmes and Activities | EM Mentorship',
     description:
-      'Ten official mentorship, discipleship, life skills, career guidance, counselling, talent, outreach, and parent engagement activities.',
+      'The activities EM Mentorship currently undertakes, its wider programme framework and areas it hopes to develop.',
   },
   approach: {
     id: 'approach',
@@ -72,7 +72,7 @@ export const ROUTES: Record<PageId, RouteMeta> = {
     shortLabel: 'Impact',
     title: 'Our Impact | EM Mentorship',
     description:
-      'More than 50 young people aged 13–23 reached in Nairobi, Kenya, alongside EM Mentorship’s long-term commitments.',
+      'A transparent overview of EM Mentorship as a developing initiative, its intended audience and its longer-term direction.',
   },
   events: {
     id: 'events',
@@ -106,9 +106,9 @@ export const ROUTES: Record<PageId, RouteMeta> = {
     path: '/join',
     label: 'Join EM Mentorship',
     shortLabel: 'Join Us',
-    title: 'Join EM Mentorship | Apply or Inquire',
+    title: 'Connect with EM Mentorship | Joining and Enquiries',
     description:
-      'Register interest to join EM Mentorship as a young person aged 13–23, volunteer mentor, or community collaborator in Nairobi, Kenya.',
+      'Find out how to connect with EM Mentorship through its WhatsApp group or make an exploratory enquiry about possible involvement or collaboration.',
   },
 };
 
