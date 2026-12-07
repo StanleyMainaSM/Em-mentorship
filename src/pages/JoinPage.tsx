@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AlertCircle, CheckCircle2, ArrowRight } from 'lucide-react';
+import { AlertCircle, ArrowRight, Info, Mail, MessageCircle } from 'lucide-react';
 import { ORGANIZATION, SEVEN_PILLARS } from '../data/organization';
 import { PageId } from '../types/navigation';
 import { PageHeader } from '../components/PageHeader';
@@ -41,8 +41,7 @@ export const JoinPage: React.FC<JoinPageProps> = ({ onNavigate }) => {
   const [track, setTrack] = useState<JoinTrack>('mentee');
   const [form, setForm] = useState<JoinFormState>(INITIAL_JOIN);
   const [errors, setErrors] = useState<Partial<Record<keyof JoinFormState, string>>>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submittedSummary, setSubmittedSummary] = useState<{
+  const [preparedPreview, setPreparedPreview] = useState<{
     track: JoinTrack;
     data: JoinFormState;
   } | null>(null);
@@ -58,45 +57,73 @@ export const JoinPage: React.FC<JoinPageProps> = ({ onNavigate }) => {
       next.email = 'Please enter a valid email address.';
     }
     if (!form.phone.trim() || form.phone.trim().length < 7) {
-      next.phone = 'Please provide a contact telephone number.';
+      next.phone = 'Please provide a contact phone or WhatsApp number.';
     }
     if (requiresGuardian) {
       if (!form.guardianName.trim()) {
         next.guardianName = 'Parent or guardian name is required for applicants under 18.';
       }
       if (!form.guardianContact.trim()) {
-        next.guardianContact = 'Parent or guardian phone/email is required.';
+        next.guardianContact = 'Parent or guardian phone or email is required.';
       }
     }
     if (track === 'partner' && !form.institutionName.trim()) {
-      next.institutionName = 'Please provide your school or organization name.';
+      next.institutionName = 'Please provide your school, church, or organization name.';
     }
     if (!form.motivation.trim() || form.motivation.trim().length < 15) {
-      next.motivation = 'Please share a short statement (at least 15 characters).';
+      next.motivation = 'Please share a brief statement (at least 15 characters).';
     }
 
     setErrors(next);
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handlePrepare = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
+    setPreparedPreview({ track, data: { ...form } });
+  };
 
-    setIsSubmitting(true);
-    window.setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmittedSummary({ track, data: { ...form } });
-    }, 500);
+  const formatSummaryLines = (payload: { track: JoinTrack; data: JoinFormState }) => {
+    const trackLabel =
+      payload.track === 'mentee'
+        ? `Mentee Inquiry (Ages ${payload.data.ageBand})`
+        : payload.track === 'mentor'
+        ? 'Volunteer Mentor Inquiry'
+        : 'School / Community Collaboration Inquiry';
+
+    const lines = [
+      `Hello ${ORGANIZATION.founderName} (${ORGANIZATION.founderAlias}),`,
+      '',
+      `Pathway: ${trackLabel}`,
+      `Name: ${payload.data.fullName}`,
+      `Email: ${payload.data.email}`,
+      `Phone: ${payload.data.phone}`,
+    ];
+    if (payload.data.areaInNairobi.trim()) {
+      lines.push(`Area in Nairobi: ${payload.data.areaInNairobi.trim()}`);
+    }
+    if (payload.track === 'mentee' && payload.data.ageBand !== '19-23') {
+      lines.push(`Parent/Guardian: ${payload.data.guardianName}`);
+      lines.push(`Guardian Contact: ${payload.data.guardianContact}`);
+    }
+    if (payload.track === 'mentor') {
+      lines.push(`Pillar Alignment: ${payload.data.preferredPillar}`);
+    }
+    if (payload.track === 'partner') {
+      lines.push(`Institution: ${payload.data.institutionName}`);
+    }
+    lines.push('', 'Statement:', payload.data.motivation);
+    return lines.join('\n');
   };
 
   return (
     <div>
       <PageHeader
         currentPage="join"
-        kicker="Membership & Participation"
+        kicker="Participate in Nairobi"
         title="Join EM Mentorship"
-        subtitle="Apply to join a mentorship cohort (ages 13–23), volunteer as an ethical mentor, or initiate a school and community dialogue in Nairobi."
+        subtitle="Prepare an inquiry to join EM Mentorship as a young person aged 13–23, volunteer as a mentor, or connect your school or family."
         onNavigate={onNavigate}
         siblingLinks={[
           { id: 'contact', label: 'Contact Us' },
@@ -124,7 +151,7 @@ export const JoinPage: React.FC<JoinPageProps> = ({ onNavigate }) => {
                   onClick={() => {
                     setTrack('mentee');
                     setErrors({});
-                    setSubmittedSummary(null);
+                    setPreparedPreview(null);
                   }}
                   className={`text-left p-5 rounded-md border transition-colors ${
                     track === 'mentee'
@@ -151,7 +178,7 @@ export const JoinPage: React.FC<JoinPageProps> = ({ onNavigate }) => {
                   onClick={() => {
                     setTrack('mentor');
                     setErrors({});
-                    setSubmittedSummary(null);
+                    setPreparedPreview(null);
                   }}
                   className={`text-left p-5 rounded-md border transition-colors ${
                     track === 'mentor'
@@ -164,7 +191,7 @@ export const JoinPage: React.FC<JoinPageProps> = ({ onNavigate }) => {
                       track === 'mentor' ? 'text-[#E7CA74]' : 'text-[#9A7412]'
                     }`}
                   >
-                    Service &amp; Stewardship
+                    Service &amp; Discipleship
                   </p>
                   <p className="mt-1 font-serif text-xl font-semibold">
                     Volunteer as a Mentor
@@ -178,7 +205,7 @@ export const JoinPage: React.FC<JoinPageProps> = ({ onNavigate }) => {
                   onClick={() => {
                     setTrack('partner');
                     setErrors({});
-                    setSubmittedSummary(null);
+                    setPreparedPreview(null);
                   }}
                   className={`text-left p-5 rounded-md border transition-colors ${
                     track === 'partner'
@@ -191,7 +218,7 @@ export const JoinPage: React.FC<JoinPageProps> = ({ onNavigate }) => {
                       track === 'partner' ? 'text-[#E7CA74]' : 'text-[#9A7412]'
                     }`}
                   >
-                    Schools &amp; Institutions
+                    Schools &amp; Families
                   </p>
                   <p className="mt-1 font-serif text-xl font-semibold">
                     Collaborate With Us
@@ -200,83 +227,86 @@ export const JoinPage: React.FC<JoinPageProps> = ({ onNavigate }) => {
               </div>
             </div>
 
-            {/* Confirmation Screen or Form */}
-            {submittedSummary ? (
+            {/* Demonstration Preview Screen or Form */}
+            {preparedPreview ? (
               <div
                 role="status"
                 className="border border-[#C59B27] rounded-md p-8 sm:p-10 bg-[#F5F6F8]"
               >
                 <div className="flex items-start gap-4">
-                  <CheckCircle2
+                  <Info
                     className="w-6 h-6 text-[#9A7412] shrink-0 mt-1"
                     aria-hidden="true"
                   />
                   <div className="flex-1">
                     <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#9A7412]">
-                      Application Recorded
+                      Demonstration Preview &mdash; Not Automatically Submitted
                     </p>
                     <h2 className="mt-1 font-serif text-3xl font-semibold text-[#0B192C]">
-                      Thank you for applying, {submittedSummary.data.fullName}.
+                      Application summary prepared, {preparedPreview.data.fullName}.
                     </h2>
                     <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-                      Your{' '}
-                      <span className="font-semibold text-[#0B192C]">
-                        {submittedSummary.track === 'mentee'
-                          ? `Mentee Application (${submittedSummary.data.ageBand} cohort)`
-                          : submittedSummary.track === 'mentor'
-                          ? 'Volunteer Mentor Application'
-                          : 'Institutional Collaboration Inquiry'}
-                      </span>{' '}
-                      for EM Mentorship in Nairobi, Kenya has been captured for review.
+                      Online form storage is not yet active on this site. Please send
+                      your prepared details directly to {ORGANIZATION.founderName} (
+                      {ORGANIZATION.founderAlias}) using Email or WhatsApp below.
                     </p>
 
                     <dl className="mt-6 bg-white border border-[#E1E5EC] rounded-md divide-y divide-[#E1E5EC] text-sm">
                       <div className="px-4 py-3 flex justify-between gap-4">
                         <dt className="text-slate-500">Applicant</dt>
                         <dd className="font-semibold text-[#0B192C]">
-                          {submittedSummary.data.fullName}
+                          {preparedPreview.data.fullName}
                         </dd>
                       </div>
                       <div className="px-4 py-3 flex justify-between gap-4">
                         <dt className="text-slate-500">Email</dt>
                         <dd className="font-semibold text-[#0B192C]">
-                          {submittedSummary.data.email}
+                          {preparedPreview.data.email}
                         </dd>
                       </div>
                       <div className="px-4 py-3 flex justify-between gap-4">
-                        <dt className="text-slate-500">Telephone</dt>
+                        <dt className="text-slate-500">Phone / WhatsApp</dt>
                         <dd className="font-semibold text-[#0B192C] tabular-nums">
-                          {submittedSummary.data.phone}
+                          {preparedPreview.data.phone}
                         </dd>
                       </div>
-                      {submittedSummary.track === 'mentee' && (
+                      {preparedPreview.track === 'mentee' && (
                         <div className="px-4 py-3 flex justify-between gap-4">
                           <dt className="text-slate-500">Age Bracket</dt>
                           <dd className="font-semibold text-[#0B192C] tabular-nums">
-                            {submittedSummary.data.ageBand} Years
+                            {preparedPreview.data.ageBand} Years
                           </dd>
                         </div>
                       )}
                     </dl>
 
-                    <div className="mt-7 flex flex-wrap items-center gap-4">
+                    <div className="mt-7 flex flex-wrap items-center gap-3">
+                      <a
+                        href={`${ORGANIZATION.emailHref}?subject=${encodeURIComponent(
+                          `EM Mentorship Inquiry — ${preparedPreview.data.fullName}`
+                        )}&body=${encodeURIComponent(formatSummaryLines(preparedPreview))}`}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0B192C] hover:bg-[#132844] rounded-md transition-colors min-h-[44px]"
+                      >
+                        <Mail className="w-4 h-4" aria-hidden="true" />
+                        <span>Send via Email</span>
+                      </a>
+                      <a
+                        href={`${ORGANIZATION.whatsappUrl}?text=${encodeURIComponent(
+                          formatSummaryLines(preparedPreview)
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#0B192C] bg-[#D4AF37] hover:bg-[#E7CA74] rounded-md transition-colors min-h-[44px]"
+                      >
+                        <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                        <span>Send via WhatsApp</span>
+                      </a>
                       <button
                         type="button"
-                        onClick={() => {
-                          setSubmittedSummary(null);
-                          setForm(INITIAL_JOIN);
-                        }}
-                        className="px-5 py-2.5 text-sm font-semibold text-white bg-[#0B192C] hover:bg-[#132844] rounded-md transition-colors min-h-[44px]"
+                        onClick={() => setPreparedPreview(null)}
+                        className="px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-[#0B192C] underline min-h-[44px]"
                       >
-                        Submit Another Application
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onNavigate('programmes')}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#9A7412] hover:text-[#0B192C] transition-colors"
-                      >
-                        <span>Review Programmes</span>
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        Edit Details
                       </button>
                     </div>
                   </div>
@@ -284,24 +314,23 @@ export const JoinPage: React.FC<JoinPageProps> = ({ onNavigate }) => {
               </div>
             ) : (
               <form
-                onSubmit={handleSubmit}
+                onSubmit={handlePrepare}
                 noValidate
                 className="border border-[#E1E5EC] rounded-md p-6 sm:p-8 lg:p-10 bg-white space-y-6"
               >
                 <div className="pb-4 border-b border-[#E1E5EC]">
                   <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0B192C]">
                     {track === 'mentee'
-                      ? 'Mentee Registration (Ages 13–23)'
+                      ? 'Mentee Inquiry Form (Ages 13–23)'
                       : track === 'mentor'
-                      ? 'Volunteer Mentor Application'
-                      : 'School & Community Collaboration'}
+                      ? 'Volunteer Mentor Inquiry Form'
+                      : 'School, Church & Community Collaboration'}
                   </h2>
-                  <p className="mt-1.5 text-sm text-slate-600">
-                    {track === 'mentee'
-                      ? 'Applicants under 18 years are required to include parent or guardian consent details.'
-                      : track === 'mentor'
-                      ? 'Mentors undergo vetting and orientation in line with our youth safeguarding standards.'
-                      : 'Connect with our Nairobi secretariat regarding school workshops or youth outreach.'}
+                  <p className="mt-1.5 text-xs sm:text-sm text-slate-600">
+                    Form Preview: Completing this form validates your details and
+                    prepares a summary to send directly to {ORGANIZATION.founderName} (
+                    {ORGANIZATION.email} /{' '}
+                    <span className="tabular-nums">{ORGANIZATION.phoneDisplay}</span>).
                   </p>
                 </div>
 
@@ -322,7 +351,7 @@ export const JoinPage: React.FC<JoinPageProps> = ({ onNavigate }) => {
                         if (errors.fullName) setErrors({ ...errors, fullName: undefined });
                       }}
                       aria-invalid={Boolean(errors.fullName)}
-                      placeholder="Full legal name"
+                      placeholder="Full name"
                       className={`w-full px-3.5 py-2.5 text-sm rounded-md border bg-white text-[#0B192C] ${
                         errors.fullName ? 'border-red-600' : 'border-[#E1E5EC]'
                       }`}
@@ -369,7 +398,7 @@ export const JoinPage: React.FC<JoinPageProps> = ({ onNavigate }) => {
                       htmlFor="join-phone"
                       className="block text-sm font-medium text-[#0B192C] mb-1.5"
                     >
-                      Telephone Number *
+                      Phone / WhatsApp Number *
                     </label>
                     <input
                       id="join-phone"
@@ -398,14 +427,14 @@ export const JoinPage: React.FC<JoinPageProps> = ({ onNavigate }) => {
                       htmlFor="join-area"
                       className="block text-sm font-medium text-[#0B192C] mb-1.5"
                     >
-                      Area / Estate in Nairobi
+                      Area in Nairobi
                     </label>
                     <input
                       id="join-area"
                       type="text"
                       value={form.areaInNairobi}
                       onChange={(e) => setForm({ ...form, areaInNairobi: e.target.value })}
-                      placeholder="e.g. Westlands, Kilimani, Lang'ata"
+                      placeholder="e.g. Nairobi estate or school area"
                       className="w-full px-3.5 py-2.5 text-sm rounded-md border border-[#E1E5EC] bg-white text-[#0B192C]"
                     />
                   </div>
@@ -415,7 +444,7 @@ export const JoinPage: React.FC<JoinPageProps> = ({ onNavigate }) => {
                   <div className="space-y-5 pt-2">
                     <div>
                       <span className="block text-sm font-medium text-[#0B192C] mb-2">
-                        Age Cohort *
+                        Age Group *
                       </span>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         {(['13-15', '16-18', '19-23'] as const).map((band) => (
@@ -438,7 +467,7 @@ export const JoinPage: React.FC<JoinPageProps> = ({ onNavigate }) => {
                     {requiresGuardian && (
                       <div className="bg-[#F5F6F8] border border-[#E1E5EC] rounded-md p-5 space-y-4">
                         <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#9A7412]">
-                          Parent / Guardian Consent Details (Required Under Age 18)
+                          Parent / Guardian Details (Required Under Age 18)
                         </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
@@ -507,7 +536,7 @@ export const JoinPage: React.FC<JoinPageProps> = ({ onNavigate }) => {
                       htmlFor="mentor-pillar"
                       className="block text-sm font-medium text-[#0B192C] mb-1.5"
                     >
-                      Primary Pillar of Alignment
+                      Official Pillar of Alignment
                     </label>
                     <select
                       id="mentor-pillar"
@@ -532,7 +561,7 @@ export const JoinPage: React.FC<JoinPageProps> = ({ onNavigate }) => {
                       htmlFor="partner-institution"
                       className="block text-sm font-medium text-[#0B192C] mb-1.5"
                     >
-                      School, Campus, or Organization Name *
+                      School, Church, or Organization Name *
                     </label>
                     <input
                       id="partner-institution"
@@ -544,7 +573,7 @@ export const JoinPage: React.FC<JoinPageProps> = ({ onNavigate }) => {
                           setErrors({ ...errors, institutionName: undefined });
                       }}
                       aria-invalid={Boolean(errors.institutionName)}
-                      placeholder="Name of institution in Nairobi"
+                      placeholder="Name of school or organization"
                       className={`w-full px-3.5 py-2.5 text-sm rounded-md border bg-white text-[#0B192C] ${
                         errors.institutionName ? 'border-red-600' : 'border-[#E1E5EC]'
                       }`}
@@ -563,10 +592,10 @@ export const JoinPage: React.FC<JoinPageProps> = ({ onNavigate }) => {
                     className="block text-sm font-medium text-[#0B192C] mb-1.5"
                   >
                     {track === 'mentee'
-                      ? 'What do you hope to learn and grow in through EM Mentorship? *'
+                      ? 'What areas would you like to grow in through EM Mentorship? *'
                       : track === 'mentor'
-                      ? 'Briefly share your background and motivation to mentor youth (13–23) *'
-                      : 'How would your institution like to engage with EM Mentorship? *'}
+                      ? 'Briefly share your background and heart for mentoring youth (13–23) *'
+                      : 'How would your school or community group like to collaborate with EM Mentorship? *'}
                   </label>
                   <textarea
                     id="join-motivation"
@@ -595,10 +624,9 @@ export const JoinPage: React.FC<JoinPageProps> = ({ onNavigate }) => {
                   </p>
                   <button
                     type="submit"
-                    disabled={isSubmitting}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#0B192C] hover:bg-[#132844] rounded-md transition-colors min-h-[44px] disabled:opacity-60"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#0B192C] hover:bg-[#132844] rounded-md transition-colors min-h-[44px]"
                   >
-                    <span>{isSubmitting ? 'Submitting Application...' : 'Submit Application'}</span>
+                    <span>Prepare Application Summary</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>

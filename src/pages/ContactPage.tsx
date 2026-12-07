@@ -2,11 +2,13 @@ import React, { useState } from 'react';
 import {
   Mail,
   MapPin,
-  Clock,
-  CheckCircle2,
+  Phone,
+  MessageCircle,
+  User,
   AlertCircle,
   ArrowRight,
-  Send,
+  ArrowUpRight,
+  Info,
 } from 'lucide-react';
 import { ORGANIZATION } from '../data/organization';
 import { PageId } from '../types/navigation';
@@ -27,7 +29,7 @@ interface ContactFormState {
 const INITIAL_FORM: ContactFormState = {
   fullName: '',
   email: '',
-  inquiryType: 'General Organizational Inquiry',
+  inquiryType: 'General Mentorship Inquiry',
   message: '',
 };
 
@@ -36,8 +38,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
   const [errors, setErrors] = useState<Partial<Record<keyof ContactFormState, string>>>(
     {}
   );
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submittedRecord, setSubmittedRecord] = useState<ContactFormState | null>(null);
+  const [preparedPreview, setPreparedPreview] = useState<ContactFormState | null>(null);
 
   const validate = (): boolean => {
     const nextErrors: Partial<Record<keyof ContactFormState, string>> = {};
@@ -54,25 +55,47 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handlePrepare = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
+    setPreparedPreview({ ...form });
+  };
 
-    setIsSubmitting(true);
-    window.setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmittedRecord({ ...form });
-      setForm(INITIAL_FORM);
-    }, 500);
+  const buildEmailHref = (data: ContactFormState) => {
+    const subject = `EM Mentorship Inquiry: ${data.inquiryType}`;
+    const body = [
+      `Hello ${ORGANIZATION.founderName},`,
+      '',
+      `Name: ${data.fullName}`,
+      `Email: ${data.email}`,
+      `Topic: ${data.inquiryType}`,
+      '',
+      'Message:',
+      data.message,
+    ].join('\n');
+    return `${ORGANIZATION.emailHref}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+  };
+
+  const buildWhatsAppHref = (data: ContactFormState) => {
+    const text = [
+      `Hello ${ORGANIZATION.founderName} (${ORGANIZATION.founderAlias}),`,
+      `Name: ${data.fullName}`,
+      `Email: ${data.email}`,
+      `Topic: ${data.inquiryType}`,
+      `Message: ${data.message}`,
+    ].join('\n');
+    return `${ORGANIZATION.whatsappUrl}?text=${encodeURIComponent(text)}`;
   };
 
   return (
     <div>
       <PageHeader
         currentPage="contact"
-        kicker="Nairobi Secretariat"
+        kicker="Official Contact"
         title="Contact Us"
-        subtitle="Reach out to EM Mentorship in Nairobi, Kenya for parent inquiries, school engagement, mentorship questions, or organizational briefings."
+        subtitle="Reach Elick Mungai Mongare (Minister Eric) at EM Mentorship in Nairobi, Kenya for mentorship inquiries, parent conversations, or guidance support."
         onNavigate={onNavigate}
         siblingLinks={[
           { id: 'contact', label: 'Contact Us' },
@@ -84,23 +107,87 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-              {/* Contact Information Column */}
+              {/* Official Contact Information Column */}
               <div className="lg:col-span-5 space-y-6">
                 <div>
                   <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#9A7412] mb-2">
-                    Direct Correspondence
+                    Founder &amp; Contact Person
                   </p>
                   <h2 className="font-serif text-3xl font-semibold text-[#0B192C]">
-                    We welcome thoughtful inquiries.
+                    Direct Channels
                   </h2>
                   <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-                    Whether you are a young person aged 13–23, a parent or guardian, or
-                    a school representative in Nairobi, our secretariat responds within
-                    two working days.
+                    Young people aged 13–23, parents, families, and community contacts
+                    in Nairobi can connect directly via phone, WhatsApp, or email.
                   </p>
                 </div>
 
                 <div className="border border-[#E1E5EC] rounded-md divide-y divide-[#E1E5EC] bg-[#F5F6F8]">
+                  <div className="p-5 flex items-start gap-3.5">
+                    <User
+                      className="w-5 h-5 text-[#9A7412] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <p className="text-xs uppercase tracking-[0.12em] text-slate-500">
+                        Contact Person
+                      </p>
+                      <p className="mt-1 text-sm font-semibold text-[#0B192C]">
+                        {ORGANIZATION.founderName} ({ORGANIZATION.founderAlias})
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="p-5 flex items-start gap-3.5">
+                    <Phone
+                      className="w-5 h-5 text-[#9A7412] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <p className="text-xs uppercase tracking-[0.12em] text-slate-500">
+                        Phone / WhatsApp
+                      </p>
+                      <div className="mt-1 flex flex-wrap items-center gap-3">
+                        <a
+                          href={ORGANIZATION.phoneHref}
+                          className="text-sm font-semibold text-[#0B192C] hover:text-[#9A7412] transition-colors tabular-nums"
+                        >
+                          {ORGANIZATION.phoneDisplay}
+                        </a>
+                        <span aria-hidden="true" className="text-slate-400">
+                          &middot;
+                        </span>
+                        <a
+                          href={ORGANIZATION.whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#9A7412] hover:text-[#0B192C] transition-colors"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Message on WhatsApp</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-5 flex items-start gap-3.5">
+                    <Mail
+                      className="w-5 h-5 text-[#9A7412] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <p className="text-xs uppercase tracking-[0.12em] text-slate-500">
+                        Email
+                      </p>
+                      <a
+                        href={ORGANIZATION.emailHref}
+                        className="mt-1 inline-block text-sm font-semibold text-[#0B192C] hover:text-[#9A7412] transition-colors break-all"
+                      >
+                        {ORGANIZATION.email}
+                      </a>
+                    </div>
+                  </div>
+
                   <div className="p-5 flex items-start gap-3.5">
                     <MapPin
                       className="w-5 h-5 text-[#9A7412] shrink-0 mt-0.5"
@@ -115,48 +202,49 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                       </p>
                     </div>
                   </div>
+                </div>
 
-                  <div className="p-5 flex items-start gap-3.5">
-                    <Mail
-                      className="w-5 h-5 text-[#9A7412] shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <p className="text-xs uppercase tracking-[0.12em] text-slate-500">
-                        Email
-                      </p>
-                      <a
-                        href={`mailto:${ORGANIZATION.email}`}
-                        className="mt-1 inline-block text-sm font-semibold text-[#0B192C] hover:text-[#9A7412] transition-colors"
-                      >
-                        {ORGANIZATION.email}
-                      </a>
-                    </div>
+                {/* Official Social Links */}
+                <div className="border border-[#E1E5EC] rounded-md p-6 bg-white space-y-3">
+                  <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#9A7412]">
+                    Social Media
+                  </p>
+                  <div className="flex flex-wrap items-center gap-4 text-sm">
+                    <a
+                      href={ORGANIZATION.tiktokUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-semibold text-[#0B192C] hover:text-[#9A7412] transition-colors"
+                    >
+                      <span>Official TikTok</span>
+                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                    </a>
+                    <span aria-hidden="true" className="text-slate-300">
+                      |
+                    </span>
+                    <a
+                      href={ORGANIZATION.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-semibold text-[#0B192C] hover:text-[#9A7412] transition-colors"
+                    >
+                      <span>WhatsApp Contact</span>
+                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                    </a>
                   </div>
-
-                  <div className="p-5 flex items-start gap-3.5">
-                    <Clock
-                      className="w-5 h-5 text-[#9A7412] shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <p className="text-xs uppercase tracking-[0.12em] text-slate-500">
-                        Response Hours
-                      </p>
-                      <p className="mt-1 text-sm font-semibold text-[#0B192C]">
-                        {ORGANIZATION.officeHours}
-                      </p>
-                    </div>
-                  </div>
+                  <p className="text-xs text-slate-500">
+                    Other social media platforms (Instagram, YouTube): Official handles
+                    not yet supplied.
+                  </p>
                 </div>
 
                 <div className="border border-[#E1E5EC] rounded-md p-6 bg-white">
                   <p className="font-serif text-xl font-semibold text-[#0B192C]">
-                    Looking to apply directly?
+                    Looking to register interest?
                   </p>
                   <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                    Use our structured application portal to register interest as a
-                    mentee (ages 13–23) or volunteer mentor.
+                    Use the Join EM Mentorship page to prepare a structured mentee,
+                    mentor, or family inquiry.
                   </p>
                   <button
                     type="button"
@@ -169,76 +257,87 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                 </div>
               </div>
 
-              {/* Inquiry Form Column */}
+              {/* Inquiry Form Preview Column */}
               <div className="lg:col-span-7">
-                {submittedRecord ? (
+                {preparedPreview ? (
                   <div
                     role="status"
-                    className="border border-[#C59B27] rounded-md p-8 sm:p-10 bg-[#F5F6F8]"
+                    className="border border-[#C59B27] rounded-md p-8 sm:p-10 bg-[#F5F6F8] space-y-6"
                   >
-                    <div className="flex items-start gap-3.5">
-                      <CheckCircle2
-                        className="w-6 h-6 text-[#9A7412] shrink-0 mt-0.5"
+                    <div className="flex items-start gap-3">
+                      <Info
+                        className="w-5 h-5 text-[#9A7412] shrink-0 mt-1"
                         aria-hidden="true"
                       />
                       <div>
                         <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#9A7412]">
-                          Message Prepared
+                          Demonstration Preview &mdash; Ready to Send
                         </p>
                         <h3 className="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-[#0B192C]">
-                          Thank you, {submittedRecord.fullName}.
+                          Your inquiry is formatted, {preparedPreview.fullName}.
                         </h3>
-                        <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-                          Your inquiry regarding{' '}
-                          <span className="font-semibold text-[#0B192C]">
-                            {submittedRecord.inquiryType}
-                          </span>{' '}
-                          has been recorded for follow-up at{' '}
-                          <span className="font-semibold text-[#0B192C]">
-                            {submittedRecord.email}
-                          </span>
-                          .
+                        <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                          This website does not yet send messages automatically through
+                          a server database. Choose Email or WhatsApp below to deliver
+                          your inquiry directly to {ORGANIZATION.founderName}.
                         </p>
-
-                        <div className="mt-6 p-4 bg-white border border-[#E1E5EC] rounded-md text-sm text-slate-700">
-                          <p className="text-xs uppercase tracking-[0.1em] text-slate-500 mb-1.5">
-                            Summary of Your Note
-                          </p>
-                          <p className="leading-relaxed">{submittedRecord.message}</p>
-                        </div>
-
-                        <div className="mt-6 flex flex-wrap items-center gap-4">
-                          <button
-                            type="button"
-                            onClick={() => setSubmittedRecord(null)}
-                            className="px-5 py-2.5 text-sm font-semibold text-white bg-[#0B192C] hover:bg-[#132844] rounded-md transition-colors min-h-[44px]"
-                          >
-                            Send Another Inquiry
-                          </button>
-                          <a
-                            href={`mailto:${ORGANIZATION.email}?subject=${encodeURIComponent(
-                              submittedRecord.inquiryType
-                            )}`}
-                            className="text-sm font-semibold text-[#9A7412] hover:text-[#0B192C] transition-colors"
-                          >
-                            Open in Email Client
-                          </a>
-                        </div>
                       </div>
+                    </div>
+
+                    <div className="p-4 bg-white border border-[#E1E5EC] rounded-md text-sm text-slate-700 space-y-2">
+                      <p>
+                        <span className="font-semibold text-[#0B192C]">Topic:</span>{' '}
+                        {preparedPreview.inquiryType}
+                      </p>
+                      <p>
+                        <span className="font-semibold text-[#0B192C]">From:</span>{' '}
+                        {preparedPreview.fullName} ({preparedPreview.email})
+                      </p>
+                      <p className="pt-2 border-t border-[#E1E5EC] leading-relaxed">
+                        {preparedPreview.message}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3">
+                      <a
+                        href={buildEmailHref(preparedPreview)}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0B192C] hover:bg-[#132844] rounded-md transition-colors min-h-[44px]"
+                      >
+                        <Mail className="w-4 h-4" aria-hidden="true" />
+                        <span>Send via Email</span>
+                      </a>
+                      <a
+                        href={buildWhatsAppHref(preparedPreview)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#0B192C] bg-[#D4AF37] hover:bg-[#E7CA74] rounded-md transition-colors min-h-[44px]"
+                      >
+                        <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                        <span>Send via WhatsApp</span>
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => setPreparedPreview(null)}
+                        className="px-4 py-2.5 text-sm font-medium text-slate-700 hover:text-[#0B192C] underline min-h-[44px]"
+                      >
+                        Edit Message
+                      </button>
                     </div>
                   </div>
                 ) : (
                   <form
-                    onSubmit={handleSubmit}
+                    onSubmit={handlePrepare}
                     noValidate
                     className="border border-[#E1E5EC] rounded-md p-6 sm:p-8 lg:p-10 bg-white space-y-6"
                   >
                     <div>
                       <h3 className="font-serif text-2xl font-semibold text-[#0B192C]">
-                        Send an Inquiry
+                        Prepare an Inquiry
                       </h3>
-                      <p className="mt-1 text-sm text-slate-500">
-                        All fields marked with * are required.
+                      <p className="mt-1.5 text-xs sm:text-sm text-slate-600">
+                        Form Preview: Validating this form prepares your message so you
+                        can send it directly to {ORGANIZATION.email} or WhatsApp{' '}
+                        <span className="tabular-nums">{ORGANIZATION.phoneDisplay}</span>.
                       </p>
                     </div>
 
@@ -259,7 +358,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                             if (errors.fullName) setErrors({ ...errors, fullName: undefined });
                           }}
                           aria-invalid={Boolean(errors.fullName)}
-                          placeholder="e.g. Wanjiku Mwangi"
+                          placeholder="Your full name"
                           className={`w-full px-3.5 py-2.5 text-sm rounded-md border bg-white text-[#0B192C] ${
                             errors.fullName ? 'border-red-600' : 'border-[#E1E5EC]'
                           }`}
@@ -323,11 +422,11 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                         }
                         className="w-full px-3.5 py-2.5 text-sm rounded-md border border-[#E1E5EC] bg-white text-[#0B192C]"
                       >
-                        <option>General Organizational Inquiry</option>
-                        <option>Parent / Guardian Question</option>
-                        <option>Mentee Programme Information</option>
+                        <option>General Mentorship Inquiry</option>
+                        <option>Parent / Family Engagement Question</option>
+                        <option>Guidance and Counselling Inquiry</option>
                         <option>Volunteer Mentor Inquiry</option>
-                        <option>School or Community Collaboration</option>
+                        <option>School or Community Outreach</option>
                       </select>
                     </div>
 
@@ -347,7 +446,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                           if (errors.message) setErrors({ ...errors, message: undefined });
                         }}
                         aria-invalid={Boolean(errors.message)}
-                        placeholder="Share your question or how we can assist you..."
+                        placeholder="Share your question or how EM Mentorship can assist..."
                         className={`w-full px-3.5 py-2.5 text-sm rounded-md border bg-white text-[#0B192C] ${
                           errors.message ? 'border-red-600' : 'border-[#E1E5EC]'
                         }`}
@@ -363,17 +462,16 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                       )}
                     </div>
 
-                    <div className="pt-2 flex items-center justify-between gap-4">
+                    <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#E1E5EC]">
                       <p className="text-xs text-slate-500">
-                        Nairobi, Kenya &middot; {ORGANIZATION.motto}
+                        {ORGANIZATION.location} &middot; {ORGANIZATION.motto}
                       </p>
                       <button
                         type="submit"
-                        disabled={isSubmitting}
-                        className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#0B192C] hover:bg-[#132844] rounded-md transition-colors min-h-[44px] disabled:opacity-60"
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#0B192C] hover:bg-[#132844] rounded-md transition-colors min-h-[44px]"
                       >
-                        <Send className="w-4 h-4" aria-hidden="true" />
-                        <span>{isSubmitting ? 'Submitting...' : 'Submit Inquiry'}</span>
+                        <span>Prepare Inquiry</span>
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </button>
                     </div>
                   </form>

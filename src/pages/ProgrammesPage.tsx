@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { ACTIVITY_FORMATS, COHORT_PROGRAMMES } from '../data/organization';
+import {
+  OFFICIAL_PROGRAMMES,
+  PROPOSED_PROGRAMME_ENHANCEMENTS,
+} from '../data/organization';
 import { PageId } from '../types/navigation';
 import { PageHeader } from '../components/PageHeader';
 import { Reveal } from '../components/Reveal';
@@ -10,124 +13,101 @@ interface ProgrammesPageProps {
 }
 
 export const ProgrammesPage: React.FC<ProgrammesPageProps> = ({ onNavigate }) => {
-  const [selectedCohortCode, setSelectedCohortCode] = useState(
-    COHORT_PROGRAMMES[0].code
-  );
-  const selectedCohort =
-    COHORT_PROGRAMMES.find((c) => c.code === selectedCohortCode) ||
-    COHORT_PROGRAMMES[0];
+  const [selectedId, setSelectedId] = useState(OFFICIAL_PROGRAMMES[0].id);
+  const selectedProgramme =
+    OFFICIAL_PROGRAMMES.find((p) => p.id === selectedId) || OFFICIAL_PROGRAMMES[0];
 
   return (
     <div>
       <PageHeader
         currentPage="programmes"
-        kicker="Youth Pathways (Ages 13–23)"
+        kicker="Official Programmes & Activities"
         title="Programmes and Activities"
-        subtitle="Age-appropriate cohorts and practical mentorship formats designed to nurture purpose, build character, and cultivate leadership in Nairobi."
+        subtitle="Ten official mentorship, discipleship, guidance, and development activities designed to equip young people aged 13–23 in Nairobi, Kenya."
         onNavigate={onNavigate}
       />
 
-      {/* Interactive Age Cohort Selector */}
+      {/* Interactive 10 Official Programmes Catalogue */}
       <section className="bg-white py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="max-w-2xl mb-8">
+            <div className="max-w-2xl mb-10">
               <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#9A7412] mb-2">
-                Three Progressive Cohorts
+                Active Initiative Scope
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0B192C]">
-                Mentorship Structured by Stage of Growth
+                Ten Official Programmes
               </h2>
+              <p className="mt-3 text-base text-slate-600 leading-relaxed">
+                Select any programme below to review how it supports young people
+                spiritually, academically, emotionally, and practically.
+              </p>
             </div>
 
-            {/* Segmented Cohort Tabs */}
-            <div
-              role="tablist"
-              aria-label="Select age cohort"
-              className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8"
-            >
-              {COHORT_PROGRAMMES.map((cohort) => {
-                const isActive = cohort.code === selectedCohort.code;
-                return (
-                  <button
-                    key={cohort.code}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setSelectedCohortCode(cohort.code)}
-                    className={`text-left p-5 rounded-md border transition-colors ${
-                      isActive
-                        ? 'bg-[#0B192C] text-white border-[#0B192C]'
-                        : 'bg-[#F5F6F8] text-[#0B192C] border-[#E1E5EC] hover:border-[#C59B27]'
-                    }`}
-                  >
-                    <p
-                      className={`text-xs font-mono tabular-nums ${
-                        isActive ? 'text-[#E7CA74]' : 'text-[#9A7412]'
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {OFFICIAL_PROGRAMMES.map((prog) => {
+                  const isActive = prog.id === selectedProgramme.id;
+                  return (
+                    <button
+                      key={prog.id}
+                      type="button"
+                      onClick={() => setSelectedId(prog.id)}
+                      className={`text-left p-4 rounded-md border transition-colors ${
+                        isActive
+                          ? 'bg-[#0B192C] text-white border-[#0B192C]'
+                          : 'bg-[#F5F6F8] text-[#0B192C] border-[#E1E5EC] hover:border-[#C59B27]'
                       }`}
                     >
-                      {cohort.code} &middot; {cohort.ageGroup}
-                    </p>
-                    <p className="mt-1.5 font-serif text-xl font-semibold">
-                      {cohort.name}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
+                      <p
+                        className={`text-xs font-mono tabular-nums ${
+                          isActive ? 'text-[#E7CA74]' : 'text-[#9A7412]'
+                        }`}
+                      >
+                        {prog.index}
+                      </p>
+                      <p className="mt-1 font-serif text-lg font-semibold leading-snug">
+                        {prog.title}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
 
-            {/* Selected Cohort Panel */}
-            <div className="border border-[#E1E5EC] rounded-md p-6 sm:p-8 lg:p-10 bg-white">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <div className="lg:col-span-7">
-                  <div className="text-xs text-slate-500 flex items-center gap-2">
-                    <span className="font-mono font-semibold text-[#9A7412]">
-                      {selectedCohort.code}
-                    </span>
-                    <span aria-hidden="true">&middot;</span>
-                    <span className="tabular-nums">{selectedCohort.ageGroup}</span>
-                    <span aria-hidden="true">&middot;</span>
-                    <span>{selectedCohort.stageLabel}</span>
-                  </div>
-                  <h3 className="mt-2 font-serif text-3xl font-semibold text-[#0B192C]">
-                    {selectedCohort.name}
-                  </h3>
-                  <p className="mt-4 text-base text-slate-600 leading-relaxed max-w-2xl">
-                    {selectedCohort.description}
-                  </p>
-                  <p className="mt-5 text-sm text-slate-700">
-                    <span className="font-semibold text-[#0B192C]">Delivery Format: </span>
-                    {selectedCohort.format}
-                  </p>
+              <div className="lg:col-span-6 border border-[#E1E5EC] rounded-md p-6 sm:p-8 lg:p-10 bg-white lg:sticky lg:top-24">
+                <div className="text-xs text-slate-500 flex items-center gap-2">
+                  <span className="font-mono font-semibold text-[#9A7412] tabular-nums">
+                    Programme {selectedProgramme.index}
+                  </span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>{selectedProgramme.pillarConnection}</span>
                 </div>
 
-                <div className="lg:col-span-5 bg-[#F5F6F8] border border-[#E1E5EC] rounded-md p-6">
-                  <h4 className="text-xs font-semibold tracking-[0.14em] uppercase text-[#9A7412] mb-4">
-                    Core Curriculum Priorities
-                  </h4>
-                  <ul className="space-y-3">
-                    {selectedCohort.coreFocus.map((item) => (
-                      <li
-                        key={item}
-                        className="text-sm text-[#0B192C] flex items-start gap-2.5"
-                      >
-                        <span className="text-[#9A7412] font-semibold" aria-hidden="true">
-                          &mdash;
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-6 pt-5 border-t border-[#E1E5EC]">
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('join')}
-                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#0B192C] hover:bg-[#132844] rounded-md transition-colors min-h-[44px]"
-                    >
-                      <span>Apply for {selectedCohort.name}</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </button>
-                  </div>
+                <h3 className="mt-3 font-serif text-3xl font-semibold text-[#0B192C]">
+                  {selectedProgramme.title}
+                </h3>
+
+                <p className="mt-4 text-base text-slate-700 leading-relaxed">
+                  {selectedProgramme.description}
+                </p>
+
+                <div className="mt-7 pt-6 border-t border-[#E1E5EC] flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('join')}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0B192C] hover:bg-[#132844] rounded-md transition-colors min-h-[44px]"
+                  >
+                    <span>Inquire or Join</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('approach')}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#9A7412] hover:text-[#0B192C] transition-colors min-h-[44px]"
+                  >
+                    <span>See Our Mentorship Approach</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
                 </div>
               </div>
             </div>
@@ -135,37 +115,41 @@ export const ProgrammesPage: React.FC<ProgrammesPageProps> = ({ onNavigate }) =>
         </div>
       </section>
 
-      {/* Core Activity Formats */}
+      {/* Clearly Labelled Proposed Future Capabilities */}
       <section className="bg-[#F5F6F8] py-16 lg:py-20 border-y border-[#E1E5EC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="max-w-2xl mb-10">
               <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#9A7412] mb-2">
-                How Sessions Work
+                Proposed Future Development
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0B192C]">
-                Core Activities &amp; Engagement Formats
+                Proposed Programme Enhancements
               </h2>
+              <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                The items below are proposed future capabilities under long-term
+                development—not currently active operational cohorts or schedules.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {ACTIVITY_FORMATS.map((act) => (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {PROPOSED_PROGRAMME_ENHANCEMENTS.map((item) => (
                 <article
-                  key={act.index}
+                  key={item.index}
                   className="bg-white border border-[#E1E5EC] rounded-md p-6 sm:p-7"
                 >
-                  <div className="flex items-center gap-2 text-xs text-slate-500">
+                  <div className="text-xs text-slate-500 flex items-center gap-2">
                     <span className="font-mono font-medium text-[#9A7412] tabular-nums">
-                      {act.index}
+                      {item.index}
                     </span>
                     <span aria-hidden="true">&middot;</span>
-                    <span>{act.cadence}</span>
+                    <span>{item.status}</span>
                   </div>
-                  <h3 className="mt-2 font-serif text-2xl font-semibold text-[#0B192C]">
-                    {act.title}
+                  <h3 className="mt-2 font-serif text-xl font-semibold text-[#0B192C]">
+                    {item.title}
                   </h3>
                   <p className="mt-3 text-sm text-slate-600 leading-relaxed">
-                    {act.summary}
+                    {item.description}
                   </p>
                 </article>
               ))}

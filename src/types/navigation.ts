@@ -27,7 +27,7 @@ export const ROUTES: Record<PageId, RouteMeta> = {
     shortLabel: 'Home',
     title: 'EM Mentorship | Nurturing Purpose. Building Character. Shaping the Future.',
     description:
-      'EM Mentorship is a youth mentorship organization in Nairobi, Kenya serving teenagers and young adults aged 13–23. Learn Today, Lead Tomorrow.',
+      'EM Mentorship is a youth mentorship initiative founded by Elick Mungai Mongare (Minister Eric) in Nairobi, Kenya, serving young people aged 13–23.',
   },
   about: {
     id: 'about',
@@ -36,7 +36,7 @@ export const ROUTES: Record<PageId, RouteMeta> = {
     shortLabel: 'About',
     title: 'About Us | EM Mentorship — Nairobi, Kenya',
     description:
-      'Learn about EM Mentorship’s mission, motto, and commitment to guiding teenagers and young adults aged 13–23 in Nairobi, Kenya.',
+      'Official vision, mission, founder profile, nine core objectives, and eight core values of EM Mentorship in Nairobi, Kenya.',
   },
   pillars: {
     id: 'pillars',
@@ -45,7 +45,7 @@ export const ROUTES: Record<PageId, RouteMeta> = {
     shortLabel: 'Seven Pillars',
     title: 'Our Seven Pillars | EM Mentorship',
     description:
-      'Explore the seven foundational pillars guiding personal purpose, ethical character, and leadership formation at EM Mentorship.',
+      'The seven official mentorship pillars guiding spiritual, academic, moral, emotional, social, career, and counselling support for youth aged 13–23.',
   },
   programmes: {
     id: 'programmes',
@@ -54,7 +54,7 @@ export const ROUTES: Record<PageId, RouteMeta> = {
     shortLabel: 'Programmes',
     title: 'Programmes and Activities | EM Mentorship',
     description:
-      'Structured mentorship cohorts and learning activities designed for young people aged 13–23 in Nairobi, Kenya.',
+      'Ten official mentorship, discipleship, life skills, career guidance, counselling, talent, outreach, and parent engagement activities.',
   },
   approach: {
     id: 'approach',
@@ -63,7 +63,7 @@ export const ROUTES: Record<PageId, RouteMeta> = {
     shortLabel: 'Approach',
     title: 'Our Approach | EM Mentorship',
     description:
-      'How EM Mentorship delivers structured, relational, and accountable mentorship for teenagers and young adults.',
+      'Seven core elements of EM Mentorship’s approach: Relationship, Teaching, Listening, Guidance, Encouragement, Empowerment, and Safeguarding.',
   },
   impact: {
     id: 'impact',
@@ -72,7 +72,7 @@ export const ROUTES: Record<PageId, RouteMeta> = {
     shortLabel: 'Impact',
     title: 'Our Impact | EM Mentorship',
     description:
-      'EM Mentorship’s evaluation framework, outcome areas, and public reporting commitments for youth aged 13–23.',
+      'More than 50 young people aged 13–23 reached in Nairobi, Kenya, alongside EM Mentorship’s long-term commitments.',
   },
   events: {
     id: 'events',
@@ -81,7 +81,7 @@ export const ROUTES: Record<PageId, RouteMeta> = {
     shortLabel: 'Events',
     title: 'Events and Announcements | EM Mentorship',
     description:
-      'Official schedule notices, programme announcements, and upcoming session updates from EM Mentorship in Nairobi, Kenya.',
+      'Schedule notices and inquiries for EM Mentorship meetings, workshops, conferences, and outreach in Nairobi, Kenya.',
   },
   gallery: {
     id: 'gallery',
@@ -90,25 +90,25 @@ export const ROUTES: Record<PageId, RouteMeta> = {
     shortLabel: 'Gallery',
     title: 'Gallery | EM Mentorship',
     description:
-      'Visual perspectives of youth mentorship, leadership workshops, and community engagement in Nairobi, Kenya.',
+      'Illustrative mentorship visuals and official photo archive placeholder for EM Mentorship in Nairobi, Kenya.',
   },
   contact: {
     id: 'contact',
     path: '/contact',
     label: 'Contact Us',
     shortLabel: 'Contact',
-    title: 'Contact Us | EM Mentorship — Nairobi, Kenya',
+    title: 'Contact Us | EM Mentorship — Elick Mungai Mongare',
     description:
-      'Get in touch with EM Mentorship in Nairobi, Kenya for programme inquiries, parent information, or mentorship questions.',
+      'Contact Elick Mungai Mongare (Minister Eric) at EM Mentorship in Nairobi, Kenya via phone, WhatsApp (+254 701 197 626), or email.',
   },
   join: {
     id: 'join',
     path: '/join',
     label: 'Join EM Mentorship',
     shortLabel: 'Join Us',
-    title: 'Join EM Mentorship | Apply as a Mentee or Mentor',
+    title: 'Join EM Mentorship | Apply or Inquire',
     description:
-      'Apply to join EM Mentorship as a mentee (ages 13–23) or volunteer mentor in Nairobi, Kenya.',
+      'Register interest to join EM Mentorship as a young person aged 13–23, volunteer mentor, or community collaborator in Nairobi, Kenya.',
   },
 };
 

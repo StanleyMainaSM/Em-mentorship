@@ -1,14 +1,32 @@
 export const ORGANIZATION = {
   name: 'EM Mentorship',
   shortName: 'EM MENTORSHIP',
+  initiativeType: 'Youth Mentorship Initiative',
+  founderName: 'Elick Mungai Mongare',
+  founderAlias: 'Minister Eric',
   tagline: 'Nurturing Purpose. Building Character. Shaping the Future.',
   motto: 'Learn Today, Lead Tomorrow.',
+  vision:
+    'To raise a generation of spiritually grounded, responsible, disciplined, purpose-driven young people who positively influence their families, communities, and society.',
+  mission:
+    'To mentor, guide, teach, encourage, and equip young people through biblical principles, practical life skills, character development, leadership training, guidance and counselling, and meaningful relationships that prepare them for life and purposeful living.',
   location: 'Nairobi, Kenya',
-  audience: 'Teenagers and young adults aged 13–23 years',
+  audience: 'Young people aged 13–23 years',
   ageRange: '13–23 Years',
-  email: 'info@emmentorship.org',
-  officeHours: 'Monday – Friday · 08:30 – 17:00 EAT',
+  phoneDisplay: '+254 701 197 626',
+  phoneHref: 'tel:+254701197626',
+  whatsappNumber: '254701197626',
+  whatsappUrl: 'https://wa.me/254701197626',
+  email: 'mungaelick@gmail.com',
+  emailHref: 'mailto:mungaelick@gmail.com',
+  tiktokUrl: 'https://vm.tiktok.com/ZS9PG7Q6khBxf-A6o4m/',
 } as const;
+
+/**
+ * Set this path once the official uploaded logo file is placed in src/assets/brand/
+ * e.g. '/src/assets/brand/em-mentorship-logo.png'
+ */
+export const OFFICIAL_LOGO_ASSET: string | null = null;
 
 export const IMAGES = {
   hero: '/src/assets/images/hero_nairobi_mentorship_1796635199424.jpg',
@@ -22,283 +40,351 @@ export interface PillarItem {
   index: string;
   id: string;
   title: string;
-  theme: 'Purpose' | 'Character' | 'Future';
+  category: 'Faith & Character' | 'Growth & Guidance' | 'Leadership & Career';
   summary: string;
-  focusAreas: string[];
-  ageRelevance: string;
-  guidingQuestion: string;
 }
 
 export const SEVEN_PILLARS: PillarItem[] = [
   {
     index: '01',
-    id: 'purpose-identity',
-    title: 'Purpose & Self-Discovery',
-    theme: 'Purpose',
+    id: 'spiritual-formation',
+    title: 'Spiritual Formation',
+    category: 'Faith & Character',
     summary:
-      'Helping young people articulate who they are, recognize their strengths, and build personal direction beyond peer pressure.',
-    focusAreas: [
-      'Values clarification and personal mission',
-      'Strengths awareness and self-confidence',
-      'Intentional short- and medium-term goal setting',
-    ],
-    ageRelevance: 'Core across ages 13–23',
-    guidingQuestion: 'What principles and strengths define the life I am building?',
+      "Helping young people develop faith, understand God's Word, prayer, Christian values, spiritual discipline, and a personal relationship with God.",
   },
   {
     index: '02',
-    id: 'character-ethics',
-    title: 'Character & Integrity',
-    theme: 'Character',
+    id: 'academic-development-excellence',
+    title: 'Academic Development and Excellence',
+    category: 'Leadership & Career',
     summary:
-      'Cultivating honesty, accountability, discipline, and moral courage in everyday academic, family, and public conduct.',
-    focusAreas: [
-      'Ethical decision-making under social pressure',
-      'Personal responsibility and keeping commitments',
-      'Respect, empathy, and constructive conduct',
-    ],
-    ageRelevance: 'Foundational for ages 13–23',
-    guidingQuestion: 'How do my daily choices reflect integrity when no one is watching?',
+      'Encouraging discipline in learning, education, study habits, academic responsibility, perseverance, and excellence.',
   },
   {
     index: '03',
-    id: 'academic-excellence',
-    title: 'Learning & Intellectual Discipline',
-    theme: 'Future',
+    id: 'character-moral-development',
+    title: 'Character and Moral Development',
+    category: 'Faith & Character',
     summary:
-      'Embodying the motto "Learn Today, Lead Tomorrow" through curiosity, disciplined study habits, and critical reasoning.',
-    focusAreas: [
-      'Structured study routines and time stewardship',
-      'Analytical thinking and problem-solving',
-      'Effective written and spoken communication',
-    ],
-    ageRelevance: 'Secondary & tertiary learners (13–23)',
-    guidingQuestion: 'Am I building the habits of focus and curiosity required for mastery?',
+      'Building honesty, integrity, respect, humility, obedience, responsibility, self-control, kindness, and accountability.',
   },
   {
     index: '04',
-    id: 'leadership-civic',
-    title: 'Leadership & Civic Stewardship',
-    theme: 'Future',
+    id: 'personal-emotional-development',
+    title: 'Personal and Emotional Development',
+    category: 'Growth & Guidance',
     summary:
-      'Preparing youth to transition from passive observers to principled contributors in schools, campuses, and Nairobi communities.',
-    focusAreas: [
-      'Servant leadership and collaborative teamwork',
-      'Public speaking and respectful dialogue',
-      'Civic awareness and community responsibility',
-    ],
-    ageRelevance: 'Progressive emphasis ages 15–23',
-    guidingQuestion: 'How can I serve and elevate the spaces I belong to today?',
+      'Helping young people understand themselves, build confidence, manage emotions, overcome fear, deal with rejection, develop resilience, and make healthy choices.',
   },
   {
     index: '05',
-    id: 'career-readiness',
-    title: 'Career & Vocational Pathways',
-    theme: 'Future',
+    id: 'leadership-social-development',
+    title: 'Leadership and Social Development',
+    category: 'Leadership & Career',
     summary:
-      'Bridging the gap between classroom learning and real-world readiness through structured exposure, work ethic, and planning.',
-    focusAreas: [
-      'Academic subject and career path alignment',
-      'Professional etiquette and workplace readiness',
-      'Exploring enterprise, trades, and professions',
-    ],
-    ageRelevance: 'Senior teens & young adults (16–23)',
-    guidingQuestion: 'What skills and preparation will sustain meaningful work?',
+      'Developing leadership, communication, teamwork, respect, social responsibility, conflict resolution, and positive relationships.',
   },
   {
     index: '06',
-    id: 'financial-digital',
-    title: 'Financial & Digital Stewardship',
-    theme: 'Character',
+    id: 'career-talent-purpose-development',
+    title: 'Career, Talent and Purpose Development',
+    category: 'Leadership & Career',
     summary:
-      'Equipping youth with sound habits around personal finances, saving, and responsible, safe participation in digital spaces.',
-    focusAreas: [
-      'Personal budgeting and delayed gratification',
-      'Discerning online conduct and digital safety',
-      'Productive use of technology for learning',
-    ],
-    ageRelevance: 'Practical life skills ages 13–23',
-    guidingQuestion: 'Do my financial and digital habits support my long-term future?',
+      'Helping young people identify talents, explore careers, discover purpose, set goals, develop skills, and prepare for opportunities.',
   },
   {
     index: '07',
-    id: 'resilience-wellbeing',
-    title: 'Emotional Resilience & Healthy Relationships',
-    theme: 'Purpose',
+    id: 'guidance-counselling',
+    title: 'Guidance and Counselling',
+    category: 'Growth & Guidance',
     summary:
-      'Strengthening emotional maturity, healthy peer boundaries, and constructive coping through life transitions.',
-    focusAreas: [
-      'Managing stress, setbacks, and transitions',
-      'Building respectful friendships and mentorship trust',
-      'Self-awareness and seeking timely guidance',
-    ],
-    ageRelevance: 'Continuous support ages 13–23',
-    guidingQuestion: 'How do I remain steady, hopeful, and grounded through challenge?',
+      'Providing a listening ear, guidance, encouragement, emotional support, and appropriate referrals for personal, family, academic, social, or emotional challenges.',
   },
 ];
 
-export interface CohortProgramme {
-  code: string;
-  name: string;
-  ageGroup: string;
-  stageLabel: string;
-  description: string;
-  coreFocus: string[];
-  format: string;
-}
-
-export const COHORT_PROGRAMMES: CohortProgramme[] = [
-  {
-    code: 'COHORT I',
-    name: 'Foundations Track',
-    ageGroup: 'Ages 13–15',
-    stageLabel: 'Early Adolescence',
-    description:
-      'Designed for younger teenagers navigating identity, peer environments, and foundational academic discipline.',
-    coreFocus: [
-      'Self-awareness and healthy personal boundaries',
-      'Study discipline and curiosity habits',
-      'Respectful communication and character basics',
-    ],
-    format: 'Guided small-group circles with senior mentor facilitation',
-  },
-  {
-    code: 'COHORT II',
-    name: 'Direction & Character Track',
-    ageGroup: 'Ages 16–18',
-    stageLabel: 'Upper Secondary Transition',
-    description:
-      'Supports older teenagers preparing for national transitions, leadership roles, and thoughtful post-school decisions.',
-    coreFocus: [
-      'Purpose-driven decision-making and integrity',
-      'Academic and career pathway discernment',
-      'Public speaking and peer leadership practice',
-    ],
-    format: 'Interactive seminars, thematic workshops, and mentor check-ins',
-  },
-  {
-    code: 'COHORT III',
-    name: 'Emerging Leaders Track',
-    ageGroup: 'Ages 19–23',
-    stageLabel: 'Young Adulthood & Career Entry',
-    description:
-      'Equips university, college, and early-career young adults to step into ethical leadership, work readiness, and community service.',
-    coreFocus: [
-      'Career readiness, workplace ethics, and stewardship',
-      'Civic leadership and community initiative design',
-      'Peer-mentorship readiness for younger cohorts',
-    ],
-    format: 'Roundtable dialogues, mentorship pairings, and applied service projects',
-  },
+export const CORE_OBJECTIVES: string[] = [
+  'Help young people discover their identity, value, gifts, and purpose.',
+  'Promote spiritual growth and a relationship with God.',
+  'Nurture integrity, discipline, responsibility, respect, and good character.',
+  'Equip young people with practical life skills.',
+  'Provide guidance and support through challenges.',
+  'Encourage academic growth, career awareness, talents, and personal development.',
+  'Develop leadership abilities and positive influence.',
+  'Create a supportive environment where young people can talk, ask questions, and seek help.',
+  'Empower young people to make wise decisions and become responsible members of society.',
 ];
 
-export interface ActivityFormat {
+export interface CoreValueItem {
   index: string;
-  title: string;
-  cadence: string;
-  summary: string;
+  name: string;
+  meaning: string;
 }
 
-export const ACTIVITY_FORMATS: ActivityFormat[] = [
+export const CORE_VALUES: CoreValueItem[] = [
   {
     index: '01',
-    title: 'Mentorship Circles',
-    cadence: 'Core Cohort Format',
-    summary:
-      'Age-appropriate small-group sessions where mentees examine character, purpose, and real-life dilemmas alongside vetted mentors.',
+    name: 'Faith',
+    meaning: 'Trusting God and living according to biblical principles.',
   },
   {
     index: '02',
-    title: 'One-on-One Check-Ins',
-    cadence: 'Individual Guidance',
-    summary:
-      'Structured individual conversations focused on personal goals, academic accountability, and confidential guidance within safeguarding standards.',
+    name: 'Integrity',
+    meaning: 'Doing what is right, even when no one is watching.',
   },
   {
     index: '03',
-    title: 'Leadership & Life-Skills Clinics',
-    cadence: 'Focused Workshops',
-    summary:
-      'Practical sessions covering communication, financial literacy, digital citizenship, and career preparation.',
+    name: 'Respect',
+    meaning: 'Valuing every individual.',
   },
   {
     index: '04',
-    title: 'Community Service Outreach',
-    cadence: 'Applied Citizenship',
-    summary:
-      'Organized youth-led initiatives in Nairobi that translate classroom learning into tangible civic responsibility.',
+    name: 'Responsibility',
+    meaning: "Taking ownership of one's actions and decisions.",
+  },
+  {
+    index: '05',
+    name: 'Discipline',
+    meaning: 'Developing consistency and self-control.',
+  },
+  {
+    index: '06',
+    name: 'Compassion',
+    meaning: 'Caring for others and their needs.',
+  },
+  {
+    index: '07',
+    name: 'Excellence',
+    meaning: 'Striving to do our best.',
+  },
+  {
+    index: '08',
+    name: 'Purpose',
+    meaning: 'Living intentionally and preparing for the future.',
   },
 ];
 
-export interface ApproachStep {
-  step: string;
+export interface OfficialProgramme {
+  index: string;
+  id: string;
   title: string;
-  subtitle: string;
+  pillarConnection: string;
+  description: string;
+}
+
+export const OFFICIAL_PROGRAMMES: OfficialProgramme[] = [
+  {
+    index: '01',
+    id: 'mentorship-meetings',
+    title: 'Mentorship Meetings',
+    pillarConnection: 'Personal, Moral & Social Formation',
+    description:
+      'Regular interactive mentorship gatherings where young people aged 13–23 engage openly on identity, values, life choices, and purposeful living.',
+  },
+  {
+    index: '02',
+    id: 'bible-teaching-discipleship',
+    title: 'Bible Teaching and Discipleship',
+    pillarConnection: 'Spiritual Formation',
+    description:
+      "Grounded teaching of God's Word, prayer, and Christian discipleship designed to build spiritual discipline and a personal relationship with God.",
+  },
+  {
+    index: '03',
+    id: 'life-skills-training',
+    title: 'Life Skills Training',
+    pillarConnection: 'Personal & Emotional Development',
+    description:
+      'Practical equipping in self-management, healthy decision-making, emotional resilience, personal responsibility, and navigating daily challenges.',
+  },
+  {
+    index: '04',
+    id: 'leadership-development',
+    title: 'Leadership Development',
+    pillarConnection: 'Leadership & Social Development',
+    description:
+      'Training young people in communication, teamwork, conflict resolution, social responsibility, and positive influence among peers and communities.',
+  },
+  {
+    index: '05',
+    id: 'career-guidance',
+    title: 'Career Guidance',
+    pillarConnection: 'Career, Talent & Purpose Development',
+    description:
+      'Helping youth explore career paths, connect academic diligence to future opportunities, set goals, and prepare thoughtfully for next steps.',
+  },
+  {
+    index: '06',
+    id: 'guidance-and-counselling',
+    title: 'Guidance and Counselling',
+    pillarConnection: 'Guidance & Counselling',
+    description:
+      'Offering a listening ear, compassionate encouragement, emotional support, and appropriate referrals for personal, family, academic, or social challenges.',
+  },
+  {
+    index: '07',
+    id: 'talent-development',
+    title: 'Talent Development',
+    pillarConnection: 'Career, Talent & Purpose Development',
+    description:
+      'Creating space for young people to discover, nurture, and apply their God-given gifts, abilities, and creative potential.',
+  },
+  {
+    index: '08',
+    id: 'outreach-community-service',
+    title: 'Outreach and Community Service',
+    pillarConnection: 'Compassion & Social Responsibility',
+    description:
+      'Mobilizing young people to care for others and serve communities in Nairobi with humility, compassion, and active citizenship.',
+  },
+  {
+    index: '09',
+    id: 'workshops-and-conferences',
+    title: 'Workshops and Conferences',
+    pillarConnection: 'Cross-Pillar Equipping',
+    description:
+      'Focused thematic gatherings addressing faith, academic excellence, character, emotional health, and purpose for youth cohorts.',
+  },
+  {
+    index: '10',
+    id: 'parent-family-engagement',
+    title: 'Parent and Family Engagement',
+    pillarConnection: 'Safeguarding & Partnership',
+    description:
+      'Partnering constructively with parents and families so youth receive consistent encouragement and accountability at home and in mentorship.',
+  },
+];
+
+export interface ProposedFutureInitiative {
+  index: string;
+  title: string;
+  status: 'Proposed Future Capability';
+  description: string;
+}
+
+export const PROPOSED_PROGRAMME_ENHANCEMENTS: ProposedFutureInitiative[] = [
+  {
+    index: '01',
+    title: 'Age-Segmented Cohort Circles (13–15, 16–18, 19–23)',
+    status: 'Proposed Future Capability',
+    description:
+      'Proposed grouping of mentorship meetings into dedicated age tracks so early teens, upper secondary students, and young adults receive stage-specific dialogue.',
+  },
+  {
+    index: '02',
+    title: 'Structured Mentorship Curriculum Resources',
+    status: 'Proposed Future Capability',
+    description:
+      'Planned development of dedicated mentorship study guides and participant workbooks aligned to the Seven Pillars.',
+  },
+  {
+    index: '03',
+    title: 'Formal Mentor Equipping & Training Track',
+    status: 'Proposed Future Capability',
+    description:
+      'Proposed training programme to equip and support additional vetted mentors serving youth across Nairobi.',
+  },
+];
+
+export interface ApproachElement {
+  index: string;
+  title: string;
   detail: string;
 }
 
-export const APPROACH_STEPS: ApproachStep[] = [
-  {
-    step: '01',
-    title: 'Listen & Understand',
-    subtitle: 'Age-Aware Onboarding',
-    detail:
-      'Every young person enters mentorship with a distinct family, school, and personal context. We begin by understanding each mentee’s stage between ages 13 and 23.',
-  },
-  {
-    step: '02',
-    title: 'Pair & Anchor',
-    subtitle: 'Structured Relationship',
-    detail:
-      'Mentees are connected with vetted adult mentors and peers within clear safeguarding, respect, and accountability boundaries.',
-  },
-  {
-    step: '03',
-    title: 'Learn & Reflect',
-    subtitle: 'Seven-Pillar Formation',
-    detail:
-      'Guided sessions connect timeless character principles to practical daily decisions in study, friendship, finances, and digital life.',
-  },
-  {
-    step: '04',
-    title: 'Practice & Lead',
-    subtitle: 'Real-World Application',
-    detail:
-      'Participants apply what they learn through leadership roles, public dialogue, and constructive service in their communities.',
-  },
-];
-
-export interface ImpactDomain {
-  index: string;
-  domain: string;
-  indicatorFocus: string;
-  measurementMethod: string;
-}
-
-export const IMPACT_FRAMEWORK: ImpactDomain[] = [
+export const APPROACH_ELEMENTS: ApproachElement[] = [
   {
     index: '01',
-    domain: 'Clarity of Purpose',
-    indicatorFocus: 'Articulated personal goals, values alignment, and intentional planning.',
-    measurementMethod: 'Cohort reflection reviews at entry and cycle completion.',
+    title: 'Relationship',
+    detail:
+      'Building genuine relationships through trust, respect, care, and understanding.',
   },
   {
     index: '02',
-    domain: 'Character & Accountability',
-    indicatorFocus: 'Consistent attendance, reliability, ethical reasoning, and peer respect.',
-    measurementMethod: 'Mentor observation rubrics and structured self-assessments.',
+    title: 'Teaching',
+    detail:
+      'Providing relevant biblical and practical lessons that address real-life situations.',
   },
   {
     index: '03',
-    domain: 'Learning & Readiness',
-    indicatorFocus: 'Study discipline, communication confidence, and career/academic readiness.',
-    measurementMethod: 'Workshop participation records and milestone check-ins.',
+    title: 'Listening',
+    detail:
+      'Giving young people an opportunity to express themselves without fear of being judged.',
   },
   {
     index: '04',
-    domain: 'Active Contribution',
-    indicatorFocus: 'Engagement in school leadership, peer support, or Nairobi community service.',
-    measurementMethod: 'Documented service participation and cohort project reflections.',
+    title: 'Guidance',
+    detail:
+      'Helping young people make informed, responsible, and wise decisions.',
+  },
+  {
+    index: '05',
+    title: 'Encouragement',
+    detail:
+      'Reminding young people that their past, mistakes, or present challenges do not define their future.',
+  },
+  {
+    index: '06',
+    title: 'Empowerment',
+    detail:
+      'Helping young people take responsibility for their lives and develop their potential.',
+  },
+  {
+    index: '07',
+    title: 'Safeguarding',
+    detail:
+      'Promoting a safe, respectful, and supportive mentoring environment.',
+  },
+];
+
+export interface ImpactFact {
+  label: string;
+  value: string;
+  context: string;
+}
+
+export const ESTABLISHED_IMPACT_FACTS: ImpactFact[] = [
+  {
+    label: 'Current Reach',
+    value: 'More than 50 young people',
+    context: 'Youth currently reached through EM Mentorship activities.',
+  },
+  {
+    label: 'Target Group',
+    value: 'Ages 13–23',
+    context: 'Teenagers and young adults guided in faith, character, and life skills.',
+  },
+  {
+    label: 'Primary Location',
+    value: 'Nairobi, Kenya',
+    context: 'Active mentorship engagements rooted in Nairobi communities.',
+  },
+];
+
+export const LONG_TERM_COMMITMENTS: { index: string; title: string; detail: string }[] = [
+  {
+    index: '01',
+    title: 'Expanding Our Reach',
+    detail:
+      'Extending mentorship access to more teenagers and young adults aged 13–23 across Nairobi and beyond.',
+  },
+  {
+    index: '02',
+    title: 'Strengthening Programmes',
+    detail:
+      'Deepening the consistency and depth of our ten core mentorship, discipleship, guidance, and life-skills programmes.',
+  },
+  {
+    index: '03',
+    title: 'Developing Structured Mentorship Resources',
+    detail:
+      'Creating durable, practical mentorship guides and training materials anchored in our Seven Pillars.',
+  },
+  {
+    index: '04',
+    title: 'Equipping Mentors',
+    detail:
+      'Preparing and supporting dedicated mentors who embody integrity, compassion, and safeguarding standards.',
   },
 ];
 
@@ -307,7 +393,6 @@ export interface GalleryItem {
   figureNumber: string;
   title: string;
   category: 'Mentorship' | 'Workshops' | 'Community';
-  location: string;
   caption: string;
   image: string;
   alt: string;
@@ -315,58 +400,53 @@ export interface GalleryItem {
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
-    id: 'roundtable-dialogue',
-    figureNumber: 'Fig. 01',
-    title: 'Structured Mentorship Roundtable',
+    id: 'illustrative-mentorship-dialogue',
+    figureNumber: 'Illustrative Fig. 01',
+    title: 'Youth Mentorship Dialogue',
     category: 'Mentorship',
-    location: 'Nairobi, Kenya',
     caption:
-      'Representative visual study of small-group mentorship dialogue guiding young people on purpose, ethics, and thoughtful listening.',
+      'Illustrative photograph representing small-group youth mentorship conversation. Official EM Mentorship event photographs will be published once supplied.',
     image: IMAGES.hero,
-    alt: 'Kenyan teenagers and young adults seated at a sunlit wooden table engaged in a structured mentorship discussion in Nairobi',
+    alt: 'Illustrative scene of Kenyan youth engaged in a mentorship discussion around a wooden table',
   },
   {
-    id: 'guided-academic-mentoring',
-    figureNumber: 'Fig. 02',
-    title: 'Individual & Small-Group Guidance',
+    id: 'illustrative-guidance-counselling',
+    figureNumber: 'Illustrative Fig. 02',
+    title: 'Guidance and Personal Encouragement',
     category: 'Mentorship',
-    location: 'Nairobi, Kenya',
     caption:
-      'Visual representation of attentive mentor-mentee check-ins supporting academic discipline and personal goal clarity.',
+      'Illustrative photograph representing attentive guidance and listening. Not a documentary record of an EM Mentorship session.',
     image: IMAGES.about,
-    alt: 'An experienced Kenyan mentor speaking warmly with two young female students over open notebooks in a bright study room',
+    alt: 'Illustrative scene of an adult mentor speaking attentively with two young students',
   },
   {
-    id: 'peer-leadership-workshop',
-    figureNumber: 'Fig. 03',
-    title: 'Emerging Leaders Collaboration',
+    id: 'illustrative-leadership-workshop',
+    figureNumber: 'Illustrative Fig. 03',
+    title: 'Leadership and Life Skills Collaboration',
     category: 'Workshops',
-    location: 'Nairobi, Kenya',
     caption:
-      'Visual study of young adults working collaboratively on leadership communication, strategy, and accountability exercises.',
+      'Illustrative photograph representing youth teamwork and leadership skill-building.',
     image: IMAGES.approach,
-    alt: 'Four East African young adults collaborating around a timber table with notebooks during a leadership workshop',
+    alt: 'Illustrative scene of East African young adults collaborating with notebooks in a workshop setting',
   },
   {
-    id: 'youth-seminar-assembly',
-    figureNumber: 'Fig. 04',
-    title: 'Youth Leadership Forum Setting',
+    id: 'illustrative-youth-conference',
+    figureNumber: 'Illustrative Fig. 04',
+    title: 'Workshops and Conferences Setting',
     category: 'Workshops',
-    location: 'Nairobi, Kenya',
     caption:
-      'Visual perspective of large-group seminar learning bringing secondary and university-age students together for dialogue.',
+      'Illustrative photograph representing a youth conference and teaching gathering.',
     image: IMAGES.forum,
-    alt: 'Attentive Kenyan secondary and university-age youth seated in a timber and stone seminar auditorium during a leadership dialogue',
+    alt: 'Illustrative scene of Kenyan students seated in a seminar hall during a youth forum',
   },
   {
-    id: 'community-outreach-teamwork',
-    figureNumber: 'Fig. 05',
-    title: 'Community Service & Civic Engagement',
+    id: 'illustrative-outreach-service',
+    figureNumber: 'Illustrative Fig. 05',
+    title: 'Outreach and Community Service',
     category: 'Community',
-    location: 'Nairobi, Kenya',
     caption:
-      'Visual representation of outdoor peer learning and community outreach teamwork putting "Learn Today, Lead Tomorrow" into action.',
+      'Illustrative photograph representing youth community outreach and peer encouragement.',
     image: IMAGES.community,
-    alt: 'Kenyan youth participants gathered outdoors around a study table in green Nairobi surroundings during a community outreach session',
+    alt: 'Illustrative scene of Kenyan youth working together outdoors in a community outreach activity',
   },
 ];

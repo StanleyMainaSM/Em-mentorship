@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { SEVEN_PILLARS, PillarItem } from '../data/organization';
+import { ORGANIZATION, PillarItem, SEVEN_PILLARS } from '../data/organization';
 import { PageId } from '../types/navigation';
 import { PageHeader } from '../components/PageHeader';
 import { Reveal } from '../components/Reveal';
@@ -9,18 +9,27 @@ interface PillarsPageProps {
   onNavigate: (page: PageId) => void;
 }
 
-type ThemeFilter = 'All' | 'Purpose' | 'Character' | 'Future';
+type PillarFilter =
+  | 'All'
+  | 'Faith & Character'
+  | 'Growth & Guidance'
+  | 'Leadership & Career';
 
-const FILTERS: ThemeFilter[] = ['All', 'Purpose', 'Character', 'Future'];
+const FILTERS: PillarFilter[] = [
+  'All',
+  'Faith & Character',
+  'Growth & Guidance',
+  'Leadership & Career',
+];
 
 export const PillarsPage: React.FC<PillarsPageProps> = ({ onNavigate }) => {
-  const [filter, setFilter] = useState<ThemeFilter>('All');
+  const [filter, setFilter] = useState<PillarFilter>('All');
   const [selectedId, setSelectedId] = useState<string>(SEVEN_PILLARS[0].id);
 
   const visiblePillars =
     filter === 'All'
       ? SEVEN_PILLARS
-      : SEVEN_PILLARS.filter((p) => p.theme === filter);
+      : SEVEN_PILLARS.filter((p) => p.category === filter);
 
   const activePillar: PillarItem =
     visiblePillars.find((p) => p.id === selectedId) || visiblePillars[0];
@@ -29,9 +38,9 @@ export const PillarsPage: React.FC<PillarsPageProps> = ({ onNavigate }) => {
     <div>
       <PageHeader
         currentPage="pillars"
-        kicker="Developmental Framework"
+        kicker="Official Mentorship Framework"
         title="Our Seven Pillars"
-        subtitle="Seven structured pillars translating EM Mentorship’s mission—Nurturing Purpose, Building Character, Shaping the Future—into practical youth formation for ages 13–23."
+        subtitle="The seven official pillars guiding EM Mentorship’s work with young people aged 13–23 across spiritual, academic, moral, emotional, social, career, and counselling needs."
         onNavigate={onNavigate}
       />
 
@@ -42,18 +51,19 @@ export const PillarsPage: React.FC<PillarsPageProps> = ({ onNavigate }) => {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-[#E1E5EC]">
               <div>
                 <p className="text-sm font-semibold text-[#0B192C]">
-                  Filter by Formation Dimension
+                  Seven Official Pillars
                 </p>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Showing <span className="tabular-nums font-medium">{visiblePillars.length}</span> of{' '}
-                  <span className="tabular-nums">7</span> pillars
+                  Showing{' '}
+                  <span className="tabular-nums font-medium">{visiblePillars.length}</span>{' '}
+                  of <span className="tabular-nums">7</span> pillars
                 </p>
               </div>
 
               <div
                 role="tablist"
-                aria-label="Filter pillars by theme"
-                className="inline-flex items-center gap-1 p-1 bg-[#F5F6F8] border border-[#E1E5EC] rounded-md self-start sm:self-auto"
+                aria-label="Filter pillars by focus area"
+                className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#F5F6F8] border border-[#E1E5EC] rounded-md self-start sm:self-auto"
               >
                 {FILTERS.map((item) => {
                   const isActive = filter === item;
@@ -68,7 +78,7 @@ export const PillarsPage: React.FC<PillarsPageProps> = ({ onNavigate }) => {
                         const nextList =
                           item === 'All'
                             ? SEVEN_PILLARS
-                            : SEVEN_PILLARS.filter((p) => p.theme === item);
+                            : SEVEN_PILLARS.filter((p) => p.category === item);
                         if (nextList.length > 0 && !nextList.some((p) => p.id === selectedId)) {
                           setSelectedId(nextList[0].id);
                         }
@@ -111,7 +121,7 @@ export const PillarsPage: React.FC<PillarsPageProps> = ({ onNavigate }) => {
                           Pillar {pillar.index}
                         </span>
                         <span className={isSelected ? 'text-slate-300' : 'text-slate-500'}>
-                          {pillar.theme}
+                          {pillar.category}
                         </span>
                       </div>
                       <h2 className="font-serif text-xl font-semibold leading-snug">
@@ -128,41 +138,25 @@ export const PillarsPage: React.FC<PillarsPageProps> = ({ onNavigate }) => {
                     Pillar {activePillar.index}
                   </span>
                   <span aria-hidden="true">&middot;</span>
-                  <span>{activePillar.theme} Dimension</span>
+                  <span>{activePillar.category}</span>
                   <span aria-hidden="true">&middot;</span>
-                  <span>{activePillar.ageRelevance}</span>
+                  <span>{ORGANIZATION.audience}</span>
                 </div>
 
                 <h3 className="mt-3 font-serif text-3xl sm:text-4xl font-semibold text-[#0B192C]">
                   {activePillar.title}
                 </h3>
 
-                <p className="mt-4 text-base text-slate-700 leading-relaxed">
+                <p className="mt-4 text-base sm:text-lg text-slate-700 leading-relaxed">
                   {activePillar.summary}
                 </p>
 
                 <div className="mt-7 pt-6 border-t border-[#E1E5EC]">
-                  <h4 className="text-xs font-semibold tracking-[0.14em] uppercase text-slate-500 mb-3">
-                    Core Focus Areas
-                  </h4>
-                  <ul className="space-y-3">
-                    {activePillar.focusAreas.map((area) => (
-                      <li
-                        key={area}
-                        className="bg-white border border-[#E1E5EC] rounded-md px-4 py-3 text-sm text-[#0B192C]"
-                      >
-                        {area}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-7 pt-6 border-t border-[#E1E5EC]">
                   <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#9A7412] mb-2">
-                    Mentee Reflection Prompt
+                    How This Connects to Our Mission
                   </p>
-                  <p className="font-serif italic text-xl text-[#0B192C]">
-                    &ldquo;{activePillar.guidingQuestion}&rdquo;
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {ORGANIZATION.mission}
                   </p>
                 </div>
 
@@ -172,7 +166,7 @@ export const PillarsPage: React.FC<PillarsPageProps> = ({ onNavigate }) => {
                     onClick={() => onNavigate('programmes')}
                     className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0B192C] hover:bg-[#132844] rounded-md transition-colors min-h-[44px]"
                   >
-                    <span>See How Pillars Shape Programmes</span>
+                    <span>Explore Official Programmes</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                   <button
@@ -180,7 +174,7 @@ export const PillarsPage: React.FC<PillarsPageProps> = ({ onNavigate }) => {
                     onClick={() => onNavigate('join')}
                     className="inline-flex items-center gap-2 text-sm font-semibold text-[#9A7412] hover:text-[#0B192C] transition-colors min-h-[44px]"
                   >
-                    <span>Apply as Mentee or Mentor</span>
+                    <span>Join EM Mentorship</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </button>
                 </div>

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, X, Maximize2 } from 'lucide-react';
-import { GALLERY_ITEMS, GalleryItem } from '../data/organization';
+import { ChevronLeft, ChevronRight, X, Maximize2, Image as ImageIcon, Info } from 'lucide-react';
+import { GALLERY_ITEMS, GalleryItem, ORGANIZATION } from '../data/organization';
 import { PageId } from '../types/navigation';
 import { PageHeader } from '../components/PageHeader';
 import { ResilientImage } from '../components/ResilientImage';
@@ -57,15 +57,31 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onNavigate }) => {
     <div>
       <PageHeader
         currentPage="gallery"
-        kicker="Visual Perspectives"
+        kicker="Visual Gallery & Future Archive"
         title="Gallery"
-        subtitle="Photographic perspectives reflecting the spirit of Kenyan youth mentorship, leadership dialogue, education, and community stewardship in Nairobi."
+        subtitle="Illustrative visual scenes reflecting youth mentorship themes alongside a dedicated archive space for upcoming official EM Mentorship photographs."
         onNavigate={onNavigate}
         siblingLinks={[
           { id: 'events', label: 'Events & Announcements' },
           { id: 'gallery', label: 'Gallery' },
         ]}
       />
+
+      {/* Explicit Illustrative Media Notice */}
+      <section className="bg-[#F5F6F8] border-b border-[#E1E5EC]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+          <div className="flex items-start gap-3 text-sm text-slate-700">
+            <Info className="w-5 h-5 text-[#9A7412] shrink-0 mt-0.5" aria-hidden="true" />
+            <p>
+              <strong className="text-[#0B192C]">Illustrative Photography Notice:</strong>{' '}
+              The images displayed below are illustrative scenes representing youth
+              mentorship, workshops, and outreach themes—not verified photographs of
+              actual EM Mentorship events. Authentic EM Mentorship photographs will be
+              placed here once supplied.
+            </p>
+          </div>
+        </div>
+      </section>
 
       <section className="bg-white py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -77,8 +93,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onNavigate }) => {
                 <span className="font-semibold text-[#0B192C] tabular-nums">
                   {visibleItems.length}
                 </span>{' '}
-                thematic photographs &middot; Official cohort photography is added upon
-                parental and participant consent.
+                illustrative visuals
               </p>
 
               <div
@@ -108,7 +123,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onNavigate }) => {
               </div>
             </div>
 
-            {/* Editorial Catalog Grid */}
+            {/* Illustrative Catalog Grid */}
             <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
               {visibleItems.map((item) => (
                 <figure
@@ -143,8 +158,6 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onNavigate }) => {
                         </span>
                         <span aria-hidden="true">&middot;</span>
                         <span>{item.category}</span>
-                        <span aria-hidden="true">&middot;</span>
-                        <span>{item.location}</span>
                       </div>
                       <h2 className="mt-2 font-serif text-xl font-semibold text-[#0B192C]">
                         {item.title}
@@ -156,6 +169,34 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onNavigate }) => {
                   </figcaption>
                 </figure>
               ))}
+            </div>
+
+            {/* Clean Placeholder for Future Official EM Mentorship Photographs */}
+            <div className="mt-14 border border-dashed border-[#C59B27]/60 rounded-md p-8 sm:p-10 bg-[#F5F6F8] text-center">
+              <div className="w-11 h-11 rounded-full bg-white border border-[#E1E5EC] flex items-center justify-center mx-auto text-[#9A7412]">
+                <ImageIcon className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <p className="mt-4 text-xs font-medium tracking-[0.16em] uppercase text-[#9A7412]">
+                Official Archive Placeholder
+              </p>
+              <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-semibold text-[#0B192C]">
+                Official EM Mentorship Photographs Coming Soon
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                Verified photographs from EM Mentorship meetings, workshops, outreach
+                initiatives, and conferences in Nairobi will be archived in this section
+                once supplied with appropriate participant consent. Watch official
+                updates on{' '}
+                <a
+                  href={ORGANIZATION.tiktokUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#0B192C] underline hover:text-[#9A7412]"
+                >
+                  EM Mentorship TikTok
+                </a>
+                .
+              </p>
             </div>
           </Reveal>
         </div>

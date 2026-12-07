@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, MapPin, Clock, ArrowUpRight } from 'lucide-react';
+import { Mail, MapPin, Phone, MessageCircle, ArrowUpRight, User } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { ORGANIZATION } from '../data/organization';
 import { PageId, ROUTES } from '../types/navigation';
@@ -37,8 +37,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               {ORGANIZATION.tagline}
             </p>
             <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
-              Dedicated to guiding teenagers and young adults aged 13–23 in Nairobi,
-              Kenya toward principled character and purposeful leadership.
+              A youth mentorship initiative based in {ORGANIZATION.location}, serving
+              young people aged 13–23 through biblical principles, practical life
+              skills, and character formation.
             </p>
             <p className="text-xs font-medium tracking-[0.14em] uppercase text-slate-400 pt-1">
               Motto: {ORGANIZATION.motto}
@@ -68,7 +69,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Engagement Links */}
           <div className="lg:col-span-3">
             <h2 className="text-xs font-semibold tracking-[0.14em] uppercase text-[#E7CA74] mb-4">
-              Impact & Engagement
+              Impact &amp; Engagement
             </h2>
             <ul className="space-y-2.5 text-sm">
               {COMMUNITY_LINKS.map((id) => (
@@ -85,74 +86,79 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </ul>
           </div>
 
-          {/* Contact & Social Channels */}
+          {/* Official Contact & Social Channels */}
           <div className="lg:col-span-3 space-y-4">
             <h2 className="text-xs font-semibold tracking-[0.14em] uppercase text-[#E7CA74]">
-              Nairobi Secretariat
+              Official Contact
             </h2>
             <ul className="space-y-3 text-sm text-slate-300">
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>{ORGANIZATION.location}</span>
+                <User className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" aria-hidden="true" />
+                <span>
+                  {ORGANIZATION.founderName} ({ORGANIZATION.founderAlias})
+                </span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Phone className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" aria-hidden="true" />
+                <a
+                  href={ORGANIZATION.phoneHref}
+                  className="hover:text-white transition-colors tabular-nums"
+                >
+                  {ORGANIZATION.phoneDisplay}
+                </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" aria-hidden="true" />
                 <a
-                  href={`mailto:${ORGANIZATION.email}`}
-                  className="hover:text-white transition-colors"
+                  href={ORGANIZATION.emailHref}
+                  className="hover:text-white transition-colors break-all"
                 >
                   {ORGANIZATION.email}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <Clock className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>{ORGANIZATION.officeHours}</span>
+                <MapPin className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" aria-hidden="true" />
+                <span>{ORGANIZATION.location}</span>
               </li>
             </ul>
 
             <div className="pt-2">
               <p className="text-xs font-medium tracking-[0.12em] uppercase text-slate-400 mb-2.5">
-                Connect
+                Official Channels
               </p>
               <div className="flex flex-wrap items-center gap-4 text-sm">
                 <a
-                  href="https://www.linkedin.com"
+                  href={ORGANIZATION.tiktokUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-slate-300 hover:text-[#E7CA74] transition-colors"
+                  className="inline-flex items-center gap-1 text-slate-200 hover:text-[#E7CA74] transition-colors"
                 >
-                  <span>LinkedIn</span>
+                  <span>TikTok</span>
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
                 <a
-                  href="https://www.instagram.com"
+                  href={ORGANIZATION.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-slate-300 hover:text-[#E7CA74] transition-colors"
+                  className="inline-flex items-center gap-1 text-slate-200 hover:text-[#E7CA74] transition-colors"
                 >
-                  <span>Instagram</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
-                <a
-                  href="https://x.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-slate-300 hover:text-[#E7CA74] transition-colors"
-                >
-                  <span>X</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>WhatsApp</span>
                 </a>
               </div>
+              <p className="mt-2.5 text-xs text-slate-400">
+                Instagram &amp; YouTube: Official links pending publication.
+              </p>
             </div>
           </div>
         </div>
 
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
-          <p>&copy; {year} EM Mentorship. All rights reserved.</p>
+          <p>&copy; {year} EM Mentorship. Founded by {ORGANIZATION.founderName}.</p>
           <div className="flex items-center gap-4">
-            <span>Nairobi, Kenya</span>
+            <span>{ORGANIZATION.location}</span>
             <span aria-hidden="true">&middot;</span>
-            <span>Serving Youth Ages 13–23</span>
+            <span>Young People Aged 13–23</span>
           </div>
         </div>
       </div>
