@@ -125,5 +125,27 @@ export const ImpactPage: React.FC<ImpactPageProps> = ({ onNavigate }) => {
         </div>
       </section>
     </div>
+      {/* Participant Stories and Consent */}
+      <section className="bg-white py-16 lg:py-20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="border border-[#E1E5EC] bg-[#F5F6F8] p-7 sm:p-10 lg:p-12">
+              <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#9A7412]">Youth Voices</p>
+              <h2 className="mt-3 max-w-2xl font-serif text-3xl sm:text-4xl font-semibold text-[#0B192C]">Every young person’s journey deserves to be heard.</h2>
+              <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-600">
+                We want this space to share genuine reflections from young people and families who have been part of EM Mentorship. Stories and testimonials will only be published after they have been reviewed and permission has been given by the people featured. For anyone under 18, appropriate parent or guardian consent will also be required.
+              </p>
+              <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-500">
+                No participant quotation or personal story is presented here until it has been supplied and approved. This helps us protect young people’s privacy while making room for authentic voices.
+              </p>
+              <button type="button" onClick={() => onNavigate('contact')} className="mt-7 inline-flex min-h-11 items-center gap-2 bg-[#0B192C] px-5 text-xs font-bold uppercase tracking-[0.12em] text-white transition hover:bg-[#132844]">
+                Share a story or enquire
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
   );
 };
