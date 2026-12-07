@@ -41,8 +41,7 @@ export const ImpactPage: React.FC<ImpactPageProps> = ({ onNavigate }) => {
                 A small initiative taking shape
               </h2>
               <p className="mt-3 text-base text-slate-600 leading-relaxed">
-                Grounded in direct mentorship relationships led by{' '}
-                {ORGANIZATION.founderName} ({ORGANIZATION.founderAlias}).
+                Current activity is at an early stage: periodic in-person mentorship meetings, advice videos and inspirational quotes shared in the WhatsApp group, and mentorship videos shared by the founder on TikTok.
               </p>
             </div>
 
