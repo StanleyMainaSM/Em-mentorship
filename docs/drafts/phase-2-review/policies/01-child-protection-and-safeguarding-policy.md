@@ -64,6 +64,14 @@ Participants aged 18–23 should make their own participation and information-sh
 
 ## 7. WhatsApp and online safeguarding
 
+### Essential restriction before involving children in the group
+
+**EM Mentorship should not actively invite, add or encourage anyone under 18 to join the WhatsApp group until the founder has reviewed the risks, agreed on workable group moderation and adult-to-child communication boundaries, established a safe and accessible safeguarding reporting route (including an independent alternative where a concern involves the founder/mentor), and decided how parent/guardian information, involvement and consent will work.** These are preconditions to be resolved, not arrangements that currently exist.
+
+WhatsApp participation can expose a member's phone number, profile name, photograph and other profile information to other members, depending on settings and product behaviour. Screenshots, forwarding, downloads and private messaging create risks that EM Mentorship cannot fully prevent or control. Parent/guardian involvement is important but does not, by itself, remove these risks or guarantee safety.
+
+The group must not be presented or used as a confidential safeguarding, counselling, crisis-support or complaints channel. Do not ask a child to disclose sensitive information in the group. A child or parent must have a separate, clearly explained way to raise a concern before minors are invited. If these minimum arrangements cannot yet be maintained, defer under-18 group participation rather than imply that the risks are managed.
+
 The WhatsApp group creates risks because members may see one another's phone numbers, profile names and images; members may copy, screenshot, forward or privately message content; and administrators may not be able to control what happens outside the group.
 
 Before inviting minors, the founder should:
