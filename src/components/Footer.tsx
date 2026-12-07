@@ -33,7 +33,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a key={id} href={ROUTES[id].path} onClick={(event) => { event.preventDefault(); onNavigate(id); }} className="text-sm text-white/65 transition hover:text-[#E7CA74]">{ROUTES[id].label}</a>
               ))}
             </nav>
-            <button onClick={() => onNavigate('join')} className="mt-8 inline-flex items-center gap-2 border-b border-[#D4AF37] pb-2 text-xs font-bold uppercase tracking-[.14em] text-[#E7CA74] hover:gap-4">Join EM Mentorship <ArrowUpRight className="h-4 w-4" /></button>
+            <button onClick={() => onNavigate('join')} className="mt-8 inline-flex items-center gap-2 border-b border-[#D4AF37] pb-2 text-xs font-bold uppercase tracking-[.14em] text-[#E7CA74] hover:gap-4">Find out how to join <ArrowUpRight className="h-4 w-4" /></button>
           </div>
 
           <div>
