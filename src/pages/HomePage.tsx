@@ -220,6 +220,50 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
+
+      {/* QUICK ANSWERS */}
+      <section className="bg-[#F7F4ED] py-20 sm:py-24">
+        <div className="mx-auto grid max-w-[1200px] gap-12 px-5 sm:px-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-20 lg:px-16">
+          <Reveal>
+            <p className="eyebrow text-[#9A7412]">A few things to know</p>
+            <div className="gold-rule mt-4" />
+            <h2 className="mt-6 font-serif text-4xl font-semibold leading-[1.05] text-[#10233A] sm:text-5xl">Questions before you begin?</h2>
+            <p className="mt-6 max-w-sm text-sm leading-7 text-slate-600">Here are a few helpful details about EM Mentorship. If you need more information, reach out to the team directly.</p>
+            <button onClick={() => onNavigate('contact')} className="mt-7 inline-flex items-center gap-2 border-b border-[#C59B27] pb-2 text-xs font-bold uppercase tracking-[.13em] text-[#10233A] hover:gap-4">Ask us a question <ArrowRight className="h-4 w-4" /></button>
+          </Reveal>
+          <div className="divide-y divide-[#DCD4C5] border-y border-[#DCD4C5]">
+            <details className="group py-6" open>
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-5 font-serif text-xl font-semibold text-[#10233A] marker:hidden sm:text-2xl">
+                Who is EM Mentorship for?
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#C59B27] text-lg font-normal text-[#9A7412] transition group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600">The initiative primarily serves young people aged 13–23. Parents, families, mentors, and community partners can also get in touch.</p>
+            </details>
+            <details className="group py-6">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-5 font-serif text-xl font-semibold text-[#10233A] marker:hidden sm:text-2xl">
+                Where is the programme based?
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#C59B27] text-lg font-normal text-[#9A7412] transition group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600">EM Mentorship is based in Nairobi, Kenya. Contact the founder for current programme and gathering details.</p>
+            </details>
+            <details className="group py-6">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-5 font-serif text-xl font-semibold text-[#10233A] marker:hidden sm:text-2xl">
+                What guides the mentorship?
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#C59B27] text-lg font-normal text-[#9A7412] transition group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600">The programme is grounded in biblical principles, practical life skills, character development, leadership, and meaningful relationships.</p>
+            </details>
+            <details className="group py-6">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-5 font-serif text-xl font-semibold text-[#10233A] marker:hidden sm:text-2xl">
+                How do I express interest?
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#C59B27] text-lg font-normal text-[#9A7412] transition group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600">Visit the Join EM Mentorship page to prepare an inquiry as a mentee, volunteer mentor, or potential collaborator. You can also contact the founder directly.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
       {/* FINAL INVITATION */}
       <section className="relative overflow-hidden bg-[#D4AF37] px-5 py-20 sm:px-8 sm:py-28">
         <div className="absolute -right-16 -top-24 h-80 w-80 rounded-full border border-[#10233A]/15 sm:h-[500px] sm:w-[500px]" />
