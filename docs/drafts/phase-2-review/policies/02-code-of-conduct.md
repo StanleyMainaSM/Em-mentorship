@@ -42,6 +42,12 @@ For participants aged 18–23, adults should still maintain clear professional b
 
 ## 4. WhatsApp and social media
 
+### Additional restriction concerning minors
+
+Until the founder has reviewed the risks, agreed on moderation and adult-to-child communication boundaries, established a workable safeguarding reporting route (including an independent alternative), and decided how parents/guardians will be involved, EM Mentorship should not actively invite or add under-18s to the WhatsApp group. A parent's involvement does not eliminate the privacy and contact risks.
+
+Group membership may expose phone numbers and profile information. Screenshots, forwarding and private messages cannot be fully controlled by the initiative. The group is not a confidential safeguarding, counselling or complaints channel. Adults must not use private messages to create secretive or inappropriate relationships with children. These are proposed standards and do not imply that a moderation team or reporting system currently exists.
+
 Proposed rules:
 - Use the WhatsApp group for its stated mentorship purpose.
 - Do not post abusive, discriminatory, sexually explicit, threatening, humiliating or unlawful content.
