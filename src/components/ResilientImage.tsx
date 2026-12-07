@@ -7,6 +7,7 @@ interface ResilientImageProps {
   className?: string;
   fallbackTitle?: string;
   aspectClassName?: string;
+  priority?: boolean;
 }
 
 export const ResilientImage: React.FC<ResilientImageProps> = ({
@@ -15,6 +16,7 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   className = 'w-full h-full object-cover',
   fallbackTitle = 'EM Mentorship',
   aspectClassName = '',
+  priority = false,
 }) => {
   const [hasError, setHasError] = useState(false);
 
@@ -50,7 +52,9 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}
-      loading="lazy"
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : 'auto'}
+      decoding="async"
     />
   );
 };
