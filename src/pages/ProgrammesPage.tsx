@@ -21,25 +21,26 @@ export const ProgrammesPage: React.FC<ProgrammesPageProps> = ({ onNavigate }) =>
     <div>
       <PageHeader
         currentPage="programmes"
-        kicker="Official Programmes & Activities"
+        kicker="Current Activities & Wider Framework"
         title="Programmes and Activities"
-        subtitle="Ten official mentorship, discipleship, guidance, and development activities designed to equip young people aged 13–23 in Nairobi, Kenya."
+        subtitle="See what EM Mentorship currently does, the wider areas that guide its purpose, and ideas it may develop over time."
         onNavigate={onNavigate}
       />
 
-      {/* Interactive 10 Official Programmes Catalogue */}
+      <section className="bg-[#F7F4ED] py-14 border-y border-[#E9E1D2]"><div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><Reveal><p className="eyebrow text-[#9A7412]">Taking place now</p><h2 className="mt-3 font-serif text-3xl font-semibold text-[#0B192C] sm:text-4xl">Current activities</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">EM Mentorship is a young, developing initiative. These are the activities currently confirmed.</p><div className="mt-8 grid gap-4 md:grid-cols-3"><article className="border border-[#E5DDCE] bg-white p-6"><h3 className="font-serif text-xl font-semibold">Periodic in-person meetings</h3><p className="mt-3 text-sm leading-7 text-slate-600">Meetings are arranged from time to time. Dates are announced by the mentor in the WhatsApp group when planned.</p></article><article className="border border-[#E5DDCE] bg-white p-6"><h3 className="font-serif text-xl font-semibold">WhatsApp group encouragement</h3><p className="mt-3 text-sm leading-7 text-slate-600">Mentorship advice videos and inspirational quotes are shared with group members.</p></article><article className="border border-[#E5DDCE] bg-white p-6"><h3 className="font-serif text-xl font-semibold">TikTok advice videos</h3><p className="mt-3 text-sm leading-7 text-slate-600">The founder/mentor also shares mentorship and advice videos on TikTok.</p></article></div></Reveal></div></section>
+      {/* Wider programme framework — not ten active services */}
       <section className="bg-white py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="max-w-2xl mb-10">
               <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#9A7412] mb-2">
-                Active Initiative Scope
+                Wider Programme Framework
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0B192C]">
-                Ten Official Programmes
+                Ten Areas in Our Wider Framework
               </h2>
               <p className="mt-3 text-base text-slate-600 leading-relaxed">
-                Select any programme below to review how it supports young people
+                These areas describe the initiative’s wider direction. They are not ten separately running programmes. Current activities are listed first.
                 spiritually, academically, emotionally, and practically.
               </p>
             </div>
