@@ -56,6 +56,12 @@ A participant or parent/guardian should be able to request that EM Mentorship st
 
 ## 8. Use of WhatsApp and TikTok
 
+### Children, group content and online exposure
+
+Do not actively invite or add under-18s to the WhatsApp group until the founder has reviewed the risks, agreed on moderation and adult-to-child communication boundaries, established a workable safeguarding reporting route and independent alternative, and decided how parent/guardian involvement will work. Parent/guardian permission alone does not eliminate digital privacy or contact risks.
+
+Group membership can expose phone numbers and profile information. Screenshots, forwarding, downloads and private messages may spread content beyond the initiative's control. The group is not a confidential safeguarding or counselling channel. Do not photograph, record, screenshot or republish group content as a substitute for specific media consent. Participation consent and media consent must remain separate; refusing media consent must not prevent participation.
+
 Do not treat membership in the WhatsApp group, posting in the group or following the TikTok account as permission to reuse a person's content. Obtain permission before reposting participant content or using a message, quote or story as a testimonial. Do not use private group content for public promotion without specific consent.
 
 ## 9. Approval requirements
