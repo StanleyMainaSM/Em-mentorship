@@ -24,6 +24,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             src={IMAGES.hero}
             alt="Illustrative image representing young people growing through mentorship"
             fallbackTitle="EM Mentorship"
+            priority
             className="h-full w-full object-cover object-center"
           />
         </div>
