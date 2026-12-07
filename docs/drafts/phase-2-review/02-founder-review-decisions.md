@@ -1,72 +1,76 @@
-# Founder/Mentor Review — Decisions and Details Required
+# Founder/Mentor Review — Priority Decisions and Approval Record
 
 **STATUS: REVIEW CHECKLIST — NOT AN APPROVAL RECORD**
 
-Please mark each item as confirmed, amend, defer, or not applicable. Do not treat a blank item as approved.
+Mark each item Confirmed, Amend, Defer or Not applicable. A blank item is not approval. Items marked **MANDATORY BEFORE** are safety or operational prerequisites, not optional website enhancements.
 
-## A. Identity and public presentation
-- [ ] Confirm approximate establishment date (month/year) and whether “approximately two months ago” remains accurate when the site is updated.
-- [ ] Provide the founder-approved short origin story: why EM Mentorship was started and what need it seeks to address.
-- [ ] Provide/approve a founder biography. Confirm which details may be published.
-- [ ] Confirm whether any additional person has a current, agreed organisational responsibility that may be named publicly. Do not create titles for convenience.
-- [ ] Confirm the final wording for the initiative's current development stage.
+## Priority 1 — Safety before inviting or involving minors
 
-## B. Current activities and communication
-- [ ] Confirm the three current activities: periodic in-person meetings; advice videos and inspirational quotes in the WhatsApp group; mentor's advice/mentorship videos on TikTok.
-- [ ] Confirm the exact public WhatsApp group invitation URL. Test it from a device/account not already in the group.
-- [ ] Confirm whether joining the group is open to all interested young people aged 13–23 or subject to any practical limits.
-- [ ] Confirm whether parents/guardians may join or supervise group participation for under-18s.
-- [ ] Confirm who can post, add/remove participants, moderate messages and respond to concerns in the WhatsApp group. If no moderator arrangement exists, decide what minimum arrangement can be maintained.
-- [ ] Confirm whether any other channels are currently official.
+**These decisions must be resolved before EM Mentorship actively invites or adds anyone under 18 to the WhatsApp group, or involves minors in activities for which safe arrangements have not been established.**
 
-## C. Meeting arrangements and minors
-- [ ] Confirm who announces meetings, how much notice is normally given and what information is shared (date, time, venue, adult contact).
-- [ ] Confirm typical meeting venue(s), whether venues are public/accessible and whether permission is required.
-- [ ] Confirm whether a parent/guardian is expected to accompany or approve attendance for participants under 18.
-- [ ] Decide how attendance is recorded, if at all. Avoid collecting unnecessary data.
-- [ ] Decide what practical arrangements are possible for safe arrival/departure, supervision and one-to-one conversations.
-- [ ] Confirm whether online or private one-to-one mentoring currently occurs. If it does not, state that clearly; if it does, review it before continuing with minors.
+- [ ] **MANDATORY BEFORE:** Confirm the person who will receive safeguarding concerns, that person's agreement and capacity, and a genuinely independent alternative route if the concern involves the founder/mentor or the first contact. Neither role currently exists as a confirmed formal appointment.
+- [ ] **MANDATORY BEFORE:** Decide how parents/legal guardians will be informed and involved, how permission will be obtained and recorded where appropriate, and how the child's own views and safety will be respected.
+- [ ] **MANDATORY BEFORE:** Review WhatsApp risks; decide who can administer and moderate the group; agree adult-to-child communication boundaries; explain phone-number/profile visibility, screenshots, forwarding and private-message risks; and make clear that the group is not a confidential safeguarding or counselling channel. Parent/guardian involvement does not eliminate these risks.
+- [ ] **MANDATORY BEFORE:** Confirm practical in-person meeting supervision, suitable venues, arrival/departure arrangements, adult presence and boundaries for any individual conversation. Do not claim arrangements that are not actually in place.
+- [ ] **MANDATORY BEFORE:** Verify emergency response information and appropriate external child-protection/health referral options with a competent Kenyan professional. Do not insert unverified numbers or assume a referral partner.
+- [ ] **MANDATORY BEFORE:** Obtain professional safeguarding review of the draft Child Protection and Safeguarding Policy and Complaints Procedure.
+- [ ] **MANDATORY BEFORE:** Decide how safeguarding records will be stored separately, who may access them, and how confidentiality limits will be explained.
 
-## D. Safeguarding and response arrangements
-- [ ] Identify a named person who can receive safeguarding concerns and confirm that person has agreed to the responsibility and understands it.
-- [ ] Decide who receives a concern if the named person is unavailable or is the subject of the complaint.
-- [ ] Decide how urgent danger, suspected abuse, self-harm risk or medical emergencies will be escalated; verify current local emergency/referral contacts with a competent professional.
-- [ ] Decide what records will be made, who can access them, where they will be stored and how long they will be retained.
-- [ ] Decide whether the initiative will conduct any mentor/volunteer screening. If so, specify lawful, proportionate checks and who reviews them. Do not claim vetting until completed.
-- [ ] Obtain professional safeguarding review of the policy and procedures before adoption.
+**Interim position:** Until these items are resolved and can be maintained in practice, do not actively invite or add under-18s to the WhatsApp group. Do not describe the group as safe, confidential, moderated or suitable for safeguarding disclosures.
 
-## E. Privacy and media
-- [ ] Identify the actual person responsible for receiving privacy requests and handling records.
-- [ ] Decide whether participant details are currently collected, where they are kept, who can access them and when they are deleted.
-- [ ] Confirm whether WhatsApp group phone numbers/profile details are visible to members and explain this before inviting participation.
-- [ ] Decide whether media will be collected at meetings. If yes, approve a consent form/process and storage/deletion arrangements first.
-- [ ] Decide how consent can be withdrawn and what can realistically be removed from reposts, downloads or third-party copies.
-- [ ] Obtain Kenyan data-protection review, especially for information about children.
+## Priority 2 — Organisational operation
 
-## F. Policies and governance
-- [ ] Review and amend all eight draft documents.
-- [ ] Decide which person(s) can approve each policy and how approval will be recorded.
-- [ ] Confirm whether the initiative has any registration/legal status. Do not imply incorporation or registration without evidence.
-- [ ] Decide how concerns, decisions, money (if any), expenses, conflicts of interest and public statements are recorded.
-- [ ] Confirm whether any partnerships are formal and approved for public naming. No partnership is assumed in this package.
-- [ ] Set a review date and identify who will maintain the policies.
+- [ ] **MANDATORY BEFORE adopting the policies:** Confirm who keeps ordinary meeting, attendance, policy and decision records, and who is authorised to access them.
+- [ ] **MANDATORY BEFORE adopting the policies:** Confirm who approves meetings/activities and who may make public statements on behalf of EM Mentorship.
+- [ ] **MANDATORY BEFORE publishing a complaints route:** Confirm who handles ordinary complaints, safeguarding concerns and privacy requests, plus the independent alternative where a concern involves the primary contact.
+- [ ] **MANDATORY BEFORE capturing/publishing identifiable media:** Approve a consent process with separate choices for photography, video, audio, website, social media, names and identifying details; for minors, obtain parent/guardian permission and the child's own agreement. Refusing media consent must not affect participation.
+- [ ] **MANDATORY BEFORE collecting additional personal information:** Decide the purpose, minimum data, authorised access, storage, retention/deletion and how requests or incidents will be handled.
+- [ ] **IF MONEY IS RECEIVED OR SPENT:** Decide who records and reviews income/expenses, what supporting evidence is kept and how personal and initiative funds are distinguished where practical. No organisational bank account or finance officer is assumed.
+- [ ] Confirm who can approve policies, how approval is recorded and who will review them.
+- [ ] Confirm the initiative's actual legal/registration status before making any public claim about it.
+- [ ] Confirm how conflicts of interest, gifts, volunteer involvement and any future partnerships will be handled.
+- [ ] Obtain Kenyan legal, data-protection and child-protection professional review before policy adoption.
 
-## G. Impact and evidence
-- [ ] Confirm the source and date for the existing “more than 50 young people” statement.
-- [ ] Clarify whether it refers to unique people, group members, cumulative reach, views or attendance.
-- [ ] Decide whether the number should be removed until the basis is documented.
-- [ ] Approve any testimonial or story only after confirming it is genuine and consented.
-- [ ] Supply authentic photographs only with documented participant and, where applicable, guardian consent.
+## Priority 3 — Public website content
 
-## H. Final approval record (complete only after review)
+- [ ] **MANDATORY BEFORE adding a group invitation button:** Supply the exact current public WhatsApp group invitation URL and test it. The existing direct WhatsApp contact link is not a group invitation.
+- [ ] Approve the founder's biography and origin story, including which details may be made public.
+- [ ] Verify the source, date and meaning of the existing “more than 50 young people” impact figure, or approve removing it until verified.
+- [ ] Approve wording for the three confirmed current activities: periodic in-person meetings announced when arranged; advice videos and inspirational quotes shared in the WhatsApp group; and the mentor's mentorship/advice videos on TikTok.
+- [ ] Approve wording that distinguishes current activities from the broader ten programme areas and future development.
+- [ ] Approve the current membership pathway wording: no formal application, registration or selection process; joining is through a public group invitation once verified.
+- [ ] Decide whether the Events page should show only confirmed announcements or be simplified until events are announced.
+- [ ] Approve continued use of illustrative gallery images or provide genuine images with documented permissions.
+- [ ] Approve which policies, once adopted and implemented, may be made publicly accessible. Do not publish draft versions.
+
+## Optional future improvements
+
+These are not prerequisites for the initiative's current limited activities unless the founder decides to introduce them:
+- [ ] Develop a more detailed organisational structure only if the initiative grows and real responsibilities are assigned.
+- [ ] Consider formal mentor recruitment, screening, orientation and supervision if additional mentors are engaged.
+- [ ] Consider structured programme cohorts, curriculum resources or a fixed activity calendar only when they are genuinely established.
+- [ ] Consider a separate governance/leadership page only when verified roles and responsibilities exist.
+- [ ] Consider a more detailed impact measurement approach if the initiative begins collecting reliable outcome information.
+- [ ] Consider additional digital tools only where there is a clear need, approved privacy approach and capacity to maintain them.
+
+## Other verified identity and public information
+
+- [ ] Confirm the approximate establishment date and whether “approximately two months ago” remains accurate when the site is updated.
+- [ ] Confirm whether any additional person has an agreed organisational responsibility that may be named publicly. Do not create titles for convenience.
+- [ ] Confirm whether any social channels beyond the existing TikTok profile are official.
+- [ ] Confirm whether any formal partnerships exist and whether permission has been given to name them publicly.
+
+## Final policy approval record — complete separately for each policy
+
 - Policy/document name:
 - Version:
-- Approved by (name and actual role):
-- Date approved:
+- Status: Draft / Under review / Approved / Superseded
+- Approved by (actual name and authority):
+- Approval date:
 - Effective date:
-- Review date:
 - Implementation actions completed:
 - Outstanding actions:
-- Signature or other recorded approval method:
+- Review date:
+- Recorded approval method:
 
-**Important:** Founder review alone does not establish that a policy is operational. The initiative must also be able to carry out the commitments it adopts.
+**Important:** Founder review or a completed checklist does not automatically make a policy operational. Adopt only commitments EM Mentorship can actually carry out. Obtain appropriate Kenyan legal and professional safeguarding review before adoption. This checklist does not certify legal compliance, registration, accreditation or professional approval.
