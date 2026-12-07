@@ -126,6 +126,37 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
+      {/* Founder Profile */}
+      <section className="bg-[#07111F] text-white py-16 lg:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+              <div className="lg:col-span-4">
+                <div className="relative mx-auto flex aspect-square max-w-[280px] items-center justify-center border border-[#D4AF37]/50 bg-[#10243D]">
+                  <span className="font-serif text-8xl font-semibold tracking-tight text-[#E7CA74]">EM</span>
+                  <span className="absolute bottom-4 left-0 right-0 text-center text-[10px] font-bold uppercase tracking-[0.24em] text-white/55">Founder · EM Mentorship</span>
+                </div>
+              </div>
+              <div className="lg:col-span-8">
+                <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[#E7CA74]">Meet the Founder</p>
+                <h2 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight">{ORGANIZATION.founderName}</h2>
+                <p className="mt-2 text-sm font-semibold uppercase tracking-[0.14em] text-[#E7CA74]">{ORGANIZATION.founderAlias}</p>
+                <p className="mt-6 max-w-3xl text-base sm:text-lg leading-relaxed text-white/75">
+                  As the founder of EM Mentorship, {ORGANIZATION.founderName} leads an initiative committed to nurturing purpose, building character, and helping young people prepare for meaningful and responsible lives. The work brings together biblical teaching, practical life skills, personal guidance, and leadership development for young people aged 13–23.
+                </p>
+                <p className="mt-4 max-w-3xl text-sm leading-relaxed text-white/60">
+                  The founder’s work is reflected in the organisation’s vision and its Seven Pillars: a framework for supporting the spiritual, academic, moral, emotional, social, career, and guidance needs of young people.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <a href={ORGANIZATION.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center bg-[#D4AF37] px-5 text-xs font-bold uppercase tracking-[0.12em] text-[#07111F] transition hover:bg-[#E7CA74]">Connect with the Founder</a>
+                  <a href={ORGANIZATION.emailHref} className="inline-flex min-h-11 items-center justify-center border border-white/25 px-5 text-xs font-bold uppercase tracking-[0.12em] text-white transition hover:border-[#D4AF37] hover:text-[#E7CA74]">Send an Email</a>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Eight Official Core Values */}
       <section className="bg-[#F5F6F8] py-16 lg:py-20 border-y border-[#E1E5EC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
