@@ -65,7 +65,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
             Follow us <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
           <button onClick={() => go('join')} className="inline-flex min-h-11 items-center gap-3 bg-[#D4AF37] px-5 text-[11px] font-extrabold uppercase tracking-[.12em] text-[#07111F] transition hover:bg-[#E7CA74]">
-            Join the community <span aria-hidden="true">↗</span>
+            Find out how to join <span aria-hidden="true">↗</span>
           </button>
         </div>
 
@@ -95,7 +95,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
               );
             })}
           </nav>
-          <a href={ORGANIZATION.whatsappUrl} target="_blank" rel="noopener noreferrer" className="mx-auto mt-8 flex min-h-14 max-w-xl items-center justify-center bg-[#D4AF37] text-xs font-bold uppercase tracking-[.14em] text-[#07111F]">Connect on WhatsApp</a>
+          <a href={ORGANIZATION.whatsappUrl} target="_blank" rel="noopener noreferrer" className="mx-auto mt-8 flex min-h-14 max-w-xl items-center justify-center bg-[#D4AF37] text-xs font-bold uppercase tracking-[.14em] text-[#07111F]">Ask about the WhatsApp group</a>
         </div>
       )}
     </header>
