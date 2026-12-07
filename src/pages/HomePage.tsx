@@ -49,7 +49,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <p className="mt-5 font-serif text-2xl italic text-[#E7CA74]">“{ORGANIZATION.motto}”</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <button onClick={() => onNavigate('join')} className="group inline-flex min-h-14 items-center justify-center gap-3 bg-[#D4AF37] px-7 text-sm font-bold uppercase tracking-[.12em] text-[#07111F] transition hover:bg-[#F0D77F]">
-                Join the mentorship <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                Ask how to join <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </button>
               <button onClick={() => onNavigate('about')} className="inline-flex min-h-14 items-center justify-center border border-white/40 px-7 text-sm font-semibold uppercase tracking-[.12em] text-white transition hover:border-[#E7CA74] hover:text-[#E7CA74]">
                 Discover our story
@@ -275,7 +275,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 How do I express interest?
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#C59B27] text-lg font-normal text-[#9A7412] transition group-open:rotate-45" aria-hidden="true">+</span>
               </summary>
-              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600">Visit the Join EM Mentorship page to prepare an inquiry as a mentee, volunteer mentor, or potential collaborator. You can also contact the founder directly.</p>
+              <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600">Young people can contact EM Mentorship to ask for the current WhatsApp group invitation. Parents and others can use the page to make an exploratory enquiry.</p>
             </details>
           </div>
         </div>
@@ -292,7 +292,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <p className="mt-6 max-w-xl text-base leading-7 text-[#10233A]/75">Take the first step. Contact EM Mentorship to learn about the WhatsApp group and the initiative’s current activities.</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-            <button onClick={() => onNavigate('join')} className="inline-flex min-h-14 items-center justify-center gap-3 bg-[#0B192C] px-7 text-xs font-bold uppercase tracking-[.13em] text-white transition hover:bg-[#173454]">Join EM Mentorship <ArrowRight className="h-4 w-4" /></button>
+            <button onClick={() => onNavigate('join')} className="inline-flex min-h-14 items-center justify-center gap-3 bg-[#0B192C] px-7 text-xs font-bold uppercase tracking-[.13em] text-white transition hover:bg-[#173454]">Ask how to join <ArrowRight className="h-4 w-4" /></button>
             <a href={ORGANIZATION.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center border border-[#10233A]/35 px-7 text-xs font-bold uppercase tracking-[.13em] text-[#10233A] transition hover:bg-white/30">Talk to us on WhatsApp</a>
           </div>
         </div>
