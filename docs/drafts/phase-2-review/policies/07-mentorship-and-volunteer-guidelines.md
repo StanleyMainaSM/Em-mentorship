@@ -64,6 +64,12 @@ No role title, reporting line or supervisor is created by this draft. The founde
 
 ## 7. Meetings and group communication
 
+### WhatsApp and under-18 participation gate
+
+EM Mentorship should not actively invite or add under-18s to its WhatsApp group until the founder has reviewed the risks, agreed on moderation and adult-to-child communication boundaries, established a workable safeguarding reporting route with an independent alternative, and decided how parent/guardian involvement will work. Parent/guardian involvement does not eliminate the risks.
+
+Group participation can expose phone numbers and profile information. Screenshots, forwarding and private messaging create risks that the initiative cannot fully control. The group is not a confidential safeguarding or counselling channel. Do not use it for sensitive disclosures. Do not begin private adult-to-child messaging as an informal substitute for an agreed communication protocol. These are proposed safeguards; no moderator, reporting officer or volunteer supervision structure is currently confirmed.
+
 Mentors should communicate meeting details accurately and avoid announcing unconfirmed dates or venues. Group communications should be respectful and relevant. Do not use the WhatsApp group to seek sensitive disclosures. If a young person raises a serious concern, move the response to the approved safe reporting route without promising secrecy.
 
 ## 8. Support, supervision and ending involvement
