@@ -1,12 +1,6 @@
 import React, { useState } from 'react';
 import { OFFICIAL_LOGO_ASSET, ORGANIZATION } from '../data/organization';
-
-interface BrandMarkProps {
-  variant?: 'light' | 'dark';
-  size?: 'sm' | 'md' | 'lg';
-  showWordmark?: boolean;
-}
-
+interface BrandMarkProps { variant?: 'light' | 'dark'; size?: 'sm' | 'md' | 'lg'; showWordmark?: boolean; }
 export const BrandMark: React.FC<BrandMarkProps> = ({ variant = 'dark', size = 'md', showWordmark = true }) => {
   const [logoLoadFailed, setLogoLoadFailed] = useState(false);
   const dimensions = size === 'sm' ? 'h-9 w-9' : size === 'lg' ? 'h-14 w-14' : 'h-11 w-11';
@@ -14,7 +8,6 @@ export const BrandMark: React.FC<BrandMarkProps> = ({ variant = 'dark', size = '
   const wordmarkColor = variant === 'light' ? 'text-white' : 'text-[#10233A]';
   const accent = variant === 'light' ? '#E7CA74' : '#B98B22';
   const showLogo = Boolean(OFFICIAL_LOGO_ASSET) && !logoLoadFailed;
-
   return (
     <span className="inline-flex items-center gap-3.5 whitespace-nowrap">
       {showLogo && OFFICIAL_LOGO_ASSET ? (
@@ -27,13 +20,11 @@ export const BrandMark: React.FC<BrandMarkProps> = ({ variant = 'dark', size = '
           </svg>
         </span>
       )}
-      {showWordmark && (
-        <span className="flex flex-col leading-none">
-          <span className={`${wordmarkColor} font-sans text-[.68rem] font-bold uppercase tracking-[.24em]`}>EM</span>
-          <span className={`${wordmarkColor} mt-1 font-serif text-[1.08rem] font-semibold uppercase tracking-[.08em] ${wordmarkSize}`}>Mentorship</span>
-          <span className="mt-1 text-[8px] font-semibold uppercase tracking-[.16em]" style={{ color: accent }}>{ORGANIZATION.motto}</span>
-        </span>
-      )}
+      {showWordmark && <span className="flex flex-col leading-none">
+        <span className={`${wordmarkColor} font-sans text-[.68rem] font-bold uppercase tracking-[.24em]`}>EM</span>
+        <span className={`${wordmarkColor} mt-1 font-serif text-[1.08rem] font-semibold uppercase tracking-[.08em] ${wordmarkSize}`}>Mentorship</span>
+        <span className="mt-1 text-[8px] font-semibold uppercase tracking-[.16em]" style={{ color: accent }}>{ORGANIZATION.motto}</span>
+      </span>}
     </span>
   );
 };
