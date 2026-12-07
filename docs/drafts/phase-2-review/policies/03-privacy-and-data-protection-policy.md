@@ -41,6 +41,12 @@ The founder must obtain Kenyan advice on the applicable rules for children's per
 
 ## 6. WhatsApp group privacy
 
+### Under-18 participation: decision required before invitation
+
+EM Mentorship should not actively invite or add anyone under 18 to the WhatsApp group until the founder has reviewed the privacy and safeguarding risks, agreed on workable moderation and adult-to-child communication boundaries, established a safe reporting route with an independent alternative, and decided how parent/guardian involvement will work. Parent/guardian involvement does not remove the risks.
+
+Group participation may expose phone numbers, profile names, images and other profile information. Screenshots, forwarding, downloads and private messages create risks the initiative cannot fully control. The group is not a confidential safeguarding, counselling or complaints channel. Do not collect sensitive personal information or safeguarding disclosures in the group. Explain these limits before any person joins, and defer under-18 participation if the minimum arrangements are not in place.
+
 Before a person joins, explain that:
 - Other group members may be able to see their phone number, profile name, image and messages, depending on WhatsApp settings and product behaviour.
 - Members may screenshot, copy, forward or retain content outside the group's control.
