@@ -18,6 +18,19 @@ Purpose: Founder/mentor review before any website implementation.
 8. [Mentorship and Volunteer Guidelines](./policies/07-mentorship-and-volunteer-guidelines.md)
 9. [Organisational Governance and Accountability Guidelines](./policies/08-governance-and-accountability-guidelines.md)
 10. [Founder/mentor decision register](./02-founder-review-decisions.md)
+11. [Office administration toolkit guide](./office-toolkit/00-office-toolkit-guide.md)
+12. [Meeting attendance register](./office-toolkit/01-meeting-attendance-register.md)
+13. [Meeting minutes and activity report](./office-toolkit/02-meeting-minutes-and-activity-report-template.md)
+14. [Safeguarding incident and concern record](./office-toolkit/03-safeguarding-incident-and-concern-record.md)
+15. [Parent/guardian information and participation consent](./office-toolkit/04-parent-guardian-information-and-participation-consent-template.md)
+16. [Photography and media consent form](./office-toolkit/05-photography-and-media-consent-form.md)
+17. [Policy approval and review register](./office-toolkit/06-policy-approval-and-review-register.md)
+18. [Organisational decisions and action register](./office-toolkit/07-organisational-decisions-and-action-register.md)
+19. [Basic income and expenditure register](./office-toolkit/08-basic-income-and-expenditure-register.md)
+
+## Office administration toolkit
+
+The [office-toolkit directory](./office-toolkit/) contains a guide and eight proposed editable Markdown templates. They are administrative proposals, not evidence that EM Mentorship already maintains these records. Use only after the founder confirms purpose, access, storage and responsibility. Safeguarding records must remain separate and restricted.
 
 ## Important status statement
 
