@@ -18,9 +18,9 @@ export const ImpactPage: React.FC<ImpactPageProps> = ({ onNavigate }) => {
     <div>
       <PageHeader
         currentPage="impact"
-        kicker="Established Reach & Long-Term Commitment"
-        title="Our Impact"
-        subtitle="EM Mentorship shares only verified facts about our current reach in Nairobi, Kenya, alongside our long-term commitment to serving young people aged 13–23."
+        kicker="A Developing Initiative"
+        title="Our Impact and Direction"
+        subtitle="A transparent look at the initiative’s current stage, intended audience and location, alongside the direction it hopes to grow towards."
         onNavigate={onNavigate}
         siblingLinks={[
           { id: 'about', label: 'About Us' },
@@ -35,10 +35,10 @@ export const ImpactPage: React.FC<ImpactPageProps> = ({ onNavigate }) => {
           <Reveal>
             <div className="max-w-2xl mb-10">
               <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#9A7412] mb-2">
-                Established Organizational Reach
+                Our Current Stage
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0B192C]">
-                Current Footprint in Nairobi
+                A small initiative taking shape
               </h2>
               <p className="mt-3 text-base text-slate-600 leading-relaxed">
                 Grounded in direct mentorship relationships led by{' '}
@@ -130,8 +130,8 @@ export const ImpactPage: React.FC<ImpactPageProps> = ({ onNavigate }) => {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="border border-[#E1E5EC] bg-[#F5F6F8] p-7 sm:p-10 lg:p-12">
-              <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#9A7412]">Youth Voices</p>
-              <h2 className="mt-3 max-w-2xl font-serif text-3xl sm:text-4xl font-semibold text-[#0B192C]">Every young person’s journey deserves to be heard.</h2>
+              <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#9A7412]">Stories and Reflections</p>
+              <h2 className="mt-3 max-w-2xl font-serif text-3xl sm:text-4xl font-semibold text-[#0B192C]">Making room for authentic voices.</h2>
               <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-600">
                 We want this space to share genuine reflections from young people and families who have been part of EM Mentorship. Stories and testimonials will only be published after they have been reviewed and permission has been given by the people featured. For anyone under 18, appropriate parent or guardian consent will also be required.
               </p>
