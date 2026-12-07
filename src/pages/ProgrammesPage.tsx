@@ -40,8 +40,7 @@ export const ProgrammesPage: React.FC<ProgrammesPageProps> = ({ onNavigate }) =>
                 Ten Areas in Our Wider Framework
               </h2>
               <p className="mt-3 text-base text-slate-600 leading-relaxed">
-                These areas describe the initiative’s wider direction. They are not ten separately running programmes. Current activities are listed first.
-                spiritually, academically, emotionally, and practically.
+                These areas describe the initiative’s wider direction and are not ten separately running programmes. They express the subjects and forms of support EM Mentorship hopes to develop over time.
               </p>
             </div>
 
