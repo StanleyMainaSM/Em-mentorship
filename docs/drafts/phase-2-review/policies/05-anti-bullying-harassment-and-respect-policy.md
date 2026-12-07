@@ -41,6 +41,12 @@ Adults must model these standards and must not use age, authority, religious inf
 
 ## 4. WhatsApp group standards
 
+### Restriction before minors are invited
+
+EM Mentorship should not actively invite or add under-18s to the WhatsApp group until the founder has reviewed the risks, agreed on workable moderation and adult-to-child communication boundaries, established a safe reporting route and an independent alternative, and decided how parents/guardians will be involved. Parent/guardian involvement does not, by itself, eliminate risks.
+
+Members should be told that group participation may expose phone numbers and profile information, and that screenshots, forwarding and private messages cannot be fully controlled. The group is not a confidential safeguarding, counselling or complaints channel. Do not ask members to report abuse or bullying publicly in the group; provide a separate reporting route once established.
+
 The founder should approve and publish short group rules before relying on the group for minors. Proposed rules include no bullying, harassment, sexual content, threats, discriminatory attacks, unsolicited private approaches, doxxing or sharing another member's content without permission. Members should know how to raise a concern outside the group because a public group chat is not a confidential complaints channel.
 
 The group administrator/moderator role and available moderation actions are **to be confirmed**. Do not imply that a formal moderation team exists.
