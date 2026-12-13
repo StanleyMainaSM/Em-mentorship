@@ -17,8 +17,8 @@ export const ORGANIZATION = {
   phoneHref: 'tel:+254701197626',
   whatsappNumber: '254701197626',
   whatsappUrl: 'https://wa.me/254701197626',
-  email: 'mungaelick@gmail.com',
-  emailHref: 'mailto:mungaelick@gmail.com',
+  email: 'emmentorshipk@gmail.com',
+  emailHref: 'mailto:emmentorshipk@gmail.com',
   tiktokUrl: 'https://vm.tiktok.com/ZS9PG7Q6khBxf-A6o4m/',
 } as const;
 
