@@ -18,22 +18,23 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   return (
     <div className="bg-[#F7F4ED]">
       {/* HERO */}
-      <section className="relative isolate min-h-[690px] overflow-hidden bg-[#07111F] text-white lg:min-h-[760px]">
-        <div className="absolute inset-0 -z-20">
+      <section className="relative isolate overflow-hidden bg-[#07111F] text-white md:min-h-[690px] lg:min-h-[760px]">
+        <div className="relative w-full bg-[#07111F] md:absolute md:inset-0 md:-z-20">
           <ResilientImage
             src={IMAGES.homeOne}
             alt="Elick Mungai Mongare (Minister Eric) speaking at the EM Mentorship podium in Nairobi"
             fallbackTitle="EM Mentorship"
             priority
             sizes="100vw"
-            className="h-full w-full object-cover object-[66%_18%] sm:object-[64%_18%] lg:object-[72%_18%]"
+            className="block h-auto w-full object-contain md:h-full md:w-full md:object-cover md:object-[64%_18%] lg:object-[72%_18%]"
           />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#07111F] via-[#07111F]/40 to-transparent md:hidden" />
         </div>
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#07111F]/95 via-[#07111F]/78 to-[#07111F]/25" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07111F]/85 via-transparent to-[#07111F]/30" />
-        <div className="absolute inset-0 -z-10 editorial-grain opacity-15" />
+        <div className="hidden md:block absolute inset-0 -z-10 bg-gradient-to-r from-[#07111F]/95 via-[#07111F]/78 to-[#07111F]/25" />
+        <div className="hidden md:block absolute inset-0 -z-10 bg-gradient-to-t from-[#07111F]/85 via-transparent to-[#07111F]/30" />
+        <div className="hidden md:block absolute inset-0 -z-10 editorial-grain opacity-15" />
 
-        <div className="mx-auto flex min-h-[690px] max-w-[1400px] items-center px-5 pb-20 pt-24 sm:px-8 lg:min-h-[760px] lg:px-16">
+        <div className="mx-auto max-w-[1400px] px-5 pb-14 pt-6 sm:px-8 md:flex md:min-h-[690px] md:items-center md:pb-20 md:pt-24 lg:min-h-[760px] lg:px-16">
           <div className="max-w-3xl">
             <div className="mb-8 flex items-center gap-4">
               <span className="gold-rule" />
