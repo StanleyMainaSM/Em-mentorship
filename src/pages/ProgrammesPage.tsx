@@ -1,16 +1,22 @@
 import React, { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Calendar, MessageCircle, Video } from 'lucide-react';
 import {
+  CONFIRMED_ACTIVE_ACTIVITIES,
+  IMAGES,
   OFFICIAL_PROGRAMMES,
+  ORGANIZATION,
   PROPOSED_PROGRAMME_ENHANCEMENTS,
 } from '../data/organization';
 import { PageId } from '../types/navigation';
 import { PageHeader } from '../components/PageHeader';
+import { ResilientImage } from '../components/ResilientImage';
 import { Reveal } from '../components/Reveal';
 
 interface ProgrammesPageProps {
   onNavigate: (page: PageId) => void;
 }
+
+const ACTIVITY_ICONS = [Calendar, MessageCircle, Video];
 
 export const ProgrammesPage: React.FC<ProgrammesPageProps> = ({ onNavigate }) => {
   const [selectedId, setSelectedId] = useState(OFFICIAL_PROGRAMMES[0].id);
@@ -21,26 +27,174 @@ export const ProgrammesPage: React.FC<ProgrammesPageProps> = ({ onNavigate }) =>
     <div>
       <PageHeader
         currentPage="programmes"
-        kicker="Official Programmes & Activities"
+        kicker="Active Initiatives & Mentorship Framework"
         title="Programmes and Activities"
-        subtitle="Ten official mentorship, discipleship, guidance, and development activities designed to equip young people aged 13–23 in Nairobi, Kenya."
+        subtitle="Discover what is currently active at EM Mentorship alongside the broader ten-part framework guiding youth aged 13–23 in Nairobi, Kenya."
         onNavigate={onNavigate}
       />
 
-      {/* Interactive 10 Official Programmes Catalogue */}
+      {/* Confirmed Currently Active Activities */}
+      <section className="bg-[#F7F4ED] py-14 lg:py-20 border-b border-[#E1E5EC]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="max-w-3xl mb-10">
+              <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#9A7412] mb-2">
+                Currently Taking Place
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0B192C]">
+                Confirmed Active Activities
+              </h2>
+              <p className="mt-3 text-base text-slate-600 leading-relaxed">
+                Alongside our long-term mentorship framework below, these are the
+                active ways EM Mentorship currently connects with and guides young
+                people in Nairobi and online.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {CONFIRMED_ACTIVE_ACTIVITIES.map((activity, idx) => {
+                const Icon = ACTIVITY_ICONS[idx] || Calendar;
+                return (
+                  <article
+                    key={activity.index}
+                    className="bg-white border border-[#E1E5EC] rounded-md p-6 sm:p-7 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="font-mono text-xs font-semibold text-[#9A7412] tabular-nums">
+                          {activity.index}
+                        </span>
+                        <Icon className="w-5 h-5 text-[#9A7412]" aria-hidden="true" />
+                      </div>
+                      <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.14em] text-[#9A7412]">
+                        {activity.channel}
+                      </p>
+                      <h3 className="mt-1.5 font-serif text-2xl font-semibold text-[#0B192C]">
+                        {activity.title}
+                      </h3>
+                      <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+                        {activity.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 pt-4 border-t border-[#E1E5EC]">
+                      {idx === 0 && (
+                        <button
+                          type="button"
+                          onClick={() => onNavigate('events')}
+                          className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#0B192C] hover:text-[#9A7412] transition-colors"
+                        >
+                          <span>Check session updates</span>
+                          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </button>
+                      )}
+                      {idx === 1 && (
+                        <a
+                          href={ORGANIZATION.whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#0B192C] hover:text-[#9A7412] transition-colors"
+                        >
+                          <span>Connect via WhatsApp</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </a>
+                      )}
+                      {idx === 2 && (
+                        <a
+                          href={ORGANIZATION.tiktokUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#0B192C] hover:text-[#9A7412] transition-colors"
+                        >
+                          <span>Watch on TikTok</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            {/* Authentic Gatherings & Activities Photography */}
+            <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              <figure className="lg:col-span-12 bg-white border border-[#E1E5EC] rounded-md overflow-hidden">
+                <div className="aspect-[20/9] w-full overflow-hidden bg-[#0B192C]">
+                  <ResilientImage
+                    src={IMAGES.mentorshipGathering}
+                    alt="Young people gathered in blue chairs listening to Minister Eric during an in-person mentorship meeting"
+                    fallbackTitle="In-Person Mentorship Gathering"
+                    sizes="(max-width: 1280px) 100vw, 1200px"
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <figcaption className="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
+                  <span className="font-semibold text-[#0B192C]">
+                    Periodic In-Person Mentorship Meeting — Nairobi
+                  </span>
+                  <span>Youth engaged in teaching, conversation, and character formation</span>
+                </figcaption>
+              </figure>
+
+              <figure className="lg:col-span-6 bg-white border border-[#E1E5EC] rounded-md overflow-hidden flex flex-col">
+                <div className="aspect-[3/2] w-full overflow-hidden bg-[#0B192C]">
+                  <ResilientImage
+                    src={IMAGES.youthSession}
+                    alt="Minister Eric speaking from the lectern to seated youth participants"
+                    fallbackTitle="Youth Teaching Session"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <figcaption className="px-5 py-4 text-xs text-slate-600">
+                  <span className="block font-semibold text-[#0B192C]">
+                    Guided Teaching &amp; Dialogue
+                  </span>
+                  <span className="mt-1 block">
+                    Interactive sessions addressing purpose, discipline, and biblical values.
+                  </span>
+                </figcaption>
+              </figure>
+
+              <figure className="lg:col-span-6 bg-white border border-[#E1E5EC] rounded-md overflow-hidden flex flex-col">
+                <div className="aspect-[3/2] w-full overflow-hidden bg-[#0B192C]">
+                  <ResilientImage
+                    src={IMAGES.ministryWord}
+                    alt="Minister Eric raising a hand and leading prayer and encouragement at the lectern"
+                    fallbackTitle="Spiritual Encouragement"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <figcaption className="px-5 py-4 text-xs text-slate-600">
+                  <span className="block font-semibold text-[#0B192C]">
+                    Spiritual Formation &amp; Encouragement
+                  </span>
+                  <span className="mt-1 block">
+                    Equipping young people with prayer, faith, and resilient character.
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Interactive 10 Official Programmes Framework */}
       <section className="bg-white py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="max-w-2xl mb-10">
               <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#9A7412] mb-2">
-                Active Initiative Scope
+                Broader Mentorship Framework
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0B192C]">
-                Ten Official Programmes
+                Ten Focus Programmes
               </h2>
               <p className="mt-3 text-base text-slate-600 leading-relaxed">
-                Select any programme below to review how it supports young people
-                spiritually, academically, emotionally, and practically.
+                Select any programme area below to explore the broader mentorship
+                framework guiding how EM Mentorship supports young people spiritually,
+                academically, emotionally, and practically.
               </p>
             </div>
 

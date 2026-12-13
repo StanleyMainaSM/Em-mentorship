@@ -1,6 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, X, Maximize2, Image as ImageIcon, Info } from 'lucide-react';
-import { GALLERY_ITEMS, GalleryItem, ORGANIZATION } from '../data/organization';
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  MessageCircle,
+  X,
+} from 'lucide-react';
+import {
+  GALLERY_ITEMS,
+  GalleryCategory,
+  GalleryItem,
+  ORGANIZATION,
+} from '../data/organization';
 import { PageId } from '../types/navigation';
 import { PageHeader } from '../components/PageHeader';
 import { ResilientImage } from '../components/ResilientImage';
@@ -10,11 +22,17 @@ interface GalleryPageProps {
   onNavigate: (page: PageId) => void;
 }
 
-type GalleryCategory = 'All' | 'Mentorship' | 'Workshops' | 'Community';
-const GALLERY_FILTERS: GalleryCategory[] = ['All', 'Mentorship', 'Workshops', 'Community'];
+type FilterOption = 'All' | GalleryCategory;
+const GALLERY_FILTERS: FilterOption[] = [
+  'All',
+  'Mentorship',
+  'Events',
+  'Leadership',
+  'Community',
+];
 
 export const GalleryPage: React.FC<GalleryPageProps> = ({ onNavigate }) => {
-  const [filter, setFilter] = useState<GalleryCategory>('All');
+  const [filter, setFilter] = useState<FilterOption>('All');
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
 
   const visibleItems =
@@ -22,8 +40,14 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onNavigate }) => {
       ? GALLERY_ITEMS
       : GALLERY_ITEMS.filter((item) => item.category === filter);
 
+  const currentIndex = lightboxItem
+    ? visibleItems.findIndex((i) => i.id === lightboxItem.id)
+    : -1;
+
   useEffect(() => {
     if (!lightboxItem) return;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setLightboxItem(null);
@@ -41,12 +65,16 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onNavigate }) => {
         }
       }
     };
+
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
+    };
   }, [lightboxItem, visibleItems]);
 
   const navigateLightbox = (direction: 1 | -1) => {
-    if (!lightboxItem) return;
+    if (!lightboxItem || visibleItems.length === 0) return;
     const idx = visibleItems.findIndex((i) => i.id === lightboxItem.id);
     if (idx === -1) return;
     const nextIdx = (idx + direction + visibleItems.length) % visibleItems.length;
@@ -57,31 +85,15 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onNavigate }) => {
     <div>
       <PageHeader
         currentPage="gallery"
-        kicker="Visual Gallery & Future Archive"
-        title="Gallery"
-        subtitle="Illustrative visual scenes reflecting youth mentorship themes alongside a dedicated archive space for upcoming official EM Mentorship photographs."
+        kicker="EM Mentorship Moments"
+        title="Photo Gallery"
+        subtitle="Authentic photographs from EM Mentorship gatherings, teaching moments, leadership, and community fellowship led by Elick Mungai Mongare (Minister Eric) in Nairobi, Kenya."
         onNavigate={onNavigate}
         siblingLinks={[
           { id: 'events', label: 'Events & Announcements' },
           { id: 'gallery', label: 'Gallery' },
         ]}
       />
-
-      {/* Explicit Illustrative Media Notice */}
-      <section className="bg-[#F5F6F8] border-b border-[#E1E5EC]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
-          <div className="flex items-start gap-3 text-sm text-slate-700">
-            <Info className="w-5 h-5 text-[#9A7412] shrink-0 mt-0.5" aria-hidden="true" />
-            <p>
-              <strong className="text-[#0B192C]">Illustrative Photography Notice:</strong>{' '}
-              The images displayed below are illustrative scenes representing youth
-              mentorship, workshops, and outreach themes—not verified photographs of
-              actual EM Mentorship events. Authentic EM Mentorship photographs will be
-              placed here once supplied.
-            </p>
-          </div>
-        </div>
-      </section>
 
       <section className="bg-white py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -93,13 +105,17 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onNavigate }) => {
                 <span className="font-semibold text-[#0B192C] tabular-nums">
                   {visibleItems.length}
                 </span>{' '}
-                illustrative visuals
+                of{' '}
+                <span className="font-semibold text-[#0B192C] tabular-nums">
+                  {GALLERY_ITEMS.length}
+                </span>{' '}
+                authentic photographs
               </p>
 
               <div
                 role="tablist"
-                aria-label="Filter gallery by theme"
-                className="inline-flex items-center gap-1 p-1 bg-[#F5F6F8] border border-[#E1E5EC] rounded-md self-start sm:self-auto"
+                aria-label="Filter gallery by category"
+                className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#F5F6F8] border border-[#E1E5EC] rounded-lg self-start sm:self-auto"
               >
                 {GALLERY_FILTERS.map((cat) => {
                   const isActive = filter === cat;
@@ -110,7 +126,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onNavigate }) => {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setFilter(cat)}
-                      className={`px-3.5 py-2 text-xs font-semibold rounded transition-colors whitespace-nowrap min-h-[36px] ${
+                      className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap min-h-[36px] ${
                         isActive
                           ? 'bg-[#0B192C] text-white'
                           : 'text-slate-600 hover:text-[#0B192C]'
@@ -123,43 +139,52 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onNavigate }) => {
               </div>
             </div>
 
-            {/* Illustrative Catalog Grid */}
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-              {visibleItems.map((item) => (
+            {/* Responsive Masonry / Grid preserving natural image proportions */}
+            <div
+              className={
+                visibleItems.length >= 3
+                  ? 'mt-10 columns-1 sm:columns-2 lg:columns-3 gap-7'
+                  : 'mt-10 grid grid-cols-1 sm:grid-cols-2 gap-7 items-start'
+              }
+            >
+              {visibleItems.map((item, idx) => (
                 <figure
                   key={item.id}
-                  className="group border border-[#E1E5EC] rounded-md overflow-hidden bg-white flex flex-col"
+                  className="group break-inside-avoid mb-7 border border-[#E1E5EC] hover:border-[#C59B27]/70 rounded-lg overflow-hidden bg-white shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col"
                 >
                   <button
                     type="button"
                     onClick={() => setLightboxItem(item)}
-                    aria-label={`Inspect ${item.title} in full view`}
-                    className="relative aspect-[4/3] w-full overflow-hidden bg-[#F5F6F8] text-left focus-visible:outline-2"
+                    aria-label={`View ${item.title} enlarged in lightbox`}
+                    className="relative w-full overflow-hidden bg-[#0B192C] text-left focus-visible:outline-2 block"
                   >
                     <ResilientImage
                       src={item.image}
                       alt={item.alt}
                       fallbackTitle={item.title}
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      priority={idx < 3}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="w-full h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                     <span
                       aria-hidden="true"
-                      className="absolute bottom-3 right-3 w-8 h-8 rounded bg-[#0B192C]/85 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                      className="absolute bottom-3 right-3 w-9 h-9 rounded-md bg-[#07111F]/85 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity shadow-md"
                     >
                       <Maximize2 className="w-4 h-4" />
                     </span>
                   </button>
 
-                  <figcaption className="p-5 flex-1 flex flex-col justify-between">
+                  <figcaption className="p-5 flex-1 flex flex-col justify-between bg-white">
                     <div>
-                      <div className="text-xs text-slate-500 flex items-center gap-2">
+                      <div className="text-xs text-slate-500 flex items-center justify-between gap-2">
                         <span className="font-mono font-medium text-[#9A7412] tabular-nums">
                           {item.figureNumber}
                         </span>
-                        <span aria-hidden="true">&middot;</span>
-                        <span>{item.category}</span>
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0B192C]/70">
+                          {item.category}
+                        </span>
                       </div>
-                      <h2 className="mt-2 font-serif text-xl font-semibold text-[#0B192C]">
+                      <h2 className="mt-2 font-serif text-xl font-semibold text-[#0B192C] leading-snug">
                         {item.title}
                       </h2>
                       <p className="mt-2 text-sm text-slate-600 leading-relaxed">
@@ -171,32 +196,41 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onNavigate }) => {
               ))}
             </div>
 
-            {/* Clean Placeholder for Future Official EM Mentorship Photographs */}
-            <div className="mt-14 border border-dashed border-[#C59B27]/60 rounded-md p-8 sm:p-10 bg-[#F5F6F8] text-center">
-              <div className="w-11 h-11 rounded-full bg-white border border-[#E1E5EC] flex items-center justify-center mx-auto text-[#9A7412]">
-                <ImageIcon className="w-5 h-5" aria-hidden="true" />
+            {/* Stay Connected via TikTok & WhatsApp */}
+            <div className="mt-10 border border-[#E1E5EC] rounded-lg p-8 sm:p-10 bg-[#F7F4ED] flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="max-w-2xl">
+                <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#9A7412]">
+                  Ongoing Mentorship Media
+                </p>
+                <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-semibold text-[#0B192C]">
+                  Watch Mentor Advice Videos &amp; Join the Conversation
+                </h2>
+                <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Alongside periodic in-person mentorship meetings in Nairobi, Minister
+                  Eric shares advice videos and inspirational quotes in our WhatsApp
+                  group and on TikTok.
+                </p>
               </div>
-              <p className="mt-4 text-xs font-medium tracking-[0.16em] uppercase text-[#9A7412]">
-                Official Archive Placeholder
-              </p>
-              <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-semibold text-[#0B192C]">
-                Official EM Mentorship Photographs Coming Soon
-              </h2>
-              <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-                Verified photographs from EM Mentorship meetings, workshops, outreach
-                initiatives, and conferences in Nairobi will be archived in this section
-                once supplied with appropriate participant consent. Watch official
-                updates on{' '}
+              <div className="flex flex-wrap gap-3 shrink-0">
                 <a
                   href={ORGANIZATION.tiktokUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-[#0B192C] underline hover:text-[#9A7412]"
+                  className="inline-flex items-center gap-2 px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-white bg-[#0B192C] hover:bg-[#132844] rounded-md transition-colors min-h-[44px]"
                 >
-                  EM Mentorship TikTok
+                  <span>Follow on TikTok</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
-                .
-              </p>
+                <a
+                  href={ORGANIZATION.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#07111F] bg-[#D4AF37] hover:bg-[#E7CA74] rounded-md transition-colors min-h-[44px]"
+                >
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                  <span>WhatsApp Group</span>
+                </a>
+              </div>
             </div>
           </Reveal>
         </div>
@@ -212,16 +246,26 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onNavigate }) => {
           onClick={() => setLightboxItem(null)}
         >
           <div
-            className="relative max-w-4xl w-full bg-white rounded-md overflow-hidden border border-[#E1E5EC]"
+            className="relative max-w-5xl w-full bg-white rounded-lg overflow-hidden border border-[#E1E5EC] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#E1E5EC] bg-[#F5F6F8]">
-              <div className="text-xs text-slate-600 flex items-center gap-2">
+              <div className="text-xs text-slate-600 flex items-center gap-2.5">
                 <span className="font-mono font-semibold text-[#9A7412]">
                   {lightboxItem.figureNumber}
                 </span>
                 <span aria-hidden="true">&middot;</span>
-                <span>{lightboxItem.category}</span>
+                <span className="font-semibold text-[#0B192C]">
+                  {lightboxItem.category}
+                </span>
+                {currentIndex !== -1 && (
+                  <>
+                    <span aria-hidden="true">&middot;</span>
+                    <span className="font-mono tabular-nums text-slate-500">
+                      {currentIndex + 1} / {visibleItems.length}
+                    </span>
+                  </>
+                )}
               </div>
               <button
                 type="button"
@@ -233,16 +277,18 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onNavigate }) => {
               </button>
             </div>
 
-            <div className="relative bg-[#0B192C] aspect-[16/10] max-h-[65vh] w-full flex items-center justify-center overflow-hidden">
+            <div className="relative bg-[#07111F] flex items-center justify-center p-2 sm:p-4 max-h-[70vh] overflow-hidden">
               <ResilientImage
                 src={lightboxItem.image}
                 alt={lightboxItem.alt}
                 fallbackTitle={lightboxItem.title}
-                className="w-full h-full object-contain"
+                priority
+                sizes="(max-width: 1024px) 95vw, 960px"
+                className="max-h-[64vh] w-auto max-w-full object-contain mx-auto rounded-sm"
               />
             </div>
 
-            <div className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white">
               <div>
                 <h3
                   id="lightbox-title"
@@ -250,25 +296,27 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onNavigate }) => {
                 >
                   {lightboxItem.title}
                 </h3>
-                <p className="mt-1 text-sm text-slate-600">{lightboxItem.caption}</p>
+                <p className="mt-1 text-sm text-slate-600 leading-relaxed">
+                  {lightboxItem.caption}
+                </p>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
                 <button
                   type="button"
                   onClick={() => navigateLightbox(-1)}
-                  aria-label="Previous image"
-                  className="w-10 h-10 rounded-md border border-[#E1E5EC] hover:border-[#C59B27] flex items-center justify-center text-[#0B192C] transition-colors"
+                  aria-label="Previous photograph"
+                  className="w-11 h-11 rounded-md border border-[#E1E5EC] hover:border-[#C59B27] hover:bg-[#F7F4ED] flex items-center justify-center text-[#0B192C] transition-colors"
                 >
-                  <ChevronLeft className="w-4 h-4" />
+                  <ChevronLeft className="w-5 h-5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => navigateLightbox(1)}
-                  aria-label="Next image"
-                  className="w-10 h-10 rounded-md border border-[#E1E5EC] hover:border-[#C59B27] flex items-center justify-center text-[#0B192C] transition-colors"
+                  aria-label="Next photograph"
+                  className="w-11 h-11 rounded-md border border-[#E1E5EC] hover:border-[#C59B27] hover:bg-[#F7F4ED] flex items-center justify-center text-[#0B192C] transition-colors"
                 >
-                  <ChevronRight className="w-4 h-4" />
+                  <ChevronRight className="w-5 h-5" />
                 </button>
               </div>
             </div>

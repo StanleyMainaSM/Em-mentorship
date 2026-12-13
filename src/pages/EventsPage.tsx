@@ -113,14 +113,25 @@ export const EventsPage: React.FC<EventsPageProps> = ({ onNavigate }) => {
                     : `${selectedCategory} Status`}
                 </p>
                 <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-semibold text-[#0B192C]">
-                  No Public {selectedCategory === 'All' ? 'Events or Announcements' : selectedCategory} Listed Yet
+                  {selectedCategory === 'All'
+                    ? 'Periodic Meetings Announced When Scheduled'
+                    : `No Upcoming ${selectedCategory} Date Posted`}
                 </h2>
                 <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-                  Upcoming mentorship meetings, workshops, and outreach dates are
-                  published here once confirmed by {ORGANIZATION.founderName} (
-                  {ORGANIZATION.founderAlias}). To inquire about current or upcoming
-                  sessions in Nairobi, contact us directly via phone, WhatsApp, or
-                  email.
+                  EM Mentorship holds periodic in-person mentorship meetings in Nairobi
+                  whenever scheduled and announced by {ORGANIZATION.founderName} (
+                  {ORGANIZATION.founderAlias}), rather than on a fixed weekly calendar.
+                  Between gatherings, mentor advice videos and inspirational quotes are
+                  shared in the WhatsApp group and on{' '}
+                  <a
+                    href={ORGANIZATION.tiktokUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#0B192C] underline hover:text-[#9A7412]"
+                  >
+                    TikTok
+                  </a>
+                  .
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center justify-center gap-4">

@@ -21,15 +21,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <section className="relative isolate min-h-[690px] overflow-hidden bg-[#07111F] text-white lg:min-h-[760px]">
         <div className="absolute inset-0 -z-20">
           <ResilientImage
-            src={IMAGES.hero}
-            alt="Illustrative image representing young people growing through mentorship"
+            src={IMAGES.homeOne}
+            alt="Elick Mungai Mongare (Minister Eric) speaking at the EM Mentorship podium in Nairobi"
             fallbackTitle="EM Mentorship"
-            className="h-full w-full object-cover object-center"
+            priority
+            sizes="100vw"
+            className="h-full w-full object-cover object-[66%_18%] sm:object-[64%_18%] lg:object-[72%_18%]"
           />
         </div>
-        <div className="absolute inset-0 -z-10 image-wash" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07111F]/80 via-transparent to-[#07111F]/20" />
-        <div className="absolute inset-0 -z-10 editorial-grain opacity-20" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#07111F]/95 via-[#07111F]/78 to-[#07111F]/25" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07111F]/85 via-transparent to-[#07111F]/30" />
+        <div className="absolute inset-0 -z-10 editorial-grain opacity-15" />
 
         <div className="mx-auto flex min-h-[690px] max-w-[1400px] items-center px-5 pb-20 pt-24 sm:px-8 lg:min-h-[760px] lg:px-16">
           <div className="max-w-3xl">
@@ -82,8 +84,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <Reveal>
             <div className="relative">
               <div className="absolute -left-5 -top-5 h-28 w-28 border-l-2 border-t-2 border-[#D4AF37]" />
-              <div className="relative aspect-[5/4] overflow-hidden bg-[#E8E1D3]">
-                <ResilientImage src={IMAGES.about} alt="Illustrative scene representing mentorship and leadership development" fallbackTitle="Growing together" className="h-full w-full object-cover" />
+              <div className="relative aspect-[3/2] overflow-hidden bg-[#E8E1D3]">
+                <ResilientImage
+                  src={IMAGES.youthSession}
+                  alt="Minister Eric speaking to seated young people during an EM Mentorship session"
+                  fallbackTitle="Growing together"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="h-full w-full object-cover object-top"
+                />
               </div>
               <div className="absolute -bottom-7 -right-4 max-w-[230px] bg-[#0B192C] p-5 text-white shadow-xl sm:-right-7 sm:p-7">
                 <p className="font-serif text-3xl italic text-[#E7CA74]">Learn today.</p>
@@ -201,8 +209,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       {/* APPROACH PHOTO BAND */}
       <section className="grid min-h-[520px] bg-[#0B192C] lg:grid-cols-2">
         <div className="relative min-h-[360px] overflow-hidden">
-          <ResilientImage src={IMAGES.approach} alt="Illustrative image of young people in a mentorship discussion" fallbackTitle="A place to grow" className="absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-[#07111F]/25" />
+          <ResilientImage
+            src={IMAGES.mentorTeaching}
+            alt="Minister Eric speaking warmly with a microphone while teaching young people"
+            fallbackTitle="A place to grow"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="absolute inset-0 h-full w-full object-cover object-top"
+          />
+          <div className="absolute inset-0 bg-[#07111F]/20" />
         </div>
         <div className="flex items-center px-7 py-16 text-white sm:px-12 lg:px-16 xl:px-24">
           <Reveal>
@@ -217,6 +231,89 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               Explore our approach <ArrowRight className="h-4 w-4" />
             </button>
           </Reveal>
+        </div>
+      </section>
+
+      {/* REAL MOMENTS FROM OUR COMMUNITY */}
+      <section className="border-b border-[#E7E0D3] bg-white py-20 sm:py-24">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-16">
+          <Reveal>
+            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+              <div>
+                <p className="eyebrow text-[#9A7412]">Moments in Nairobi</p>
+                <div className="gold-rule mt-4" />
+                <h2 className="mt-6 font-serif text-4xl font-semibold leading-[1.05] text-[#10233A] sm:text-5xl">
+                  Mentorship in <i className="text-[#A77C16]">real life.</i>
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('gallery')}
+                className="inline-flex items-center gap-3 self-start border-b border-[#C59B27] pb-2 text-xs font-bold uppercase tracking-[.13em] text-[#10233A] transition hover:gap-5 lg:self-auto"
+              >
+                View full photo gallery <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+          </Reveal>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            <Reveal>
+              <figure className="group overflow-hidden border border-[#E7E0D3] bg-[#FBFAF7]">
+                <div className="aspect-[3/2] overflow-hidden bg-[#0B192C]">
+                  <ResilientImage
+                    src={IMAGES.mentorshipGathering}
+                    alt="Young people seated together during a periodic in-person mentorship gathering"
+                    fallbackTitle="In-Person Mentorship"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <figcaption className="p-5">
+                  <p className="eyebrow text-[#9A7412]">Periodic Gatherings</p>
+                  <p className="mt-2 font-serif text-xl font-semibold text-[#10233A]">In-Person Mentorship Meetings</p>
+                  <p className="mt-1.5 text-sm leading-6 text-slate-600">Announced when scheduled by the mentor for teaching, dialogue, and encouragement.</p>
+                </figcaption>
+              </figure>
+            </Reveal>
+
+            <Reveal>
+              <figure className="group overflow-hidden border border-[#E7E0D3] bg-[#FBFAF7]">
+                <div className="aspect-[3/2] overflow-hidden bg-[#0B192C]">
+                  <ResilientImage
+                    src={IMAGES.mentorDialogue}
+                    alt="Minister Eric engaging with youth during an interactive mentorship teaching session"
+                    fallbackTitle="Interactive Guidance"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <figcaption className="p-5">
+                  <p className="eyebrow text-[#9A7412]">Teaching &amp; Dialogue</p>
+                  <p className="mt-2 font-serif text-xl font-semibold text-[#10233A]">Biblical &amp; Practical Wisdom</p>
+                  <p className="mt-1.5 text-sm leading-6 text-slate-600">Equipping young people aged 13–23 with grounded truth and everyday life skills.</p>
+                </figcaption>
+              </figure>
+            </Reveal>
+
+            <Reveal>
+              <figure className="group overflow-hidden border border-[#E7E0D3] bg-[#FBFAF7]">
+                <div className="aspect-[3/2] overflow-hidden bg-[#0B192C]">
+                  <ResilientImage
+                    src={IMAGES.communityPrayer}
+                    alt="Minister Eric leading prayer alongside community members"
+                    fallbackTitle="Spiritual Formation"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <figcaption className="p-5">
+                  <p className="eyebrow text-[#9A7412]">Spiritual Grounding</p>
+                  <p className="mt-2 font-serif text-xl font-semibold text-[#10233A]">Faith, Prayer &amp; Community</p>
+                  <p className="mt-1.5 text-sm leading-6 text-slate-600">Walking together in faith, prayer, and ongoing encouragement on WhatsApp and TikTok.</p>
+                </figcaption>
+              </figure>
+            </Reveal>
+          </div>
         </div>
       </section>
 

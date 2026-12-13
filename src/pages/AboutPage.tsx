@@ -76,16 +76,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               </div>
 
               <div className="lg:col-span-5 space-y-6">
-                <div className="aspect-[4/3] rounded-md overflow-hidden border border-[#E1E5EC] bg-[#F5F6F8]">
+                <div className="aspect-[3/4] max-w-sm mx-auto lg:max-w-none rounded-md overflow-hidden border border-[#E1E5EC] bg-[#F5F6F8]">
                   <ResilientImage
-                    src={IMAGES.about}
-                    alt="Illustrative scene representing youth mentorship and guidance"
+                    src={IMAGES.mentorSeated}
+                    alt="Elick Mungai Mongare (Minister Eric), founder of EM Mentorship in Nairobi"
                     fallbackTitle="EM Mentorship"
-                    className="w-full h-full object-cover"
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="w-full h-full object-cover object-top"
                   />
                 </div>
                 <p className="text-xs text-slate-500 font-serif italic">
-                  Illustrative image — Representing mentorship support and open dialogue.
+                  {ORGANIZATION.founderName} ({ORGANIZATION.founderAlias}) — Founder &amp; Lead Mentor at EM Mentorship.
                 </p>
 
                 <dl className="border border-[#E1E5EC] rounded-md divide-y divide-[#E1E5EC] bg-[#F5F6F8]">
@@ -132,9 +133,19 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
               <div className="lg:col-span-4">
-                <div className="relative mx-auto flex aspect-square max-w-[280px] items-center justify-center border border-[#D4AF37]/50 bg-[#10243D]">
-                  <span className="font-serif text-8xl font-semibold tracking-tight text-[#E7CA74]">EM</span>
-                  <span className="absolute bottom-4 left-0 right-0 text-center text-[10px] font-bold uppercase tracking-[0.24em] text-white/55">Founder · EM Mentorship</span>
+                <div className="relative mx-auto max-w-[300px] overflow-hidden border border-[#D4AF37]/50 bg-[#10243D]">
+                  <div className="aspect-[3/4] w-full overflow-hidden">
+                    <ResilientImage
+                      src={IMAGES.founderPortrait}
+                      alt="Portrait of Elick Mungai Mongare (Minister Eric), Founder of EM Mentorship"
+                      fallbackTitle={ORGANIZATION.founderName}
+                      sizes="(max-width: 1024px) 300px, 28vw"
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                  <div className="border-t border-[#D4AF37]/30 bg-[#0B192C]/95 px-4 py-3 text-center">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#E7CA74]">Founder · EM Mentorship</span>
+                  </div>
                 </div>
               </div>
               <div className="lg:col-span-8">

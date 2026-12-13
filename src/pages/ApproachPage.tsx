@@ -43,16 +43,30 @@ export const ApproachPage: React.FC<ApproachPageProps> = ({ onNavigate }) => {
                   Mentorship combines biblical teaching, genuine care, unhurried
                   listening, and safeguarding so young people can grow without fear.
                 </p>
-                <div className="mt-6 aspect-[4/3] rounded-md overflow-hidden border border-[#E1E5EC] bg-[#F5F6F8]">
+                <div className="mt-6 aspect-[3/2] rounded-md overflow-hidden border border-[#E1E5EC] bg-[#F5F6F8]">
                   <ResilientImage
-                    src={IMAGES.approach}
-                    alt="Illustrative photograph representing peer mentorship discussion"
-                    fallbackTitle="Mentorship Dialogue"
-                    className="w-full h-full object-cover"
+                    src={IMAGES.mentorTeaching}
+                    alt="Minister Eric smiling and speaking into a microphone while teaching young people"
+                    fallbackTitle="Mentorship Teaching"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="w-full h-full object-cover object-top"
                   />
                 </div>
                 <p className="mt-2.5 text-xs text-slate-500 font-serif italic">
-                  Illustrative image — Representing collaborative youth mentorship and dialogue.
+                  {ORGANIZATION.founderAlias} teaching with clarity, warmth, and practical biblical guidance.
+                </p>
+
+                <div className="mt-6 aspect-[3/2] rounded-md overflow-hidden border border-[#E1E5EC] bg-[#F5F6F8]">
+                  <ResilientImage
+                    src={IMAGES.mentorDialogue}
+                    alt="Minister Eric engaging attentively with youth at a mentorship session"
+                    fallbackTitle="Interactive Mentorship"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <p className="mt-2.5 text-xs text-slate-500 font-serif italic">
+                  Listening and responding to real-life questions in an approachable environment.
                 </p>
               </div>
 
@@ -87,8 +101,19 @@ export const ApproachPage: React.FC<ApproachPageProps> = ({ onNavigate }) => {
       <section className="bg-[#F5F6F8] py-16 lg:py-20 border-y border-[#E1E5EC]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="bg-white border border-[#E1E5EC] rounded-md p-8 sm:p-10">
-              <div className="flex items-start gap-3.5">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white border border-[#E1E5EC] rounded-md p-6 sm:p-10">
+              <div className="lg:col-span-5">
+                <div className="aspect-[3/2] rounded-md overflow-hidden border border-[#E1E5EC] bg-[#0B192C]">
+                  <ResilientImage
+                    src={IMAGES.communityPrayer}
+                    alt="Minister Eric leading prayer in a supportive community gathering"
+                    fallbackTitle="Prayer and Guidance"
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              </div>
+              <div className="lg:col-span-7 flex items-start gap-3.5">
                 <ShieldCheck className="w-6 h-6 text-[#9A7412] shrink-0 mt-1" aria-hidden="true" />
                 <div>
                   <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#9A7412]">

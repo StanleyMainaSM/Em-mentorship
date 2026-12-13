@@ -90,7 +90,7 @@ export const ROUTES: Record<PageId, RouteMeta> = {
     shortLabel: 'Gallery',
     title: 'Gallery | EM Mentorship',
     description:
-      'Illustrative mentorship visuals and official photo archive placeholder for EM Mentorship in Nairobi, Kenya.',
+      'Authentic photographs from EM Mentorship gatherings, teaching moments, leadership, and youth community engagement in Nairobi, Kenya.',
   },
   contact: {
     id: 'contact',

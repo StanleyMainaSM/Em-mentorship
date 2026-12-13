@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
 import { Compass } from 'lucide-react';
+import type { PhotoAsset } from '../data/organization';
 
 interface ResilientImageProps {
-  src: string;
+  src: string | PhotoAsset;
   alt: string;
   className?: string;
   fallbackTitle?: string;
   aspectClassName?: string;
+  priority?: boolean;
+  sizes?: string;
 }
 
 export const ResilientImage: React.FC<ResilientImageProps> = ({
@@ -15,8 +18,13 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   className = 'w-full h-full object-cover',
   fallbackTitle = 'EM Mentorship',
   aspectClassName = '',
+  priority = false,
+  sizes,
 }) => {
   const [hasError, setHasError] = useState(false);
+
+  const asset: PhotoAsset | null = typeof src === 'string' ? null : src;
+  const fallbackSrc = asset ? asset.src : (src as string);
 
   if (hasError) {
     return (
@@ -43,14 +51,30 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
     );
   }
 
-  return (
-    <img
-      src={src}
-      alt={alt}
-      referrerPolicy="no-referrer"
-      onError={() => setHasError(true)}
-      className={className}
-      loading="lazy"
-    />
-  );
+  const imgProps = {
+    src: fallbackSrc,
+    alt,
+    width: asset?.width,
+    height: asset?.height,
+    onError: () => setHasError(true),
+    className,
+    loading: (priority ? 'eager' : 'lazy') as 'eager' | 'lazy',
+    decoding: (priority ? 'sync' : 'async') as 'sync' | 'async',
+    fetchPriority: (priority ? 'high' : 'auto') as 'high' | 'auto',
+  };
+
+  if (asset?.webpSrcSet) {
+    return (
+      <picture className="contents">
+        <source
+          type="image/webp"
+          srcSet={asset.webpSrcSet}
+          sizes={sizes || asset.sizes || '100vw'}
+        />
+        <img {...imgProps} />
+      </picture>
+    );
+  }
+
+  return <img {...imgProps} />;
 };
