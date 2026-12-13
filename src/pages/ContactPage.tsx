@@ -15,6 +15,9 @@ import { PageId } from '../types/navigation';
 import { PageHeader } from '../components/PageHeader';
 import { Reveal } from '../components/Reveal';
 
+const CONTACT_EMAIL = 'emmentorshipk@gmail.com';
+const CONTACT_EMAIL_HREF = 'mailto:emmentorshipk@gmail.com';
+
 interface ContactPageProps {
   onNavigate: (page: PageId) => void;
 }
@@ -73,7 +76,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
       'Message:',
       data.message,
     ].join('\n');
-    return `${ORGANIZATION.emailHref}?subject=${encodeURIComponent(
+    return `${CONTACT_EMAIL_HREF}?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(body)}`;
   };
@@ -180,10 +183,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                         Email
                       </p>
                       <a
-                        href={ORGANIZATION.emailHref}
+                        href={CONTACT_EMAIL_HREF}
                         className="mt-1 inline-block text-sm font-semibold text-[#0B192C] hover:text-[#9A7412] transition-colors break-all"
                       >
-                        {ORGANIZATION.email}
+                        {CONTACT_EMAIL}
                       </a>
                     </div>
                   </div>
@@ -335,7 +338,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                       </h3>
                       <p className="mt-1.5 text-xs sm:text-sm text-slate-600">
                         Form Preview: Validating this form prepares your message so you
-                        can send it directly to {ORGANIZATION.email} or WhatsApp{' '}
+                        can send it directly to {CONTACT_EMAIL} or WhatsApp{' '}
                         <span className="tabular-nums">{ORGANIZATION.phoneDisplay}</span>.
                       </p>
                     </div>
