@@ -18,39 +18,38 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   return (
     <div className="bg-[#F7F4ED]">
       {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-[#07111F] text-white md:min-h-[690px] lg:min-h-[760px]">
-        <div className="relative w-full bg-[#07111F] md:absolute md:inset-0 md:-z-20">
+      <section className="relative isolate min-h-[460px] overflow-hidden bg-[#07111F] text-white sm:min-h-[540px] md:min-h-[690px] lg:min-h-[760px]">
+        <div className="absolute inset-0 -z-20 bg-[#07111F]">
           <ResilientImage
             src={IMAGES.homeOne}
             alt="Elick Mungai Mongare (Minister Eric) speaking at the EM Mentorship podium in Nairobi"
             fallbackTitle="EM Mentorship"
             priority
             sizes="100vw"
-            className="block h-auto w-full object-contain md:h-full md:w-full md:object-cover md:object-[64%_18%] lg:object-[72%_18%]"
+            className="h-full w-full object-contain object-top md:object-cover md:object-[64%_18%] lg:object-[72%_18%]"
           />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#07111F] via-[#07111F]/40 to-transparent md:hidden" />
         </div>
-        <div className="hidden md:block absolute inset-0 -z-10 bg-gradient-to-r from-[#07111F]/95 via-[#07111F]/78 to-[#07111F]/25" />
-        <div className="hidden md:block absolute inset-0 -z-10 bg-gradient-to-t from-[#07111F]/85 via-transparent to-[#07111F]/30" />
-        <div className="hidden md:block absolute inset-0 -z-10 editorial-grain opacity-15" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#07111F]/92 via-[#07111F]/70 to-[#07111F]/25 md:from-[#07111F]/95 md:via-[#07111F]/78 md:to-[#07111F]/25" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07111F] via-[#07111F]/45 to-[#07111F]/25 md:from-[#07111F]/85 md:via-transparent md:to-[#07111F]/30" />
+        <div className="absolute inset-0 -z-10 editorial-grain opacity-15" />
 
-        <div className="mx-auto max-w-[1400px] px-5 pb-14 pt-6 sm:px-8 md:flex md:min-h-[690px] md:items-center md:pb-20 md:pt-24 lg:min-h-[760px] lg:px-16">
+        <div className="mx-auto flex min-h-[460px] max-w-[1400px] items-center px-5 pb-12 pt-12 sm:min-h-[540px] sm:px-8 sm:pb-16 sm:pt-16 md:min-h-[690px] md:pb-20 md:pt-24 lg:min-h-[760px] lg:px-16">
           <div className="max-w-3xl">
-            <div className="mb-8 flex items-center gap-4">
+            <div className="mb-5 flex items-center gap-4 md:mb-8">
               <span className="gold-rule" />
               <p className="eyebrow text-[#E7CA74]">A youth mentorship initiative · Nairobi, Kenya</p>
             </div>
-            <h1 className="max-w-4xl font-serif text-[clamp(3.35rem,7.4vw,6.9rem)] font-semibold leading-[.91] tracking-[-.035em] text-white">
+            <h1 className="max-w-4xl font-serif text-[clamp(2.5rem,9.5vw,3.35rem)] font-semibold leading-[.93] tracking-[-.035em] text-white sm:text-[clamp(3.1rem,7.4vw,6.9rem)] md:text-[clamp(3.35rem,7.4vw,6.9rem)] md:leading-[.91]">
               Nurturing <span className="text-[#E7CA74] italic">purpose.</span><br />
               Building character.<br />
               Shaping the future.
             </h1>
-            <p className="mt-8 max-w-xl text-base leading-8 text-white/80 sm:text-lg">
+            <p className="mt-5 max-w-xl text-sm leading-7 text-white/85 sm:text-base sm:leading-8 md:mt-8 md:text-lg md:text-white/80">
               Walking alongside young people as they grow in faith, discover who they are,
               develop their gifts, and prepare to make a meaningful difference.
             </p>
-            <p className="mt-5 font-serif text-2xl italic text-[#E7CA74]">“{ORGANIZATION.motto}”</p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <p className="mt-4 font-serif text-xl italic text-[#E7CA74] md:mt-5 md:text-2xl">“{ORGANIZATION.motto}”</p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row md:mt-9">
               <button onClick={() => onNavigate('join')} className="group inline-flex min-h-14 items-center justify-center gap-3 bg-[#D4AF37] px-7 text-sm font-bold uppercase tracking-[.12em] text-[#07111F] transition hover:bg-[#F0D77F]">
                 Join the mentorship <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </button>
