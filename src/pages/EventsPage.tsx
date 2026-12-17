@@ -5,6 +5,7 @@ import { PageHeader } from '../components/PageHeader';
 import { Reveal } from '../components/Reveal';
 
 interface EventsPageProps { onNavigate: (page: PageId) => void; }
+type Announcement = { id:string; title:string; body:string; published_at:string|null };
 type EventStatus = 'draft' | 'published' | 'cancelled';
 interface MentorshipEvent {
   id: string; title: string; description: string | null; category: string | null;
@@ -43,6 +44,7 @@ function countdown(target: string, now: number) {
 
 export const EventsPage: React.FC<EventsPageProps> = ({ onNavigate }) => {
   const [events, setEvents] = useState<MentorshipEvent[]>([]);
+  const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [now, setNow] = useState(Date.now());
@@ -58,6 +60,8 @@ export const EventsPage: React.FC<EventsPageProps> = ({ onNavigate }) => {
       if (!response.ok) throw new Error('The event schedule could not be loaded. Please try again shortly.');
       const rows = await response.json() as MentorshipEvent[];
       setEvents(rows.filter(event => new Date(event.ends_at).getTime() > Date.now() - 86400000));
+      const updates = await fetch(`${SUPABASE_URL}/rest/v1/announcements?select=id,title,body,published_at&status=eq.published&order=published_at.desc`, { headers: { apikey: SUPABASE_KEY!, Authorization: `Bearer ${SUPABASE_KEY}` } });
+      if (updates.ok) setAnnouncements(await updates.json() as Announcement[]);
     } catch (error) { setLoadError(error instanceof Error ? error.message : 'Unable to load events.'); }
     finally { setLoading(false); }
   }, []);
@@ -107,6 +111,12 @@ export const EventsPage: React.FC<EventsPageProps> = ({ onNavigate }) => {
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F7F4ED] text-[#9A7412]"><CalendarDays className="h-6 w-6" /></div>
             <p className="mt-5 eyebrow text-[#9A7412]">No event currently published</p><h3 className="mt-2 font-serif text-2xl font-semibold text-[#0B192C] sm:text-3xl">The next gathering will appear here</h3>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-slate-600">EM Mentorship events are announced when scheduled. Check back here for the date, time and official joining details.</p>
+            <div className="mx-auto mt-7 max-w-md border border-[#E8E1D3] bg-[#FBFAF7] p-5">
+              <p className="font-semibold text-[#0B192C]">Get notified when a new event is announced</p>
+              <p className="mt-2 text-xs leading-5 text-slate-600">Enable browser notifications on this device. You do not need to create a member account.</p>
+              <button type="button" onClick={enableNotifications} disabled={busy || permission === 'denied'} className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 bg-[#D4AF37] px-4 text-xs font-extrabold uppercase tracking-wider text-[#07111F] disabled:opacity-50"><Bell className="h-4 w-4"/>{busy?'Enabling…':permission==='granted'?'Enable event reminders':'Turn on notifications'}</button>
+              {notice && <p role="status" className="mt-3 text-xs leading-5 text-[#70520B]">{notice}</p>}
+            </div>
             <a href="https://wa.me/254701197626" target="_blank" rel="noreferrer" className="mt-6 inline-flex min-h-11 items-center justify-center bg-[#0B192C] px-5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#132844]">Ask about upcoming sessions <ExternalLink className="ml-2 h-4 w-4" /></a>
           </div> : <div className="grid gap-6 lg:grid-cols-[1.3fr_.7fr]">
             <article className="border border-[#DED8CC] bg-white p-6 sm:p-9">
@@ -133,6 +143,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({ onNavigate }) => {
           </div>}
         </Reveal>
         {upcoming.length > 1 && <div className="mt-12"><p className="eyebrow text-[#9A7412]">Also scheduled</p><div className="mt-4 grid gap-4 md:grid-cols-2">{upcoming.filter(event => event.id !== next?.id).map(event => <article key={event.id} className="border border-[#DED8CC] bg-white p-5"><p className="text-[10px] font-bold uppercase tracking-widest text-[#9A7412]">{dateTime(event.starts_at,{day:'numeric',month:'short',year:'numeric'})} · {dateTime(event.starts_at,{hour:'numeric',minute:'2-digit'})} EAT</p><h3 className="mt-2 font-serif text-xl font-semibold text-[#0B192C]">{event.title}</h3>{event.description && <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">{event.description}</p>}</article>)}</div></div>}
+        {announcements.length > 0 && <section className="mt-14"><p className="eyebrow text-[#9A7412]">Latest updates</p><h2 className="mt-2 font-serif text-3xl font-semibold text-[#0B192C]">Announcements</h2><div className="mt-5 grid gap-4 md:grid-cols-2">{announcements.map(item=><article key={item.id} className="border border-[#DED8CC] bg-white p-6"><p className="text-[10px] font-bold uppercase tracking-widest text-[#9A7412]">{item.published_at?dateTime(item.published_at,{day:'numeric',month:'long',year:'numeric'}):'EM Mentorship update'}</p><h3 className="mt-2 font-serif text-xl font-semibold text-[#0B192C]">{item.title}</h3><p className="mt-2 whitespace-pre-line text-sm leading-6 text-slate-600">{item.body}</p></article>)}</div></section>}
         {!configured && <p className="mt-6 text-center text-xs text-slate-500">The event schedule will connect once the dedicated EM Mentorship database is configured.</p>}
       </div>
     </section>
