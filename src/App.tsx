@@ -56,6 +56,10 @@ export default function App() {
 
     const meta = ROUTES[currentPage];
     document.title = meta.title;
+    if (currentPage === 'admin') {
+      const robotsTag = document.querySelector('meta[name="robots"]');
+      if (robotsTag) robotsTag.setAttribute('content', 'noindex, nofollow');
+    }
     const descTag = document.querySelector('meta[name="description"]');
     if (descTag) {
       descTag.setAttribute('content', meta.description);
@@ -135,13 +139,13 @@ export default function App() {
         Skip to main content
       </a>
 
-      <Header currentPage={currentPage} onNavigate={navigate} />
+      {currentPage !== 'admin' && <Header currentPage={currentPage} onNavigate={navigate} />}
 
       <main id="main-content" className="flex-1">
         {renderPage()}
       </main>
 
-      <Footer onNavigate={navigate} />
+      {currentPage !== 'admin' && <Footer onNavigate={navigate} />}
     </div>
   );
 }
