@@ -8,7 +8,7 @@ interface EventsPageProps { onNavigate: (page: PageId) => void; }
 type Announcement = { id:string; title:string; body:string; published_at:string|null };
 type EventStatus = 'draft' | 'published' | 'cancelled';
 interface MentorshipEvent {
-  id: string; title: string; description: string | null; category: string | null;
+  id: string; title: string; description: string | null; category: string | null; poster_image_path: string | null;
   starts_at: string; ends_at: string; platform: string | null;
   primary_meeting_url: string | null; backup_meeting_url: string | null;
   active_meeting_link: 'primary' | 'backup' | null; status: EventStatus;
@@ -56,7 +56,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({ onNavigate }) => {
     if (!configured) { setLoading(false); return; }
     setLoading(true); setLoadError('');
     try {
-      const response = await fetch(`${SUPABASE_URL}/rest/v1/events?select=id,title,description,category,starts_at,ends_at,platform,primary_meeting_url,backup_meeting_url,active_meeting_link,status&status=eq.published&order=starts_at.asc`, { headers: { apikey: SUPABASE_KEY!, Authorization: `Bearer ${SUPABASE_KEY}` } });
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/events?select=id,title,description,category,poster_image_path,starts_at,ends_at,platform,primary_meeting_url,backup_meeting_url,active_meeting_link,status&status=eq.published&order=starts_at.asc`, { headers: { apikey: SUPABASE_KEY!, Authorization: `Bearer ${SUPABASE_KEY}` } });
       if (!response.ok) throw new Error('The event schedule could not be loaded. Please try again shortly.');
       const rows = await response.json() as MentorshipEvent[];
       setEvents(rows.filter(event => new Date(event.ends_at).getTime() > Date.now() - 86400000));
@@ -121,7 +121,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({ onNavigate }) => {
           </div> : <div className="grid gap-6 lg:grid-cols-[1.3fr_.7fr]">
             <article className="border border-[#DED8CC] bg-white p-6 sm:p-9">
               <div className="flex flex-wrap items-center gap-3"><span className={`inline-flex items-center gap-2 px-3 py-1 text-[10px] font-extrabold tracking-[.15em] ${live ? 'bg-red-50 text-red-700' : 'bg-[#F7F4ED] text-[#8A6714]'}`}>{live && <span className="h-2 w-2 animate-pulse rounded-full bg-red-600" />}{eventStatus(next)}</span><span className="text-xs text-slate-500">{next.category || 'EM Mentorship event'}</span></div>
-              <h3 className="mt-5 font-serif text-3xl font-semibold leading-tight text-[#0B192C] sm:text-4xl">{next.title}</h3>
+              {next.poster_image_path && <img src={`${SUPABASE_URL}/storage/v1/object/public/em-mentorship-media/${next.poster_image_path}`} alt={`${next.title} event poster`} className="mb-6 max-h-[520px] w-full rounded-sm bg-[#F7F4ED] object-contain"/>}<h3 className="mt-5 font-serif text-3xl font-semibold leading-tight text-[#0B192C] sm:text-4xl">{next.title}</h3>
               {next.description && <p className="mt-4 whitespace-pre-line text-sm leading-7 text-slate-600">{next.description}</p>}
               <div className="mt-7 grid gap-4 border-y border-[#ECE7DE] py-5 sm:grid-cols-2">
                 <div className="flex items-start gap-3"><CalendarDays className="mt-1 h-5 w-5 text-[#A17A19]" /><div><p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Date</p><p className="mt-1 text-sm font-semibold text-[#0B192C]">{dateTime(next.starts_at,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p></div></div>
@@ -142,7 +142,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({ onNavigate }) => {
             </aside>
           </div>}
         </Reveal>
-        {upcoming.length > 1 && <div className="mt-12"><p className="eyebrow text-[#9A7412]">Also scheduled</p><div className="mt-4 grid gap-4 md:grid-cols-2">{upcoming.filter(event => event.id !== next?.id).map(event => <article key={event.id} className="border border-[#DED8CC] bg-white p-5"><p className="text-[10px] font-bold uppercase tracking-widest text-[#9A7412]">{dateTime(event.starts_at,{day:'numeric',month:'short',year:'numeric'})} · {dateTime(event.starts_at,{hour:'numeric',minute:'2-digit'})} EAT</p><h3 className="mt-2 font-serif text-xl font-semibold text-[#0B192C]">{event.title}</h3>{event.description && <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">{event.description}</p>}</article>)}</div></div>}
+        {upcoming.length > 1 && <div className="mt-12"><p className="eyebrow text-[#9A7412]">Also scheduled</p><div className="mt-4 grid gap-4 md:grid-cols-2">{upcoming.filter(event => event.id !== next?.id).map(event => <article key={event.id} className="border border-[#DED8CC] bg-white p-5"><p className="text-[10px] font-bold uppercase tracking-widest text-[#9A7412]">{dateTime(event.starts_at,{day:'numeric',month:'short',year:'numeric'})} · {dateTime(event.starts_at,{hour:'numeric',minute:'2-digit'})} EAT</p>{event.poster_image_path && <img src={`${SUPABASE_URL}/storage/v1/object/public/em-mentorship-media/${event.poster_image_path}`} alt={`${event.title} event poster`} className="mb-3 max-h-56 w-full object-contain"/>}<h3 className="mt-2 font-serif text-xl font-semibold text-[#0B192C]">{event.title}</h3>{event.description && <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">{event.description}</p>}</article>)}</div></div>}
         {announcements.length > 0 && <section className="mt-14"><p className="eyebrow text-[#9A7412]">Latest updates</p><h2 className="mt-2 font-serif text-3xl font-semibold text-[#0B192C]">Announcements</h2><div className="mt-5 grid gap-4 md:grid-cols-2">{announcements.map(item=><article key={item.id} className="border border-[#DED8CC] bg-white p-6"><p className="text-[10px] font-bold uppercase tracking-widest text-[#9A7412]">{item.published_at?dateTime(item.published_at,{day:'numeric',month:'long',year:'numeric'}):'EM Mentorship update'}</p><h3 className="mt-2 font-serif text-xl font-semibold text-[#0B192C]">{item.title}</h3><p className="mt-2 whitespace-pre-line text-sm leading-6 text-slate-600">{item.body}</p></article>)}</div></section>}
         {!configured && <p className="mt-6 text-center text-xs text-slate-500">The event schedule will connect once the dedicated EM Mentorship database is configured.</p>}
       </div>
