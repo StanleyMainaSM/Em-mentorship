@@ -14,6 +14,8 @@ import { ApproachPage } from './pages/ApproachPage';
 import { ImpactPage } from './pages/ImpactPage';
 import { EventsPage } from './pages/EventsPage';
 import { GalleryPage } from './pages/GalleryPage';
+import { VideosPage } from './pages/VideosPage';
+import { AdminPage } from './pages/AdminPage';
 import { ContactPage } from './pages/ContactPage';
 import { JoinPage } from './pages/JoinPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -54,6 +56,10 @@ export default function App() {
 
     const meta = ROUTES[currentPage];
     document.title = meta.title;
+    if (currentPage === 'admin') {
+      const robotsTag = document.querySelector('meta[name="robots"]');
+      if (robotsTag) robotsTag.setAttribute('content', 'noindex, nofollow');
+    }
     const descTag = document.querySelector('meta[name="description"]');
     if (descTag) {
       descTag.setAttribute('content', meta.description);
@@ -111,6 +117,10 @@ export default function App() {
         return <EventsPage onNavigate={navigate} />;
       case 'gallery':
         return <GalleryPage onNavigate={navigate} />;
+      case 'videos':
+        return <VideosPage onNavigate={navigate} />;
+      case 'admin':
+        return <AdminPage />;
       case 'contact':
         return <ContactPage onNavigate={navigate} />;
       case 'join':
@@ -129,13 +139,13 @@ export default function App() {
         Skip to main content
       </a>
 
-      <Header currentPage={currentPage} onNavigate={navigate} />
+      {currentPage !== 'admin' && <Header currentPage={currentPage} onNavigate={navigate} />}
 
       <main id="main-content" className="flex-1">
         {renderPage()}
       </main>
 
-      <Footer onNavigate={navigate} />
+      {currentPage !== 'admin' && <Footer onNavigate={navigate} />}
     </div>
   );
 }

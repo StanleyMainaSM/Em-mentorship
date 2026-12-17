@@ -17,6 +17,7 @@ import { PageId } from '../types/navigation';
 import { PageHeader } from '../components/PageHeader';
 import { ResilientImage } from '../components/ResilientImage';
 import { Reveal } from '../components/Reveal';
+import { emApi, isSupabaseConfigured, mediaPublicUrl } from '../lib/emSupabase';
 
 interface GalleryPageProps {
   onNavigate: (page: PageId) => void;
@@ -34,6 +35,13 @@ const GALLERY_FILTERS: FilterOption[] = [
 export const GalleryPage: React.FC<GalleryPageProps> = ({ onNavigate }) => {
   const [filter, setFilter] = useState<FilterOption>('All');
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
+  const [uploadedPhotos, setUploadedPhotos] = useState<Array<{id:string;title:string;description:string;storage_path:string|null;external_url:string|null}>>([]);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    void emApi('/rest/v1/media_items?select=id,title,description,storage_path,external_url&media_type=eq.image&status=eq.published&order=sort_order.asc,created_at.desc')
+      .then(setUploadedPhotos).catch(() => setUploadedPhotos([]));
+  }, []);
 
   const visibleItems =
     filter === 'All'
@@ -195,6 +203,22 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onNavigate }) => {
                 </figure>
               ))}
             </div>
+
+            {uploadedPhotos.length > 0 && (
+              <section className="mt-14">
+                <p className="eyebrow text-[#9A7412]">Latest moments</p>
+                <h2 className="mt-2 font-serif text-3xl font-semibold text-[#0B192C]">Recently added photographs</h2>
+                <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {uploadedPhotos.map((photo) => {
+                    const src = photo.external_url || (photo.storage_path ? mediaPublicUrl(photo.storage_path) : '');
+                    return <figure key={photo.id} className="overflow-hidden border border-[#E1E5EC] bg-white">
+                      {src && <img src={src} alt={photo.title} loading="lazy" className="aspect-[4/3] w-full object-cover" />}
+                      <figcaption className="p-4"><h3 className="font-serif text-xl font-semibold text-[#0B192C]">{photo.title}</h3>{photo.description && <p className="mt-2 text-sm leading-6 text-slate-600">{photo.description}</p>}</figcaption>
+                    </figure>;
+                  })}
+                </div>
+              </section>
+            )}
 
             {/* Stay Connected via TikTok & WhatsApp */}
             <div className="mt-10 border border-[#E1E5EC] rounded-lg p-8 sm:p-10 bg-[#F7F4ED] flex flex-col md:flex-row md:items-center justify-between gap-6">

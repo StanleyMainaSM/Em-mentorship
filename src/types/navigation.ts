@@ -7,6 +7,8 @@ export type PageId =
   | 'impact'
   | 'events'
   | 'gallery'
+  | 'videos'
+  | 'admin'
   | 'contact'
   | 'join';
 
@@ -91,6 +93,22 @@ export const ROUTES: Record<PageId, RouteMeta> = {
     title: 'Gallery | EM Mentorship',
     description:
       'Authentic photographs from EM Mentorship gatherings, teaching moments, leadership, and youth community engagement in Nairobi, Kenya.',
+  },
+  videos: {
+    id: 'videos',
+    path: '/videos',
+    label: 'Videos',
+    shortLabel: 'Videos',
+    title: 'Mentorship Videos | EM Mentorship',
+    description: 'Watch mentorship guidance, reflections and learning resources shared by EM Mentorship.',
+  },
+  admin: {
+    id: 'admin',
+    path: '/admin',
+    label: 'Administrator',
+    shortLabel: 'Admin',
+    title: 'Administrator | EM Mentorship',
+    description: 'Private EM Mentorship website management workspace.',
   },
   contact: {
     id: 'contact',

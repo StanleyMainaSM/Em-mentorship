@@ -6,7 +6,7 @@ import { PageId, ROUTES } from '../types/navigation';
 
 interface FooterProps { onNavigate: (page: PageId) => void; }
 
-const FOOTER_LINKS: PageId[] = ['about', 'pillars', 'programmes', 'approach', 'impact', 'events', 'gallery', 'contact'];
+const FOOTER_LINKS: PageId[] = ['about', 'pillars', 'programmes', 'approach', 'impact', 'events', 'gallery', 'videos', 'contact'];
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const year = new Date().getFullYear();
