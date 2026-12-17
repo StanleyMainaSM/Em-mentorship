@@ -14,6 +14,8 @@ import { ApproachPage } from './pages/ApproachPage';
 import { ImpactPage } from './pages/ImpactPage';
 import { EventsPage } from './pages/EventsPage';
 import { GalleryPage } from './pages/GalleryPage';
+import { VideosPage } from './pages/VideosPage';
+import { AdminPage } from './pages/AdminPage';
 import { ContactPage } from './pages/ContactPage';
 import { JoinPage } from './pages/JoinPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -111,6 +113,10 @@ export default function App() {
         return <EventsPage onNavigate={navigate} />;
       case 'gallery':
         return <GalleryPage onNavigate={navigate} />;
+      case 'videos':
+        return <VideosPage onNavigate={navigate} />;
+      case 'admin':
+        return <AdminPage />;
       case 'contact':
         return <ContactPage onNavigate={navigate} />;
       case 'join':
