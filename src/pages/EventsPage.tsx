@@ -5,7 +5,7 @@ import { PageHeader } from '../components/PageHeader';
 import { Reveal } from '../components/Reveal';
 
 interface EventsPageProps { onNavigate: (page: PageId) => void; }
-type Announcement = { id:string; title:string; body:string; published_at:string|null };
+type Announcement = { id:string; title:string; body:string; image_path:string|null; published_at:string|null };
 type EventStatus = 'draft' | 'published' | 'cancelled';
 interface MentorshipEvent {
   id: string; title: string; description: string | null; category: string | null; poster_image_path: string | null;
@@ -60,7 +60,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({ onNavigate }) => {
       if (!response.ok) throw new Error('The event schedule could not be loaded. Please try again shortly.');
       const rows = await response.json() as MentorshipEvent[];
       setEvents(rows.filter(event => new Date(event.ends_at).getTime() > Date.now() - 86400000));
-      const updates = await fetch(`${SUPABASE_URL}/rest/v1/announcements?select=id,title,body,published_at&status=eq.published&order=published_at.desc`, { headers: { apikey: SUPABASE_KEY!, Authorization: `Bearer ${SUPABASE_KEY}` } });
+      const updates = await fetch(`${SUPABASE_URL}/rest/v1/announcements?select=id,title,body,image_path,published_at&status=eq.published&order=published_at.desc`, { headers: { apikey: SUPABASE_KEY!, Authorization: `Bearer ${SUPABASE_KEY}` } });
       if (updates.ok) setAnnouncements(await updates.json() as Announcement[]);
     } catch (error) { setLoadError(error instanceof Error ? error.message : 'Unable to load events.'); }
     finally { setLoading(false); }
@@ -143,7 +143,7 @@ export const EventsPage: React.FC<EventsPageProps> = ({ onNavigate }) => {
           </div>}
         </Reveal>
         {upcoming.length > 1 && <div className="mt-12"><p className="eyebrow text-[#9A7412]">Also scheduled</p><div className="mt-4 grid gap-4 md:grid-cols-2">{upcoming.filter(event => event.id !== next?.id).map(event => <article key={event.id} className="border border-[#DED8CC] bg-white p-5"><p className="text-[10px] font-bold uppercase tracking-widest text-[#9A7412]">{dateTime(event.starts_at,{day:'numeric',month:'short',year:'numeric'})} · {dateTime(event.starts_at,{hour:'numeric',minute:'2-digit'})} EAT</p>{event.poster_image_path && <img src={`${SUPABASE_URL}/storage/v1/object/public/em-mentorship-media/${event.poster_image_path}`} alt={`${event.title} event poster`} className="mb-3 max-h-56 w-full object-contain"/>}<h3 className="mt-2 font-serif text-xl font-semibold text-[#0B192C]">{event.title}</h3>{event.description && <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">{event.description}</p>}</article>)}</div></div>}
-        {announcements.length > 0 && <section className="mt-14"><p className="eyebrow text-[#9A7412]">Latest updates</p><h2 className="mt-2 font-serif text-3xl font-semibold text-[#0B192C]">Announcements</h2><div className="mt-5 grid gap-4 md:grid-cols-2">{announcements.map(item=><article key={item.id} className="border border-[#DED8CC] bg-white p-6"><p className="text-[10px] font-bold uppercase tracking-widest text-[#9A7412]">{item.published_at?dateTime(item.published_at,{day:'numeric',month:'long',year:'numeric'}):'EM Mentorship update'}</p><h3 className="mt-2 font-serif text-xl font-semibold text-[#0B192C]">{item.title}</h3><p className="mt-2 whitespace-pre-line text-sm leading-6 text-slate-600">{item.body}</p></article>)}</div></section>}
+        {announcements.length > 0 && <section className="mt-14"><p className="eyebrow text-[#9A7412]">Latest updates</p><h2 className="mt-2 font-serif text-3xl font-semibold text-[#0B192C]">Announcements</h2><div className="mt-5 grid gap-4 md:grid-cols-2">{announcements.map(item=><article key={item.id} className="border border-[#DED8CC] bg-white p-6"><p className="text-[10px] font-bold uppercase tracking-widest text-[#9A7412]">{item.published_at?dateTime(item.published_at,{day:'numeric',month:'long',year:'numeric'}):'EM Mentorship update'}</p><h3 className="mt-2 font-serif text-xl font-semibold text-[#0B192C]">{item.title}</h3>{item.image_path&&<img src={`${SUPABASE_URL}/storage/v1/object/public/em-mentorship-media/${item.image_path}`} alt={item.title+' announcement image'} className="mt-4 max-h-80 w-full rounded-sm bg-[#F7F4ED] object-contain"/>}<p className="mt-2 whitespace-pre-line text-sm leading-6 text-slate-600">{item.body}</p></article>)}</div></section>}
         {!configured && <p className="mt-6 text-center text-xs text-slate-500">The event schedule will connect once the dedicated EM Mentorship database is configured.</p>}
       </div>
     </section>
